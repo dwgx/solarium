@@ -121,6 +121,9 @@ def main() -> int:
     assert "https://" not in worker and "http://" not in worker, "service worker must not cache third-party URLs"
     assert "artifacts/finite-light.html" in worker
     assert "artifacts/model-behavior-observatory.html" in worker
+    assert "request.mode === 'navigate'" in worker, "navigation must use an explicit strategy"
+    assert "Response.error()" in worker, "subresource failures must not receive HTML"
+    assert "key.startsWith('solarium-')" in worker, "activation must not delete unrelated origin caches"
 
     print(f"validated {len(parser.ids)} unique ids and {len(parser.refs)} references")
     return 0
