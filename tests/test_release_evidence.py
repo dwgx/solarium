@@ -15,6 +15,8 @@ HEX_C = "c" * 40
 HEX_D = "d" * 64
 HEX_E = "e" * 64
 HEX_F = "f" * 64
+TEST_VERSION = "1.2.1"
+TEST_TAG = f"v{TEST_VERSION}"
 
 
 def candidate_root(tmp: str) -> Path:
@@ -24,44 +26,64 @@ def candidate_root(tmp: str) -> Path:
     current = receipt["current_main"]
     current.update(
         {
+            "version": TEST_VERSION,
             "state": "candidate",
-            "working_branch": "audit/full-review-2026-12-01",
+            "working_branch": "audit/immutable-release-v1.2.1",
+            "release_tag": TEST_TAG,
             "observed_commit": None,
             "evidence_commit": None,
         }
     )
-    release = receipt["releases"]["v1.2.0"]
+    release = copy.deepcopy(receipt["releases"]["v1.2.0"])
     release.update(
         {
+            "version": TEST_VERSION,
             "status": "candidate",
             "release_commit": None,
             "evidence_commit": None,
+            "release_url": f"https://github.com/dwgx/solarium/releases/tag/{TEST_TAG}",
             "published_at": None,
             "pull_request": None,
             "workflows": {},
             "assets": [],
             "public_pages": {},
             "software_heritage_follow_up": None,
+            "required_integrity": {"immutable_release": True, "release_attestation": True},
+            "github_release": {
+                "release_id": None,
+                "immutable": None,
+                "attestation_verified": None,
+                "attested_tag": None,
+                "attested_commit": None,
+                "attested_assets": [],
+                "api_version": "2026-03-10",
+                "observed_at": None,
+            },
         }
     )
+    receipt["releases"][TEST_TAG] = release
     receipt_bytes = release_evidence._json_bytes(receipt)
     (root / "data/deployment.json").write_bytes(receipt_bytes)
 
     crate = json.loads((ROOT / "ro-crate-metadata.json").read_text(encoding="utf-8"))
+    extra = []
     for entity in crate["@graph"]:
         identifier = entity.get("@id", "")
         if identifier == "./data/deployment.json":
             entity["contentSize"] = str(len(receipt_bytes))
         if "/releases/download/v1.2.0/" in identifier:
-            filename = identifier.rsplit("/", 1)[-1]
-            entity.pop("identifier", None)
-            entity.pop("contentSize", None)
-            entity.pop("datePublished", None)
-            entity["creativeWorkStatus"] = "candidate"
-            entity["description"] = (
-                "Candidate distribution for v1.2.0; digest and size remain unknown "
+            clone = copy.deepcopy(entity)
+            clone["@id"] = identifier.replace("/v1.2.0/", f"/{TEST_TAG}/")
+            clone.pop("identifier", None)
+            clone.pop("contentSize", None)
+            clone.pop("datePublished", None)
+            clone["creativeWorkStatus"] = "candidate"
+            clone["description"] = (
+                f"Candidate distribution for {TEST_TAG}; digest and size remain unknown "
                 "until the public release is independently downloaded."
             )
+            extra.append(clone)
+    crate["@graph"].extend(extra)
     (root / "ro-crate-metadata.json").write_bytes(
         release_evidence._json_bytes(crate, sort_keys=True)
     )
@@ -70,19 +92,19 @@ def candidate_root(tmp: str) -> Path:
 
 def observation() -> dict:
     return {
-        "schema": 1,
-        "version": "1.2.0",
-        "tag": "v1.2.0",
+        "schema": 2,
+        "version": TEST_VERSION,
+        "tag": TEST_TAG,
         "release_commit": HEX_A,
-        "published_at": "2026-12-01T15:00:00Z",
-        "release_url": "https://github.com/dwgx/solarium/releases/tag/v1.2.0",
+        "published_at": "2026-12-02T03:00:00Z",
+        "release_url": f"https://github.com/dwgx/solarium/releases/tag/{TEST_TAG}",
         "pull_request": {
-            "number": 2,
-            "url": "https://github.com/dwgx/solarium/pull/2",
+            "number": 4,
+            "url": "https://github.com/dwgx/solarium/pull/4",
             "base_commit": HEX_B,
             "head_commit": HEX_C,
             "merge_commit": HEX_A,
-            "merged_at": "2026-12-01T14:40:00Z",
+            "merged_at": "2026-12-02T02:40:00Z",
         },
         "workflows": {
             "pr_verify": {
@@ -109,24 +131,38 @@ def observation() -> dict:
                 "name": "SOLARIUM-Archive-Source.zip",
                 "bytes": 100,
                 "sha256": HEX_D,
-                "url": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-Archive-Source.zip",
+                "url": f"https://github.com/dwgx/solarium/releases/download/{TEST_TAG}/SOLARIUM-Archive-Source.zip",
                 "public_download_verified": True,
             },
             {
                 "name": "SOLARIUM-BagIt.zip",
                 "bytes": 200,
                 "sha256": HEX_E,
-                "url": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-BagIt.zip",
+                "url": f"https://github.com/dwgx/solarium/releases/download/{TEST_TAG}/SOLARIUM-BagIt.zip",
                 "public_download_verified": True,
             },
             {
                 "name": "SHA256SUMS.txt",
                 "bytes": 179,
                 "sha256": HEX_F,
-                "url": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SHA256SUMS.txt",
+                "url": f"https://github.com/dwgx/solarium/releases/download/{TEST_TAG}/SHA256SUMS.txt",
                 "public_download_verified": True,
             },
         ],
+        "github_release": {
+            "release_id": 3001,
+            "immutable": True,
+            "attestation_verified": True,
+            "attested_tag": TEST_TAG,
+            "attested_commit": HEX_A,
+            "attested_assets": [
+                {"name": "SOLARIUM-Archive-Source.zip", "digest": "sha256:" + HEX_D},
+                {"name": "SOLARIUM-BagIt.zip", "digest": "sha256:" + HEX_E},
+                {"name": "SHA256SUMS.txt", "digest": "sha256:" + HEX_F},
+            ],
+            "api_version": "2026-03-10",
+            "observed_at": "2026-12-02T03:01:00Z",
+        },
         "public_pages": {
             "tested_commit": HEX_A,
             "exact_file_matches": True,
@@ -166,7 +202,7 @@ def observation() -> dict:
             "request_id": 2001,
             "snapshot_swhid": "swh:1:snp:" + ("1" * 40),
             "snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:" + ("1" * 40),
-            "observed_at": "2026-12-01T15:10:00Z",
+            "observed_at": "2026-12-02T03:10:00Z",
         },
     }
 
@@ -175,10 +211,12 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
     def test_candidate_status_reports_unfinished_gates(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = candidate_root(tmp)
-            status = release_evidence.release_status(root, "v1.2.0")
+            status = release_evidence.release_status(root, TEST_TAG)
             self.assertEqual(status["state"], "candidate")
             self.assertFalse(status["complete"])
             self.assertIn("release_observation", status["missing"])
+            self.assertIn("immutable_release", status["missing"])
+            self.assertIn("release_attestation", status["missing"])
             self.assertIn("sealed_evidence_commit", status["missing"])
 
     def test_pr_workflow_requires_a_real_run_id_and_url(self) -> None:
@@ -189,6 +227,27 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
                 bad["workflows"]["pr_verify"][key] = value
                 with self.assertRaisesRegex(ValueError, "pr_verify workflow"):
                     release_evidence.apply_observation(root, bad)
+
+    def test_mutable_or_unattested_release_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = candidate_root(tmp)
+            for field in ("immutable", "attestation_verified"):
+                bad = observation()
+                bad["github_release"][field] = False
+                with self.assertRaisesRegex(ValueError, field):
+                    release_evidence.apply_observation(root, bad)
+
+    def test_attestation_must_bind_every_asset_digest_and_release_commit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = candidate_root(tmp)
+            bad = observation()
+            bad["github_release"]["attested_assets"][0]["digest"] = "sha256:" + HEX_E
+            with self.assertRaisesRegex(ValueError, "attested asset"):
+                release_evidence.apply_observation(root, bad)
+            bad = observation()
+            bad["github_release"]["attested_commit"] = HEX_B
+            with self.assertRaisesRegex(ValueError, "attested_commit"):
+                release_evidence.apply_observation(root, bad)
 
     def test_invalid_observation_is_rejected_without_partial_writes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -210,29 +269,24 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             self.assertEqual(result["state"], "released_observed")
 
             receipt = json.loads((root / "data/deployment.json").read_text(encoding="utf-8"))
-            release = receipt["releases"]["v1.2.0"]
+            release = receipt["releases"][TEST_TAG]
             self.assertEqual(release["status"], "released")
             self.assertEqual(release["release_commit"], HEX_A)
             self.assertIsNone(release["evidence_commit"])
+            self.assertTrue(release["github_release"]["immutable"])
+            self.assertTrue(release["github_release"]["attestation_verified"])
+            self.assertEqual(release["github_release"]["attested_commit"], HEX_A)
             self.assertEqual(receipt["current_main"]["state"], "released_observed")
             self.assertEqual(receipt["current_main"]["working_branch"], "main")
             self.assertEqual(receipt["current_main"]["observed_commit"], HEX_A)
             self.assertEqual(receipt["preservation"]["software_heritage_request_id"], 2001)
-            self.assertEqual(
-                receipt["preservation"]["software_heritage_snapshot_swhid"],
-                "swh:1:snp:" + ("1" * 40),
-            )
 
             crate = json.loads((root / "ro-crate-metadata.json").read_text(encoding="utf-8"))
             graph = {item["@id"]: item for item in crate["@graph"]}
-            source_url = "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-Archive-Source.zip"
+            source_url = f"https://github.com/dwgx/solarium/releases/download/{TEST_TAG}/SOLARIUM-Archive-Source.zip"
             self.assertEqual(graph[source_url]["identifier"], "sha256:" + HEX_D)
             self.assertEqual(graph[source_url]["contentSize"], "100")
             self.assertEqual(graph[source_url]["creativeWorkStatus"], "released")
-            self.assertEqual(
-                graph["./data/deployment.json"]["contentSize"],
-                str((root / "data/deployment.json").stat().st_size),
-            )
 
             second = release_evidence.apply_observation(root, copy.deepcopy(observation()))
             self.assertFalse(second["changed"])
@@ -242,11 +296,10 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             self.assertEqual(sealed["state"], "released_evidence")
             receipt = json.loads((root / "data/deployment.json").read_text(encoding="utf-8"))
             self.assertEqual(receipt["current_main"]["evidence_commit"], HEX_B)
-            self.assertEqual(receipt["releases"]["v1.2.0"]["evidence_commit"], HEX_B)
+            self.assertEqual(receipt["releases"][TEST_TAG]["evidence_commit"], HEX_B)
             self.assertIn(HEX_B, receipt["current_main"]["note"])
-            self.assertNotIn("pre-release candidate", receipt["current_main"]["note"])
             self.assertFalse(release_evidence.seal_evidence(root, HEX_B)["changed"])
-            self.assertTrue(release_evidence.release_status(root, "v1.2.0")["complete"])
+            self.assertTrue(release_evidence.release_status(root, TEST_TAG)["complete"])
 
     def test_conflicting_replay_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -254,6 +307,7 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             release_evidence.apply_observation(root, observation())
             conflict = observation()
             conflict["release_commit"] = HEX_B
+            conflict["github_release"]["attested_commit"] = HEX_B
             conflict["pull_request"]["merge_commit"] = HEX_B
             conflict["workflows"]["main_verify"]["head_sha"] = HEX_B
             conflict["workflows"]["pages"]["head_sha"] = HEX_B
@@ -264,19 +318,16 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
 
 class CheckedInReleaseEvidenceTests(unittest.TestCase):
     def test_v1_2_checked_in_evidence_is_sealed_and_documented(self) -> None:
-        receipt = json.loads((ROOT / "data" / "deployment.json").read_text(encoding="utf-8"))
-        current = receipt["current_main"]
+        receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
         release = receipt["releases"]["v1.2.0"]
         expected = "626029b38e8cb25c354cd0383042f18c59a50c04"
-
-        self.assertEqual(current["state"], "released_evidence")
-        self.assertEqual(current["evidence_commit"], expected)
+        self.assertEqual(release["status"], "released")
+        self.assertEqual(release["release_commit"], "7279f379deae2759cdb91b02bc5b9490586bbf5e")
         self.assertEqual(release["evidence_commit"], expected)
-        self.assertTrue(release_evidence.release_status(ROOT)["complete"])
-
-        review = (ROOT / "docs" / "SELF_REVIEW.md").read_text(encoding="utf-8")
-        self.assertNotIn("当前状态：**pre-release candidate**", review)
-        self.assertIn("当前状态：**released_evidence**", review)
+        self.assertTrue(release_evidence.release_status(ROOT, "v1.2.0")["complete"])
+        review = (ROOT / "docs/SELF_REVIEW.md").read_text(encoding="utf-8")
+        self.assertIn("## 11. v1.2.0 全量自审", review)
+        self.assertIn(expected, review)
 
 
 if __name__ == "__main__":

@@ -39,7 +39,7 @@ class ArtifactIntegrityTests(unittest.TestCase):
         receipt_path = ROOT / "data/deployment.json"
         self.assertTrue(receipt_path.is_file(), "data/deployment.json")
         receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-        self.assertEqual(receipt["schema"], 3)
+        self.assertEqual(receipt["schema"], 4)
         self.assertEqual(receipt["archive_identity"]["pages_url"], "https://dwgx.github.io/solarium/")
         initial = receipt["history"]["initial_deployment"]
         self.assertEqual(
