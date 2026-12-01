@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -12,12 +13,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def chromium_executable() -> str | None:
     """Prefer a system Chromium when Playwright's bundled browser is absent."""
+    program_files_x86 = os.environ.get("PROGRAMFILES(X86)")
+    program_files = os.environ.get("PROGRAMFILES")
+    local_app_data = os.environ.get("LOCALAPPDATA")
     candidates = (
         shutil.which("chromium"),
         shutil.which("chromium-browser"),
         shutil.which("google-chrome"),
         shutil.which("google-chrome-stable"),
         "/usr/lib/chromium/chromium",
+        str(Path(program_files_x86) / "Microsoft/Edge/Application/msedge.exe") if program_files_x86 else None,
+        str(Path(program_files) / "Microsoft/Edge/Application/msedge.exe") if program_files else None,
+        str(Path(local_app_data) / "Microsoft/Edge/Application/msedge.exe") if local_app_data else None,
+        str(Path(program_files_x86) / "Google/Chrome/Application/chrome.exe") if program_files_x86 else None,
+        str(Path(program_files) / "Google/Chrome/Application/chrome.exe") if program_files else None,
+        str(Path(local_app_data) / "Google/Chrome/Application/chrome.exe") if local_app_data else None,
     )
     return next((str(path) for path in candidates if path and Path(path).is_file()), None)
 

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-01T14:27:39+09:00",
+  "repository": "https://github.com/dwgx/solarium",
+  "branch": "main",
+  "pages_url": "https://dwgx.github.io/solarium/",
+  "initial_deployment": {
+    "commit": "0650b090cce062b8f3b882f57f244d8c2f1031f0",
+    "commit_url": "https://github.com/dwgx/solarium/commit/0650b090cce062b8f3b882f57f244d8c2f1031f0",
+    "workflow_id": 46576105772,
+    "workflow_url": "https://github.com/dwgx/solarium/actions/runs/46576105772",
+    "workflow_conclusion": "success",
+    "public_title": "SOLARIUM｜有限之光的数字档案",
+    "independent_browser_run": "https://agent.tinyfish.ai/runs/d871c428-e529-4401-adef-c544110f8568"
+  },
+  "artifact_integrity": [
+    {
+      "path": "artifacts/finite-light.html",
+      "url": "https://dwgx.github.io/solarium/artifacts/finite-light.html",
+      "http_status": 200,
+      "bytes": 651844,
+      "expected_sha256": "4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554",
+      "public_sha256": "4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554",
+      "pass": true
+    },
+    {
+      "path": "artifacts/model-behavior-observatory.html",
+      "url": "https://dwgx.github.io/solarium/artifacts/model-behavior-observatory.html",
+      "http_status": 200,
+      "bytes": 73371,
+      "expected_sha256": "72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2",
+      "public_sha256": "72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2",
+      "pass": true
+    }
+  ],
+  "browser_verification": {
+    "homepage_rendered": true,
+    "homepage_title": "SOLARIUM｜有限之光的数字档案",
+    "required_sections_present": true,
+    "correction_present": true,
+    "finite_light_title": "GPT-5.6 Sol｜有限之光：诞生、运行与退役档案",
+    "observatory_title": "模型时代的失物清单",
+    "errors": []
+  },
+  "mobile_verification": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "client_width": 390,
+    "scroll_width": 390,
+    "overflow": false,
+    "menu_visible": true,
+    "manifest_rows": 4,
+    "console_errors": []
+  },
+  "verification_notes": [
+    "The independent browser content check succeeded.",
+    "Its requested mobile viewport was not honored and reported 1200 px, so that result was not used as mobile evidence.",
+    "A separate Playwright run against the public URL supplied the 390 px mobile measurements recorded above."
+  ],
+  "migration_regression": {
+    "previous_incident": "2026-11-28 gpt-5-6-sol false completion claim and public 404",
+    "status": "resolved",
+    "ledger": "docs/CORRECTIONS.md"
+  }
+}

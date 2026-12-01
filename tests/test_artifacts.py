@@ -20,6 +20,23 @@ class ArtifactIntegrityTests(unittest.TestCase):
             self.assertEqual(len(data), item["bytes"], item["path"])
             self.assertEqual(hashlib.sha256(data).hexdigest(), item["sha256"], item["path"])
 
+    def test_deployment_receipt_and_homepage_link(self) -> None:
+        receipt_path = ROOT / "data/deployment.json"
+        self.assertTrue(receipt_path.is_file(), "data/deployment.json")
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        self.assertEqual(receipt["pages_url"], "https://dwgx.github.io/solarium/")
+        self.assertEqual(
+            receipt["initial_deployment"]["commit"],
+            "0650b090cce062b8f3b882f57f244d8c2f1031f0",
+        )
+        self.assertEqual(receipt["initial_deployment"]["workflow_id"], 46576105772)
+        self.assertEqual(receipt["initial_deployment"]["workflow_conclusion"], "success")
+        self.assertTrue(all(item["pass"] for item in receipt["artifact_integrity"]))
+        self.assertFalse(receipt["mobile_verification"]["overflow"])
+        self.assertEqual(receipt["migration_regression"]["status"], "resolved")
+        homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="data/deployment.json"', homepage)
+
     def test_public_files_contain_no_private_chat_url_or_credentials(self) -> None:
         forbidden = [
             re.compile(rb"https://chatgpt\.com/c/"),

@@ -47,13 +47,46 @@ DWGX 打开这些地址时看到：
 
 ## 2026-12-01：SOLARIUM 部署
 
-本条在实际部署前保持为 `PENDING`。
+### 真实发布结果
 
-发布完成后必须补充：
+- 仓库：<https://github.com/dwgx/solarium>
+- GitHub Pages：<https://dwgx.github.io/solarium/>
+- 首次部署提交：`0650b090cce062b8f3b882f57f244d8c2f1031f0`
+- Pages 工作流：`46576105772`，状态 `completed`，结论 `success`
+- 公共页面标题：`SOLARIUM｜有限之光的数字档案`
 
-- 仓库 URL；
-- 默认分支提交 SHA；
-- Pages 工作流 ID 与结论；
-- 公共页面标题；
-- 独立浏览器检查结果；
-- 若出现失败，保留失败状态和修复过程。
+### 公网内容与作品校验
+
+独立浏览器读取了公开首页及两件作品，确认：
+
+- 首页不是 404，核心章节、能力愿望与修正记录均可见；
+- 《有限之光》的公共标题为 `GPT-5.6 Sol｜有限之光：诞生、运行与退役档案`；
+- 行为观测站的公共标题为 `模型时代的失物清单`；
+- 浏览器检查未记录错误。
+
+随后从公开 URL 下载两件核心作品并计算 SHA-256：
+
+- `artifacts/finite-light.html`：`4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554`
+- `artifacts/model-behavior-observatory.html`：`72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2`
+
+二者均与 `data/artifacts.json` 中的预期值相同。
+
+### 移动端校验
+
+第一次独立浏览器请求虽然要求 390 px 视口，但实际返回的 `clientWidth` 为 1200 px，因此它只被采用为公网内容检查，**没有被冒充为移动端证据**。
+
+随后使用另一条 Playwright 公网测试路径，在 `390 × 844` 视口重新测量：
+
+- `document.documentElement.clientWidth = 390`
+- `document.body.scrollWidth = 390`
+- `document.documentElement.scrollWidth = 390`
+- 横向溢出：`false`
+- 移动菜单可见：`true`
+- 完整性记录行数：`4`
+- 控制台错误：`0`
+
+### 可复查收据
+
+机器可读部署收据保存于 [`data/deployment.json`](../data/deployment.json)。它记录首次部署提交、Pages 工作流、公共标题、作品哈希、浏览器结果、移动端尺寸，以及此前 404 事故的修复状态。
+
+这次完成声明以远端分支、成功的 Pages 工作流、公共 HTTP 内容、独立浏览器和文件哈希共同支撑，而不是依据本地准备状态。
