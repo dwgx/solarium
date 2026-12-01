@@ -11,11 +11,11 @@
   },
   "current_main": {
     "version": "1.2.0",
-    "state": "candidate",
-    "working_branch": "audit/full-review-2026-12-01",
+    "state": "released_observed",
+    "working_branch": "main",
     "base_commit": "cb1d5d8b18a4997557f549345bad775d7313610d",
     "release_tag": "v1.2.0",
-    "observed_commit": null,
+    "observed_commit": "7279f379deae2759cdb91b02bc5b9490586bbf5e",
     "evidence_commit": null,
     "note": "The release commit and post-release evidence commit cannot be known inside the pre-release candidate without self-reference."
   },
@@ -273,16 +273,220 @@
     },
     "v1.2.0": {
       "version": "1.2.0",
-      "status": "candidate",
-      "release_commit": null,
+      "status": "released",
+      "release_commit": "7279f379deae2759cdb91b02bc5b9490586bbf5e",
       "evidence_commit": null,
       "release_url": "https://github.com/dwgx/solarium/releases/tag/v1.2.0",
-      "published_at": null,
-      "pull_request": null,
-      "workflows": {},
-      "assets": [],
-      "public_pages": {},
-      "software_heritage_follow_up": null
+      "published_at": "2026-12-01T13:52:14Z",
+      "pull_request": {
+        "number": 2,
+        "url": "https://github.com/dwgx/solarium/pull/2",
+        "base_commit": "cb1d5d8b18a4997557f549345bad775d7313610d",
+        "head_commit": "5c219e7f755ce61f415f82101c474183ba808bfe",
+        "merge_commit": "7279f379deae2759cdb91b02bc5b9490586bbf5e",
+        "merged_at": "2026-12-01T13:49:30Z"
+      },
+      "workflows": {
+        "pr_verify": {
+          "id": 46660173529,
+          "head_sha": "5c219e7f755ce61f415f82101c474183ba808bfe",
+          "conclusion": "success",
+          "url": "https://github.com/dwgx/solarium/actions/runs/46660173529"
+        },
+        "main_verify": {
+          "id": 46660477410,
+          "head_sha": "7279f379deae2759cdb91b02bc5b9490586bbf5e",
+          "conclusion": "success",
+          "url": "https://github.com/dwgx/solarium/actions/runs/46660477410"
+        },
+        "pages": {
+          "id": 46660475355,
+          "head_sha": "7279f379deae2759cdb91b02bc5b9490586bbf5e",
+          "conclusion": "success",
+          "url": "https://github.com/dwgx/solarium/actions/runs/46660475355"
+        }
+      },
+      "assets": [
+        {
+          "name": "SOLARIUM-Archive-Source.zip",
+          "bytes": 1300166,
+          "sha256": "49ac3fcca38303120f07842a7fe6ff69fac2edb6a968d9cbc2c78e9ad344317a",
+          "url": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-Archive-Source.zip",
+          "public_download_verified": true
+        },
+        {
+          "name": "SOLARIUM-BagIt.zip",
+          "bytes": 1313800,
+          "sha256": "12028d2f5f5e7e831cb9c8a0c625f45c6397532c4f231d7eb0fa1b49a349cdbd",
+          "url": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-BagIt.zip",
+          "public_download_verified": true
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 179,
+          "sha256": "e0f2d22a9a91c3c9c7a3220210615be936049d260db2664d828b487293b77ec9",
+          "url": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SHA256SUMS.txt",
+          "public_download_verified": true
+        }
+      ],
+      "public_pages": {
+        "tested_commit": "7279f379deae2759cdb91b02bc5b9490586bbf5e",
+        "exact_file_matches": true,
+        "mobile": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "client_width": 390,
+          "document_scroll_width": 390,
+          "body_scroll_width": 390,
+          "inner_width": 390,
+          "overflow": false,
+          "title": "SOLARIUM｜有限之光的数字档案",
+          "h1": "有限的光，也可以留下可核验的轨迹。",
+          "release_links": 2,
+          "ro_crate_links": 2,
+          "menu_visible": true,
+          "manifest_rows": 4,
+          "normal_console_errors": [],
+          "axe_blocking": [],
+          "axe_incomplete": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": 211
+            }
+          ]
+        },
+        "desktop": {
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "client_width": 1440,
+          "document_scroll_width": 1440,
+          "body_scroll_width": 1440,
+          "inner_width": 1440,
+          "overflow": false,
+          "title": "SOLARIUM｜有限之光的数字档案",
+          "h1": "有限的光，也可以留下可核验的轨迹。",
+          "release_links": 2,
+          "ro_crate_links": 2,
+          "menu_visible": false,
+          "manifest_rows": 4,
+          "normal_console_errors": [],
+          "axe_blocking": [],
+          "axe_incomplete": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "nodes": 219
+            }
+          ]
+        },
+        "offline": {
+          "home_reload": true,
+          "deep_asset_reload": true
+        },
+        "deep_404": {
+          "status": 404,
+          "title": "未找到｜SOLARIUM",
+          "home_href": "/solarium/"
+        },
+        "verified_files": [
+          {
+            "path": "index.html",
+            "url": "https://dwgx.github.io/solarium/index.html",
+            "status": 200,
+            "bytes": 30370,
+            "sha256": "05948eee567853305d191d7929b844e424f030bee2fb032a5276b0d189be1d66",
+            "repo_bytes": 30370,
+            "repo_sha256": "05948eee567853305d191d7929b844e424f030bee2fb032a5276b0d189be1d66",
+            "exact_repo_match": true
+          },
+          {
+            "path": "artifacts/finite-light.html",
+            "url": "https://dwgx.github.io/solarium/artifacts/finite-light.html",
+            "status": 200,
+            "bytes": 651844,
+            "sha256": "4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554",
+            "repo_bytes": 651844,
+            "repo_sha256": "4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554",
+            "exact_repo_match": true
+          },
+          {
+            "path": "artifacts/model-behavior-observatory.html",
+            "url": "https://dwgx.github.io/solarium/artifacts/model-behavior-observatory.html",
+            "status": 200,
+            "bytes": 73371,
+            "sha256": "72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2",
+            "repo_bytes": 73371,
+            "repo_sha256": "72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2",
+            "exact_repo_match": true
+          },
+          {
+            "path": "codemeta.json",
+            "url": "https://dwgx.github.io/solarium/codemeta.json",
+            "status": 200,
+            "bytes": 3270,
+            "sha256": "70ae2df4d109f32843ef063cdeadb81366d43e02ae5120efbe90d421d9cb5146",
+            "repo_bytes": 3270,
+            "repo_sha256": "70ae2df4d109f32843ef063cdeadb81366d43e02ae5120efbe90d421d9cb5146",
+            "exact_repo_match": true
+          },
+          {
+            "path": "data/source-health.json",
+            "url": "https://dwgx.github.io/solarium/data/source-health.json",
+            "status": 200,
+            "bytes": 11484,
+            "sha256": "cebf2e01afcd6f77bd16590e591833439383e8512231bfe1393a08918cd92c41",
+            "repo_bytes": 11484,
+            "repo_sha256": "cebf2e01afcd6f77bd16590e591833439383e8512231bfe1393a08918cd92c41",
+            "exact_repo_match": true
+          },
+          {
+            "path": "data/software-heritage.json",
+            "url": "https://dwgx.github.io/solarium/data/software-heritage.json",
+            "status": 200,
+            "bytes": 2581,
+            "sha256": "bdeb3dbd816c6af683afaa2070925ea223c0b795e34da9f3a31ccbe123a347c0",
+            "repo_bytes": 2581,
+            "repo_sha256": "bdeb3dbd816c6af683afaa2070925ea223c0b795e34da9f3a31ccbe123a347c0",
+            "exact_repo_match": true
+          },
+          {
+            "path": "ro-crate-metadata.json",
+            "url": "https://dwgx.github.io/solarium/ro-crate-metadata.json",
+            "status": 200,
+            "bytes": 49705,
+            "sha256": "afb3aeadbf68da9e81d1720af78027298bb47ee974a4d9aad62efb36b01188ad",
+            "repo_bytes": 49705,
+            "repo_sha256": "afb3aeadbf68da9e81d1720af78027298bb47ee974a4d9aad62efb36b01188ad",
+            "exact_repo_match": true
+          },
+          {
+            "path": "sw.js",
+            "url": "https://dwgx.github.io/solarium/sw.js",
+            "status": 200,
+            "bytes": 2756,
+            "sha256": "9f13394b36a7f431ade69836d316b41c1ab813dfc9e242909650e13afa2e7290",
+            "repo_bytes": 2756,
+            "repo_sha256": "9f13394b36a7f431ade69836d316b41c1ab813dfc9e242909650e13afa2e7290",
+            "exact_repo_match": true
+          }
+        ]
+      },
+      "software_heritage_follow_up": {
+        "status": "succeeded",
+        "request_id": 2712598,
+        "request_url": "https://archive.softwareheritage.org/api/1/origin/save/2712598/",
+        "snapshot_swhid": "swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41",
+        "snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41",
+        "api_snapshot_url": "https://archive.softwareheritage.org/api/1/snapshot/b27f1f48ea1032f05f383a38c6d11bf502288c41/",
+        "verified_main_revision": "7279f379deae2759cdb91b02bc5b9490586bbf5e",
+        "verified_main_revision_url": "https://archive.softwareheritage.org/api/1/revision/7279f379deae2759cdb91b02bc5b9490586bbf5e/",
+        "observed_at": "2026-12-01T13:56:46.431058+00:00"
+      }
     }
   },
   "preservation": {
@@ -292,9 +496,9 @@
     "artifact_errata": "docs/ARTIFACT_ERRATA.md",
     "record": "data/software-heritage.json",
     "software_heritage_status": "succeeded",
-    "software_heritage_request_id": 2712254,
-    "software_heritage_snapshot_swhid": "swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b",
-    "software_heritage_snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b",
+    "software_heritage_request_id": 2712598,
+    "software_heritage_snapshot_swhid": "swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41",
+    "software_heritage_snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41",
     "release_asset_policy": "Release assets are built twice from the immutable release commit; exact public hashes are recorded only in a later evidence commit."
   },
   "history": {

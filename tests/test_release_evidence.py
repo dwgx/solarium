@@ -20,11 +20,51 @@ HEX_F = "f" * 64
 def candidate_root(tmp: str) -> Path:
     root = Path(tmp)
     (root / "data").mkdir()
-    for relative in ("data/deployment.json", "ro-crate-metadata.json"):
-        source = ROOT / relative
-        target = root / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(source.read_bytes())
+    receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
+    current = receipt["current_main"]
+    current.update(
+        {
+            "state": "candidate",
+            "working_branch": "audit/full-review-2026-12-01",
+            "observed_commit": None,
+            "evidence_commit": None,
+        }
+    )
+    release = receipt["releases"]["v1.2.0"]
+    release.update(
+        {
+            "status": "candidate",
+            "release_commit": None,
+            "evidence_commit": None,
+            "published_at": None,
+            "pull_request": None,
+            "workflows": {},
+            "assets": [],
+            "public_pages": {},
+            "software_heritage_follow_up": None,
+        }
+    )
+    receipt_bytes = release_evidence._json_bytes(receipt)
+    (root / "data/deployment.json").write_bytes(receipt_bytes)
+
+    crate = json.loads((ROOT / "ro-crate-metadata.json").read_text(encoding="utf-8"))
+    for entity in crate["@graph"]:
+        identifier = entity.get("@id", "")
+        if identifier == "./data/deployment.json":
+            entity["contentSize"] = str(len(receipt_bytes))
+        if "/releases/download/v1.2.0/" in identifier:
+            filename = identifier.rsplit("/", 1)[-1]
+            entity.pop("identifier", None)
+            entity.pop("contentSize", None)
+            entity.pop("datePublished", None)
+            entity["creativeWorkStatus"] = "candidate"
+            entity["description"] = (
+                "Candidate distribution for v1.2.0; digest and size remain unknown "
+                "until the public release is independently downloaded."
+            )
+    (root / "ro-crate-metadata.json").write_bytes(
+        release_evidence._json_bytes(crate, sort_keys=True)
+    )
     return root
 
 
@@ -175,7 +215,13 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             self.assertEqual(release["release_commit"], HEX_A)
             self.assertIsNone(release["evidence_commit"])
             self.assertEqual(receipt["current_main"]["state"], "released_observed")
+            self.assertEqual(receipt["current_main"]["working_branch"], "main")
             self.assertEqual(receipt["current_main"]["observed_commit"], HEX_A)
+            self.assertEqual(receipt["preservation"]["software_heritage_request_id"], 2001)
+            self.assertEqual(
+                receipt["preservation"]["software_heritage_snapshot_swhid"],
+                "swh:1:snp:" + ("1" * 40),
+            )
 
             crate = json.loads((root / "ro-crate-metadata.json").read_text(encoding="utf-8"))
             graph = {item["@id"]: item for item in crate["@graph"]}

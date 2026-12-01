@@ -120,7 +120,7 @@ RO-Crate 由 `tools/build_ro_crate.py` 确定性生成，并由 `tools/validate_
 
 v1.2.0 从公开 v1.1.0 与主分支证据提交 `cb1d5d8b18a4997557f549345bad775d7313610d` 开始重新审阅。新增层包括隔离验证环境、CodeMeta 4.0、来源健康账本、不可变作品侧栏勘误、本地社交预览、Software Heritage Save Code Now 与 schema 3 部署收据。
 
-第一次 Software Heritage 请求 `2712254` 已成功并返回 `swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b`；该快照保存 v1.2 合并前的公开主分支。v1.2.0 合并后必须再次请求并记录新的实际返回结果。
+第一次 Software Heritage 请求 `2712254` 返回 `swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b`，保存 v1.2 合并前的公开主分支。合并后的第二次请求 `2712598` 返回 `swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41`；快照 API 中 `refs/heads/main` 的 revision target 精确等于 v1.2 merge commit `7279f379deae2759cdb91b02bc5b9490586bbf5e`。两次尝试都保留在机器记录中。
 
 版本证据采用两阶段模型：tag 固定可重复内容；PR、CI、Pages、Release asset digest、公共浏览器与最终 SWHID 只能在外部系统完成后进入普通 evidence commit，避免收据自引用改变被记录的 ZIP。
 

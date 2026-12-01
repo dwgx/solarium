@@ -201,7 +201,7 @@ Release 的 URL、公开资产 digest、Pages run 和公共浏览器结果只有
 | 中 | 软件描述依赖 RO-Crate/CFF，没有专门的当前软件元数据 | 新增 CodeMeta 4.0 与首页 Dataset / SoftwareSourceCode JSON-LD | CodeMeta、HTML 与 RO-Crate 测试通过 |
 | 中 | 历史作品外部来源缺少时间戳化健康记录 | 新增十五项来源账本与不可变作品侧栏勘误 | `SOURCE_HEALTH.md` 由 JSON 确定性生成 |
 | 中 | 首页没有稳定社交预览图 | 本地生成 1200×630 PNG，并加入 OG/Twitter 元数据 | 尺寸、链接、离线缓存与 Axe 测试通过 |
-| 高 | GitHub 是唯一源代码宿主 | 通过 Software Heritage Save Code Now 保存公开主分支并记录真实 SWHID | `swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b` |
+| 高 | GitHub 是唯一源代码宿主 | 通过 Software Heritage Save Code Now 保存合并前与 v1.2 合并后的公开主分支；第二次快照的 `main` target 已核对 merge commit | `swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41` → `7279f379deae2759cdb91b02bc5b9490586bbf5e` |
 | 高 | schema 2 部署收据混合初始部署、历史 Release 和当前 main | schema 3 将当前状态、每个 Release、历史事件与发布后证据分层 | 候选测试通过后再发布 |
 | 高 | v1.2 候选仍沿用已非当前长期版本的 RO-Crate 1.1，简单换 context 后暴露 21 项语义/质量失败 | 升级到 RO-Crate 1.3；新增确定性生成器、状态感知 validator、File/Dataset/许可证/贡献实体重建 | candidate 验证 163 checks passed、0 failed；只保留 3 项具名诚实例外 |
 | 高 | 发布后的 PR、工作流、资产 digest 与 SWHID 只能在 tag 之后知道，手工写入容易中断或形成自引用 | 新增 `release_evidence.py` 两阶段状态机、原子双文件更新、幂等重试与冲突拒绝 | 单测覆盖 candidate、apply、replay、seal；协议见 `RELEASE_PROCESS.md` |
@@ -216,3 +216,17 @@ Release 的 URL、公开资产 digest、Pages run 和公共浏览器结果只有
 v1.2.0 只有在 release commit 完整测试、PR/CI 合并、Pages 成功、Release 三项资产公共下载复验、390 px 与桌面浏览器复验、schema 3 收据更新以及合并后第二次 Software Heritage 请求都有真实结果时，才能从 `candidate` 推进到 `released_observed`。随后还必须提交该观察并用下一提交封印前一 evidence commit SHA，状态达到 `released_evidence` 且 `release_evidence.py status` 返回 `complete: true`，才可作完成声明。
 
 发布与恢复协议见 [`RELEASE_PROCESS.md`](RELEASE_PROCESS.md)。
+
+### 11.4 v1.2.0 已观察发布证据
+
+- Pull Request：[`#2`](https://github.com/dwgx/solarium/pull/2)；head `5c219e7f755ce61f415f82101c474183ba808bfe`，merge commit `7279f379deae2759cdb91b02bc5b9490586bbf5e`；
+- 第一轮 PR Verify `46659716360` 失败，暴露 Windows/Linux 路径排序差异；修复后的 PR Verify [`46660173529`](https://github.com/dwgx/solarium/actions/runs/46660173529) 成功；
+- main Verify [`46660477410`](https://github.com/dwgx/solarium/actions/runs/46660477410) 与 Pages [`46660475355`](https://github.com/dwgx/solarium/actions/runs/46660475355) 均在 merge commit 上成功；
+- [`v1.2.0`](https://github.com/dwgx/solarium/releases/tag/v1.2.0) 三项资产从 merge commit 双次构建一致，并从公共下载地址重新验证：
+  - Source ZIP：1,300,166 bytes，`49ac3fcca38303120f07842a7fe6ff69fac2edb6a968d9cbc2c78e9ad344317a`；
+  - BagIt ZIP：1,313,800 bytes，`12028d2f5f5e7e831cb9c8a0c625f45c6397532c4f231d7eb0fa1b49a349cdbd`；
+  - checksums：179 bytes，`e0f2d22a9a91c3c9c7a3220210615be936049d260db2664d828b487293b77ec9`；
+- 八个关键 Pages 文件均为 HTTP 200，并与 release commit 逐字一致；390×844 与 1440×1000 无水平溢出或正常控制台错误；axe violations 为 0，`color-contrast` 仍保留为人工复核 incomplete；首页与深层原作均可在 Service Worker 控制后离线重载；深层缺失路径返回 HTTP 404；
+- 第二次 Software Heritage 请求 `2712598` 成功，快照 `swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41` 的 `refs/heads/main` target 已核对为 merge commit。
+
+上述观察已导入 schema 3 收据，当前状态为 `released_observed`。完成声明仍需把本次观察提交合并到 `main`，再由下一提交封印该 evidence commit SHA，使 `release_evidence.py status` 返回 `released_evidence / complete: true`。

@@ -463,7 +463,7 @@ def build_metadata(root: Path = ROOT, receipt: dict[str, Any] | None = None) -> 
 
 
 def serialized(metadata: dict[str, Any]) -> str:
-    return json.dumps(metadata, ensure_ascii=False, indent=2) + "\n"
+    return json.dumps(metadata, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
