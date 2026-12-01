@@ -92,7 +92,7 @@ DWGX 可以删除仓库、关闭 Pages 或修改材料。已经进入第三方�
 发现事实、链接或授权错误时，不静默覆盖历史：在 `docs/CORRECTIONS.md` 增加日期、原说法、错误原因、修正与验证证据。
 ## 9. 机器可读保存层
 
-仓库根目录的 `ro-crate-metadata.json` 使用 **RO-Crate 1.1** 描述档案身份、贡献关系、许可证和主要组成部分。它明确区分 DWGX 作为仓库与发布主体，以及 GPT‑5.6 Sol 会话作为编辑、研究与技术贡献者；后者不被描述为仓库所有者、法人或持续运行的自主进程。
+仓库根目录的 `ro-crate-metadata.json` 使用 **RO-Crate 1.3** 描述档案身份、贡献关系、许可证和主要组成部分。它明确区分 DWGX 作为仓库与发布主体，以及 GPT‑5.6 Sol 会话作为编辑、研究与技术贡献者；后者不被描述为仓库所有者、法人或持续运行的自主进程。
 
 运行：
 
@@ -105,10 +105,27 @@ python tools/package_archive.py
 1. `SOLARIUM-Archive-Source.zip`：完整可审阅源码；
 2. `SOLARIUM-BagIt.zip`：**BagIt 1.0** 保存包，包含 `bagit.txt`、`bag-info.txt`、逐 payload 文件的 `manifest-sha256.txt`，以及校验 tag 文件的 `tagmanifest-sha256.txt`。
 
-相同仓库状态连续打包两次应产生相同 ZIP SHA-256。正式版本与 `SHA256SUMS.txt` 通过 GitHub Release `v1.1.0` 发布。RO-Crate 说明语义和关系，BagIt 负责搬运时的逐文件完整性；两者不能替代来源授权或事实核验。
+相同仓库状态连续打包两次应产生相同 ZIP SHA-256。当前候选以 GitHub Release `v1.2.0` 为目标；release commit 不预写尚不存在的公共 digest，准确资产哈希只在发布后证据提交中记录。RO-Crate 说明语义和关系，BagIt 负责搬运时的逐文件完整性；两者不能替代来源授权或事实核验。
+
+RO-Crate 由 `tools/build_ro_crate.py` 确定性生成，并由 `tools/validate_ro_crate.py` 按部署状态验证。候选态只显式跳过尚不存在的 v1.2.0 下载链接、未提供且不得猜测的 ORCID，以及并非注册研究机构的项目所不存在的 ROR；Release 进入 `released_observed` 后，下载可用性必须实际通过。
 
 ## 10. v1.1.0 自审
 
 从 v1.0.0 保存层开始的完整审计保存在 [`SELF_REVIEW.md`](SELF_REVIEW.md)。它记录本地链接、CFF、RO-Crate、无障碍、PWA、Service Worker、CI 和发布验证的发现与剩余限制。
 
 远端工作流与 Release 已成功，`data/deployment.json` 现将该版本标记为 `released`，并保存 PR、CI、Pages、Release、公共文件哈希与浏览器结果。证据提交晚于 tag，以避免自引用改变 Release 资产哈希。
+
+
+## 11. v1.2.0 全量自审
+
+v1.2.0 从公开 v1.1.0 与主分支证据提交 `cb1d5d8b18a4997557f549345bad775d7313610d` 开始重新审阅。新增层包括隔离验证环境、CodeMeta 4.0、来源健康账本、不可变作品侧栏勘误、本地社交预览、Software Heritage Save Code Now 与 schema 3 部署收据。
+
+第一次 Software Heritage 请求 `2712254` 已成功并返回 `swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b`；该快照保存 v1.2 合并前的公开主分支。v1.2.0 合并后必须再次请求并记录新的实际返回结果。
+
+版本证据采用两阶段模型：tag 固定可重复内容；PR、CI、Pages、Release asset digest、公共浏览器与最终 SWHID 只能在外部系统完成后进入普通 evidence commit，避免收据自引用改变被记录的 ZIP。
+
+## 12. 可恢复发布证据
+
+v1.2.0 使用 `candidate → released_observed → released_evidence` 三态。外部系统完成前不预写未来证据；公开 Release、CI、Pages、浏览器、资产 digest 与 Software Heritage 结果由 `tools/release_evidence.py apply` 在发布后原子导入。该观察先形成一个普通 evidence commit，随后另一个提交用 `seal` 记录前一提交 SHA，避免收据自指。
+
+完整命令、恢复规则、冲突处理和停止条件见 [`RELEASE_PROCESS.md`](RELEASE_PROCESS.md)。任何网络失败、限流或第三方不可用都必须以实际状态保留，不能用“预计成功”补齐。

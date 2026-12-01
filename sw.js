@@ -29,6 +29,7 @@ const CORE = [
   './docs/PROVENANCE.md',
   './docs/CORRECTIONS.md',
   './docs/SELF_REVIEW.md',
+  './docs/RELEASE_PROCESS.md',
   './404.html'
 ];
 

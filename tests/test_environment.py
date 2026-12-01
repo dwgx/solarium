@@ -34,6 +34,7 @@ class IsolatedEnvironmentTests(unittest.TestCase):
         self.assertIn("python tools/verify.py", readme)
         self.assertIn(".venv", readme)
         self.assertIn("不会修改全局 Python", readme)
+        self.assertNotIn("python -m pip install -r requirements-dev.txt -r requirements-metadata.txt", readme)
 
     def test_bootstrap_plan_installs_with_venv_python_only(self) -> None:
         bootstrap = load_tool("bootstrap")
@@ -81,8 +82,18 @@ class IsolatedEnvironmentTests(unittest.TestCase):
         plan = verify.build_verification_plan(venv)
         joined = [" ".join(command) for command in plan]
         self.assertTrue(any(command[:2] == ["npm", "test"] for command in plan), joined)
+        self.assertTrue(any("tools/build_ro_crate.py --check" in command for command in joined), joined)
         self.assertTrue(any("cffconvert --validate" in command for command in joined), joined)
-        self.assertTrue(any("rocrate-validator validate . --requirement-severity recommended" in command for command in joined), joined)
+        self.assertTrue(any("tools/validate_ro_crate.py" in command for command in joined), joined)
+        self.assertFalse(any(command and command[0] == "rocrate-validator" for command in plan), joined)
+
+    def test_package_scripts_expose_metadata_and_release_state_tools(self) -> None:
+        package = json.loads((ROOT / "package.json").read_text(encoding="utf-8-sig"))
+        scripts = package["scripts"]
+        self.assertEqual(scripts["metadata:rocrate"], "python tools/build_ro_crate.py")
+        self.assertEqual(scripts["metadata:rocrate:check"], "python tools/build_ro_crate.py --check")
+        self.assertEqual(scripts["test:rocrate"], "python tools/validate_ro_crate.py")
+        self.assertEqual(scripts["release:status"], "python tools/release_evidence.py status")
 
     def test_verify_refuses_missing_project_venv_without_installing(self) -> None:
         missing = ROOT / ".venv-audit-missing"

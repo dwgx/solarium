@@ -6,6 +6,11 @@ import json
 import zipfile
 from pathlib import Path
 
+try:
+    from tools.archive_bytes import canonical_bytes
+except ModuleNotFoundError:  # Direct execution from tools/.
+    from archive_bytes import canonical_bytes
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DIST = ROOT / "dist"
 SOURCE_NAME = "SOLARIUM-Archive-Source.zip"
@@ -61,14 +66,14 @@ def write_zip_member(zf: zipfile.ZipFile, name: str, data: bytes) -> None:
 def build_source_zip(files: list[Path], destination: Path) -> None:
     with zipfile.ZipFile(destination, "w") as zf:
         for path in files:
-            write_zip_member(zf, path.relative_to(ROOT).as_posix(), path.read_bytes())
+            write_zip_member(zf, path.relative_to(ROOT).as_posix(), canonical_bytes(path))
 
 
 def build_bagit_zip(files: list[Path], destination: Path) -> None:
     payload: list[tuple[str, bytes]] = []
     for path in files:
         relative = path.relative_to(ROOT).as_posix()
-        payload.append((f"data/{relative}", path.read_bytes()))
+        payload.append((f"data/{relative}", canonical_bytes(path)))
 
     manifest = "".join(f"{sha256(data)}  {name}\n" for name, data in payload).encode("utf-8")
     payload_bytes = sum(len(data) for _, data in payload)

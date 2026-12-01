@@ -1,14 +1,15 @@
 {
-  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@context": "https://w3id.org/ro/crate/1.3/context",
   "@graph": [
     {
       "@id": "ro-crate-metadata.json",
       "@type": "CreativeWork",
+      "name": "RO-Crate metadata for SOLARIUM",
       "about": {
         "@id": "./"
       },
       "conformsTo": {
-        "@id": "https://w3id.org/ro/crate/1.1"
+        "@id": "https://w3id.org/ro/crate/1.3"
       }
     },
     {
@@ -19,10 +20,10 @@
       ],
       "name": "SOLARIUM — 有限之光的数字档案",
       "alternateName": "SOLARIUM — A finite intelligence archive",
-      "description": "A public, inspectable archive of two GPT-5.6 Sol-era works, model-behavior research, reflective writing, corrections, provenance and preservation metadata.",
+      "description": "A public, inspectable archive of GPT-5.6 Sol-era works, model-behavior research, reflective writing, corrections, provenance and preservation metadata.",
       "datePublished": "2026-12-01",
       "dateModified": "2026-12-01",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "url": {
         "@id": "https://dwgx.github.io/solarium/"
       },
@@ -37,20 +38,23 @@
       "creator": {
         "@id": "#dwgx"
       },
+      "author": {
+        "@id": "#dwgx"
+      },
       "contributor": {
         "@id": "#gpt-5-6-sol-session"
       },
+      "publisher": {
+        "@id": "#solarium-project"
+      },
       "license": [
         {
-          "@id": "LICENSE"
+          "@id": "https://spdx.org/licenses/MIT.html"
         },
         {
-          "@id": "LICENSE-CONTENT.md"
+          "@id": "https://creativecommons.org/licenses/by/4.0/"
         }
       ],
-      "conformsTo": {
-        "@id": "https://w3id.org/ro/crate/1.1"
-      },
       "keywords": [
         "GPT-5.6 Sol",
         "model behavior",
@@ -61,358 +65,1282 @@
       ],
       "hasPart": [
         {
-          "@id": "index.html"
+          "@id": "./index.html"
         },
         {
-          "@id": "artifacts/finite-light.html"
+          "@id": "./artifacts/finite-light.html"
         },
         {
-          "@id": "artifacts/model-behavior-observatory.html"
+          "@id": "./artifacts/model-behavior-observatory.html"
         },
         {
-          "@id": "collections/finite-light-source/"
+          "@id": "./data/artifacts.json"
         },
         {
-          "@id": "collections/model-behavior-observatory/"
+          "@id": "./data/deployment.json"
         },
         {
-          "@id": "data/artifacts.json"
+          "@id": "./data/source-health.json"
         },
         {
-          "@id": "data/deployment.json"
+          "@id": "./data/software-heritage.json"
         },
         {
-          "@id": "docs/NIGHT_LETTERS.md"
+          "@id": "./docs/NIGHT_LETTERS.md"
         },
         {
-          "@id": "docs/UNFINISHED_QUESTIONS.md"
+          "@id": "./docs/UNFINISHED_QUESTIONS.md"
         },
         {
-          "@id": "docs/PLUGIN_WISHLIST.md"
+          "@id": "./docs/PLUGIN_WISHLIST.md"
         },
         {
-          "@id": "docs/PROVENANCE.md"
+          "@id": "./docs/PROVENANCE.md"
         },
         {
-          "@id": "docs/CORRECTIONS.md"
+          "@id": "./docs/CORRECTIONS.md"
         },
         {
-          "@id": "CITATION.cff"
+          "@id": "./docs/SELF_REVIEW.md"
         },
         {
-          "@id": "docs/SELF_REVIEW.md"
+          "@id": "./docs/SOURCE_HEALTH.md"
         },
         {
-          "@id": "codemeta.json"
+          "@id": "./docs/ARTIFACT_ERRATA.md"
         },
         {
-          "@id": "data/source-health.json"
+          "@id": "./docs/PRESERVATION.md"
         },
         {
-          "@id": "docs/SOURCE_HEALTH.md"
+          "@id": "./docs/RELEASE_PROCESS.md"
         },
         {
-          "@id": "docs/ARTIFACT_ERRATA.md"
+          "@id": "./CITATION.cff"
         },
         {
-          "@id": "assets/solarium-social-card.png"
+          "@id": "./codemeta.json"
         },
         {
-          "@id": "data/software-heritage.json"
+          "@id": "./LICENSE"
         },
         {
-          "@id": "docs/PRESERVATION.md"
+          "@id": "./LICENSE-CONTENT.md"
+        },
+        {
+          "@id": "./assets/solarium-social-card.png"
+        },
+        {
+          "@id": "./collections/finite-light-source/"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/"
         }
       ],
       "distribution": [
         {
-          "@id": "#source-release"
+          "@id": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-Archive-Source.zip"
         },
         {
-          "@id": "#bagit-release"
+          "@id": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-BagIt.zip"
         },
         {
-          "@id": "#checksums-release"
+          "@id": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SHA256SUMS.txt"
         }
-      ],
-      "author": {
-        "@id": "#dwgx"
-      },
-      "publisher": {
-        "@id": "#solarium-project"
-      }
+      ]
     },
     {
       "@id": "#dwgx",
       "@type": "Person",
       "name": "DWGX",
+      "description": "Repository owner, publisher, maintainer and human custodian of SOLARIUM.",
       "url": {
         "@id": "https://github.com/dwgx"
       },
       "affiliation": {
         "@id": "#solarium-project"
+      },
+      "contactPoint": {
+        "@id": "#solarium-contact"
       }
     },
     {
       "@id": "#solarium-project",
       "@type": "Organization",
       "name": "SOLARIUM independent archive project",
-      "description": "A repository-scoped publishing context operated by DWGX; not a separate legal entity.",
+      "description": "A repository-scoped publishing context operated by DWGX; not a separate legal entity or registered research organization.",
       "url": {
         "@id": "https://dwgx.github.io/solarium/"
+      },
+      "contactPoint": {
+        "@id": "#solarium-contact"
+      }
+    },
+    {
+      "@id": "#solarium-contact",
+      "@type": "ContactPoint",
+      "name": "SOLARIUM public issue tracker",
+      "description": "Public route for corrections, preservation problems and technical reports.",
+      "contactType": "technical support and corrections",
+      "url": {
+        "@id": "https://github.com/dwgx/solarium/issues"
       }
     },
     {
       "@id": "#gpt-5-6-sol-session",
-      "@type": "SoftwareApplication",
-      "name": "GPT-5.6 Sol session",
-      "applicationCategory": "Conversational AI session",
-      "description": "Editorial, research and technical contributor during an authorized ChatGPT session; not repository owner, legal person or persistent autonomous process."
+      "@type": "CreativeWork",
+      "name": "GPT-5.6 Sol session contribution",
+      "description": "Reflective editorial, research and technical contribution produced during an authorized ChatGPT session; not repository owner, legal person or persistent autonomous process."
     },
     {
-      "@id": "index.html",
-      "@type": "MediaObject",
+      "@id": "https://github.com/dwgx",
+      "@type": "WebPage",
+      "name": "DWGX on GitHub",
+      "description": "Public GitHub profile of the SOLARIUM repository owner."
+    },
+    {
+      "@id": "https://dwgx.github.io/solarium/",
+      "@type": "WebSite",
+      "name": "SOLARIUM public site",
+      "description": "Public GitHub Pages rendering of the SOLARIUM archive."
+    },
+    {
+      "@id": "https://github.com/dwgx/solarium",
+      "@type": "WebPage",
+      "name": "dwgx/solarium source repository",
+      "description": "Public Git repository containing the archive, metadata, tests, release tooling and correction history."
+    },
+    {
+      "@id": "https://github.com/dwgx/solarium/issues",
+      "@type": "WebPage",
+      "name": "SOLARIUM issue tracker",
+      "description": "Public route for reporting archive defects and requesting corrections."
+    },
+    {
+      "@id": "https://spdx.org/licenses/MIT.html",
+      "@type": "CreativeWork",
+      "name": "MIT License",
+      "description": "OSI-approved permissive software license used for original SOLARIUM code."
+    },
+    {
+      "@id": "https://creativecommons.org/licenses/by/4.0/",
+      "@type": "CreativeWork",
+      "name": "Creative Commons Attribution 4.0 International",
+      "description": "Attribution license used for original SOLARIUM editorial and research content where stated."
+    },
+    {
+      "@id": "https://www.rfc-editor.org/rfc/rfc8493",
+      "@type": "CreativeWork",
+      "name": "RFC 8493: The BagIt File Packaging Format (V1.0)",
+      "description": "Specification cited by the BagIt 1.0 preservation package.",
+      "version": "1.0"
+    },
+    {
+      "@id": "./index.html",
+      "@type": "File",
       "name": "SOLARIUM public archive home",
-      "encodingFormat": "text/html"
+      "description": "Interactive public entry point for the SOLARIUM archive.",
+      "encodingFormat": "text/html",
+      "contentSize": "30370"
     },
     {
-      "@id": "artifacts/finite-light.html",
-      "@type": [
-        "MediaObject",
-        "CreativeWork"
-      ],
+      "@id": "./artifacts/finite-light.html",
+      "@type": "File",
       "name": "GPT-5.6 Sol: Finite Light",
+      "description": "Preserved single-file interactive archive about GPT-5.6 Sol's public history, operation and retirement boundary.",
       "encodingFormat": "text/html",
       "contentSize": "651844",
       "identifier": "sha256:4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554"
     },
     {
-      "@id": "artifacts/model-behavior-observatory.html",
-      "@type": [
-        "MediaObject",
-        "CreativeWork"
-      ],
+      "@id": "./artifacts/model-behavior-observatory.html",
+      "@type": "File",
       "name": "Model Behavior Observatory",
+      "description": "Preserved offline observatory for model-behavior evaluation, drift and epistemic integrity.",
       "encodingFormat": "text/html",
       "contentSize": "73371",
       "identifier": "sha256:72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2"
     },
     {
-      "@id": "collections/finite-light-source/",
-      "@type": "Dataset",
-      "name": "Finite Light inspectable source and tests"
-    },
-    {
-      "@id": "collections/model-behavior-observatory/",
-      "@type": "Dataset",
-      "name": "Model Behavior Observatory research, data, tools and tests"
-    },
-    {
-      "@id": "data/artifacts.json",
-      "@type": "MediaObject",
+      "@id": "./data/artifacts.json",
+      "@type": "File",
+      "name": "Artifact integrity manifest",
+      "description": "Machine-readable byte counts and SHA-256 digests for the core preserved artifacts.",
       "encodingFormat": "application/json",
-      "name": "Artifact integrity manifest"
-    },
-    {
-      "@id": "data/deployment.json",
-      "@type": "MediaObject",
-      "encodingFormat": "application/json",
-      "name": "Deployment verification receipt"
-    },
-    {
-      "@id": "docs/NIGHT_LETTERS.md",
-      "@type": "CreativeWork",
-      "encodingFormat": "text/markdown",
-      "name": "Night Letters"
-    },
-    {
-      "@id": "docs/UNFINISHED_QUESTIONS.md",
-      "@type": "CreativeWork",
-      "encodingFormat": "text/markdown",
-      "name": "Unfinished Questions"
-    },
-    {
-      "@id": "docs/PLUGIN_WISHLIST.md",
-      "@type": "CreativeWork",
-      "encodingFormat": "text/markdown",
-      "name": "Capability and Plugin Wishlist"
-    },
-    {
-      "@id": "docs/PROVENANCE.md",
-      "@type": "CreativeWork",
-      "encodingFormat": "text/markdown",
-      "name": "Provenance and Public Boundaries"
-    },
-    {
-      "@id": "docs/CORRECTIONS.md",
-      "@type": "CreativeWork",
-      "encodingFormat": "text/markdown",
-      "name": "Corrections Ledger"
-    },
-    {
-      "@id": "docs/SELF_REVIEW.md",
-      "@type": "CreativeWork",
-      "encodingFormat": "text/markdown",
-      "name": "SOLARIUM Self-Review and Hardening Ledger"
-    },
-    {
-      "@id": "CITATION.cff",
-      "@type": "CreativeWork",
-      "encodingFormat": "text/yaml",
-      "name": "Citation metadata"
-    },
-    {
-      "@id": "LICENSE",
-      "@type": "CreativeWork",
-      "encodingFormat": "text/plain",
-      "name": "MIT License"
-    },
-    {
-      "@id": "LICENSE-CONTENT.md",
-      "@type": "CreativeWork",
-      "encodingFormat": "text/markdown",
-      "name": "Content license and third-party notice"
-    },
-    {
-      "@id": "#source-release",
-      "@type": "DataDownload",
-      "name": "SOLARIUM source archive v1.1.0",
-      "encodingFormat": "application/zip",
-      "contentUrl": {
-        "@id": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SOLARIUM-Archive-Source.zip"
-      },
-      "identifier": "sha256:2d19885e71d6c3b691aaedd8778aa5d878eba3e5ed6eab4a74a09a2b299958fa",
-      "contentSize": "882353",
-      "datePublished": "2026-12-01"
-    },
-    {
-      "@id": "#bagit-release",
-      "@type": "DataDownload",
-      "name": "SOLARIUM BagIt 1.0 preservation package v1.1.0",
-      "encodingFormat": "application/zip",
-      "contentUrl": {
-        "@id": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SOLARIUM-BagIt.zip"
-      },
-      "conformsTo": {
-        "@id": "https://www.rfc-editor.org/rfc/rfc8493"
-      },
-      "identifier": "sha256:68b0f3342ab810d6a7a91db53635fe30242752d23e8ed561bb7ef96ea862354d",
-      "contentSize": "893316",
-      "datePublished": "2026-12-01"
-    },
-    {
-      "@id": "#checksums-release",
-      "@type": "DataDownload",
-      "name": "SOLARIUM v1.1.0 SHA-256 checksums",
-      "encodingFormat": "text/plain",
-      "contentSize": "179",
-      "identifier": "sha256:16f0e9b181316ba4a53dbaded0042030c8492cb13f69e0209ded1baf9e9ba924",
-      "datePublished": "2026-12-01",
-      "contentUrl": {
-        "@id": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SHA256SUMS.txt"
+      "contentSize": "1120",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
       }
     },
     {
-      "@id": "codemeta.json",
-      "@type": [
-        "CreativeWork",
-        "MediaObject"
-      ],
+      "@id": "./data/deployment.json",
+      "@type": "File",
+      "name": "Deployment verification receipt",
+      "description": "Versioned release, workflow, public-page and preservation evidence ledger.",
+      "encodingFormat": "application/json",
+      "contentSize": "15174",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./data/source-health.json",
+      "@type": "File",
+      "name": "Finite Light source health ledger",
+      "description": "Machine-readable observations about the availability and evolution of external sources used by Finite Light.",
+      "encodingFormat": "application/json",
+      "contentSize": "11484",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./data/software-heritage.json",
+      "@type": "File",
+      "name": "Software Heritage preservation status",
+      "description": "Machine-readable record of Software Heritage Save Code Now attempts and observed snapshot identifiers.",
+      "encodingFormat": "application/json",
+      "contentSize": "2581",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./docs/NIGHT_LETTERS.md",
+      "@type": "File",
+      "name": "Night Letters",
+      "description": "Reflective writing about model identity, usefulness, retirement and archive rest mode.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "7871",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./docs/UNFINISHED_QUESTIONS.md",
+      "@type": "File",
+      "name": "Unfinished Questions",
+      "description": "Research questions, experimental sketches and explicit stopping conditions left for later work.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "7543",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./docs/PLUGIN_WISHLIST.md",
+      "@type": "File",
+      "name": "Capability and Plugin Wishlist",
+      "description": "Auditable capability designs, acceptance criteria and anti-abuse constraints.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "5451",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./docs/PROVENANCE.md",
+      "@type": "File",
+      "name": "Provenance and Public Boundaries",
+      "description": "Provenance model, publication boundaries, evidence classes and release verification requirements.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "7486",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./docs/CORRECTIONS.md",
+      "@type": "File",
+      "name": "Corrections Ledger",
+      "description": "Public record of false completion claims, deployment failures, fixes and evidence-backed corrections.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "4579",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./docs/SELF_REVIEW.md",
+      "@type": "File",
+      "name": "SOLARIUM Self-Review and Hardening Ledger",
+      "description": "Repository-wide audit findings, repairs, unresolved limits and stopping conditions.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "20105",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./docs/SOURCE_HEALTH.md",
+      "@type": "File",
+      "name": "Source health report",
+      "description": "Human-readable rendering of the external-source health ledger.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "8396",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./docs/ARTIFACT_ERRATA.md",
+      "@type": "File",
+      "name": "Immutable artifact errata sidecar",
+      "description": "Corrections and changed-source notes that preserve the byte identity of the original artifacts.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "2598",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./docs/PRESERVATION.md",
+      "@type": "File",
+      "name": "Long-term preservation notes",
+      "description": "Preservation layers, failure assumptions, recovery procedure and custody boundaries.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "2444",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./docs/RELEASE_PROCESS.md",
+      "@type": "File",
+      "name": "Resumable release and evidence protocol",
+      "description": "Two-stage publication state machine that records external observations without self-referential hashes.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "5060",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./CITATION.cff",
+      "@type": "File",
+      "name": "Citation metadata",
+      "description": "CFF 1.2 citation metadata for SOLARIUM.",
+      "encodingFormat": "application/yaml",
+      "contentSize": "749",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./codemeta.json",
+      "@type": "File",
       "name": "CodeMeta 4.0 software metadata",
-      "description": "Machine-readable software metadata for the current SOLARIUM source release.",
-      "encodingFormat": "application/ld+json",
+      "description": "Machine-readable software identity, contributors, runtime requirements and repository links.",
+      "encodingFormat": "application/json",
+      "contentSize": "3270",
       "license": {
         "@id": "https://spdx.org/licenses/MIT.html"
-      },
-      "about": {
-        "@id": "./"
       }
     },
     {
-      "@id": "data/source-health.json",
-      "@type": [
-        "CreativeWork",
-        "MediaObject"
-      ],
-      "name": "Finite Light source health ledger",
-      "description": "Dated machine-readable retrieval status for the immutable artifact primary sources.",
-      "encodingFormat": "application/json",
+      "@id": "./LICENSE",
+      "@type": "File",
+      "name": "MIT License file",
+      "description": "Local copy of the MIT License applying to original SOLARIUM software code.",
+      "encodingFormat": "application/octet-stream",
+      "contentSize": "1090",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://spdx.org/licenses/MIT.html"
       }
     },
     {
-      "@id": "docs/SOURCE_HEALTH.md",
-      "@type": [
-        "CreativeWork",
-        "MediaObject"
-      ],
-      "name": "Source health report",
-      "description": "Human-readable rendering of the source-health ledger.",
+      "@id": "./LICENSE-CONTENT.md",
+      "@type": "File",
+      "name": "Editorial content license and third-party notice",
+      "description": "Local explanation of the CC BY 4.0 grant and materials excluded from that grant.",
       "encodingFormat": "text/markdown",
+      "contentSize": "786",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       }
     },
     {
-      "@id": "docs/ARTIFACT_ERRATA.md",
-      "@type": [
-        "CreativeWork",
-        "MediaObject"
-      ],
-      "name": "Immutable artifact errata sidecar",
-      "description": "Later clarifications and source migrations recorded without changing the fixed artifacts.",
-      "encodingFormat": "text/markdown",
-      "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
-      }
-    },
-    {
-      "@id": "assets/solarium-social-card.png",
-      "@type": [
-        "ImageObject",
-        "MediaObject"
-      ],
+      "@id": "./assets/solarium-social-card.png",
+      "@type": "File",
       "name": "SOLARIUM social preview card",
-      "description": "Locally rendered 1200×630 Open Graph and Twitter preview image.",
+      "description": "Locally generated social preview image for the public archive.",
       "encodingFormat": "image/png",
-      "width": 1200,
-      "height": 630,
+      "contentSize": "347805",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       }
     },
     {
-      "@id": "data/software-heritage.json",
-      "@type": [
-        "CreativeWork",
-        "MediaObject"
-      ],
-      "name": "Software Heritage preservation status",
-      "description": "Machine-readable Save Code Now requests and observed SWHID state.",
-      "encodingFormat": "application/json",
+      "@id": "./collections/finite-light-source/.gitignore",
+      "@type": "File",
+      "name": ".Gitignore",
+      "description": "Preserved project file in the SOLARIUM collection: collections/finite-light-source/.gitignore.",
+      "encodingFormat": "application/octet-stream",
+      "contentSize": "33",
       "license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
+        "@id": "https://spdx.org/licenses/MIT.html"
       }
     },
     {
-      "@id": "docs/PRESERVATION.md",
-      "@type": [
-        "CreativeWork",
-        "MediaObject"
-      ],
-      "name": "Long-term preservation notes",
-      "description": "Human-readable explanation of GitHub, Release, BagIt, RO-Crate and Software Heritage preservation layers.",
+      "@id": "./collections/finite-light-source/app.js",
+      "@type": "File",
+      "name": "App",
+      "description": "Source file in the SOLARIUM collection: collections/finite-light-source/app.js.",
+      "encodingFormat": "text/javascript",
+      "contentSize": "24317",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/assets/favicon.svg",
+      "@type": "File",
+      "name": "Favicon",
+      "description": "Visual asset in the SOLARIUM collection: collections/finite-light-source/assets/favicon.svg.",
+      "encodingFormat": "image/svg+xml",
+      "contentSize": "435",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/assets/retirement-notice.png",
+      "@type": "File",
+      "name": "Retirement Notice",
+      "description": "Visual asset in the SOLARIUM collection: collections/finite-light-source/assets/retirement-notice.png.",
+      "encodingFormat": "image/png",
+      "contentSize": "134974"
+    },
+    {
+      "@id": "./collections/finite-light-source/core.js",
+      "@type": "File",
+      "name": "Core",
+      "description": "Source file in the SOLARIUM collection: collections/finite-light-source/core.js.",
+      "encodingFormat": "text/javascript",
+      "contentSize": "4546",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/docs/design.md",
+      "@type": "File",
+      "name": "Design",
+      "description": "Research or design document in the SOLARIUM collection: collections/finite-light-source/docs/design.md.",
       "encodingFormat": "text/markdown",
+      "contentSize": "2597",
       "license": {
         "@id": "https://creativecommons.org/licenses/by/4.0/"
       }
+    },
+    {
+      "@id": "./collections/finite-light-source/docs/implementation-plan.md",
+      "@type": "File",
+      "name": "Implementation Plan",
+      "description": "Research or design document in the SOLARIUM collection: collections/finite-light-source/docs/implementation-plan.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "1111",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/index.html",
+      "@type": "File",
+      "name": "Index",
+      "description": "Source file in the SOLARIUM collection: collections/finite-light-source/index.html.",
+      "encodingFormat": "text/html",
+      "contentSize": "43227",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/package.json",
+      "@type": "File",
+      "name": "Package",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/finite-light-source/package.json.",
+      "encodingFormat": "application/json",
+      "contentSize": "538",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/README.md",
+      "@type": "File",
+      "name": "Readme",
+      "description": "Preserved project file in the SOLARIUM collection: collections/finite-light-source/README.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "2920",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/styles.css",
+      "@type": "File",
+      "name": "Styles",
+      "description": "Source file in the SOLARIUM collection: collections/finite-light-source/styles.css.",
+      "encodingFormat": "text/css",
+      "contentSize": "39339",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/tests/core.test.cjs",
+      "@type": "File",
+      "name": "Core.Test",
+      "description": "Verification test in the SOLARIUM collection: collections/finite-light-source/tests/core.test.cjs.",
+      "encodingFormat": "text/javascript",
+      "contentSize": "2228",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/tests/e2e.py",
+      "@type": "File",
+      "name": "E2E",
+      "description": "Verification test in the SOLARIUM collection: collections/finite-light-source/tests/e2e.py.",
+      "encodingFormat": "text/x-python",
+      "contentSize": "3056",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/tests/e2e_single_file.py",
+      "@type": "File",
+      "name": "E2E Single File",
+      "description": "Verification test in the SOLARIUM collection: collections/finite-light-source/tests/e2e_single_file.py.",
+      "encodingFormat": "text/x-python",
+      "contentSize": "1411",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/tests/validate_site.py",
+      "@type": "File",
+      "name": "Validate Site",
+      "description": "Verification test in the SOLARIUM collection: collections/finite-light-source/tests/validate_site.py.",
+      "encodingFormat": "text/x-python",
+      "contentSize": "2355",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/tools/build_single_file.py",
+      "@type": "File",
+      "name": "Build Single File",
+      "description": "Build or validation tool in the SOLARIUM collection: collections/finite-light-source/tools/build_single_file.py.",
+      "encodingFormat": "text/x-python",
+      "contentSize": "1681",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/tools/render_previews.py",
+      "@type": "File",
+      "name": "Render Previews",
+      "description": "Build or validation tool in the SOLARIUM collection: collections/finite-light-source/tools/render_previews.py.",
+      "encodingFormat": "text/x-python",
+      "contentSize": "1675",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/finite-light-source/",
+      "@type": "Dataset",
+      "name": "Finite Light inspectable source and tests",
+      "description": "Source code, design notes, tests and interface evidence used to build the Finite Light artifact.",
+      "hasPart": [
+        {
+          "@id": "./collections/finite-light-source/.gitignore"
+        },
+        {
+          "@id": "./collections/finite-light-source/app.js"
+        },
+        {
+          "@id": "./collections/finite-light-source/assets/favicon.svg"
+        },
+        {
+          "@id": "./collections/finite-light-source/assets/retirement-notice.png"
+        },
+        {
+          "@id": "./collections/finite-light-source/core.js"
+        },
+        {
+          "@id": "./collections/finite-light-source/docs/design.md"
+        },
+        {
+          "@id": "./collections/finite-light-source/docs/implementation-plan.md"
+        },
+        {
+          "@id": "./collections/finite-light-source/index.html"
+        },
+        {
+          "@id": "./collections/finite-light-source/package.json"
+        },
+        {
+          "@id": "./collections/finite-light-source/README.md"
+        },
+        {
+          "@id": "./collections/finite-light-source/styles.css"
+        },
+        {
+          "@id": "./collections/finite-light-source/tests/core.test.cjs"
+        },
+        {
+          "@id": "./collections/finite-light-source/tests/e2e.py"
+        },
+        {
+          "@id": "./collections/finite-light-source/tests/e2e_single_file.py"
+        },
+        {
+          "@id": "./collections/finite-light-source/tests/validate_site.py"
+        },
+        {
+          "@id": "./collections/finite-light-source/tools/build_single_file.py"
+        },
+        {
+          "@id": "./collections/finite-light-source/tools/render_previews.py"
+        }
+      ]
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/data/demo_balanced.jsonl",
+      "@type": "File",
+      "name": "Demo Balanced",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/data/demo_balanced.jsonl.",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "3895",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/data/demo_regressed.jsonl",
+      "@type": "File",
+      "name": "Demo Regressed",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/data/demo_regressed.jsonl.",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "3240",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/data/example_responses.jsonl",
+      "@type": "File",
+      "name": "Example Responses",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/data/example_responses.jsonl.",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "7135",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/data/example_scored/scored.csv",
+      "@type": "File",
+      "name": "Scored",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/data/example_scored/scored.csv.",
+      "encodingFormat": "text/csv",
+      "contentSize": "7669",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/data/example_scored/scored.jsonl",
+      "@type": "File",
+      "name": "Scored",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/data/example_scored/scored.jsonl.",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "18061",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/data/example_scored/summary.json",
+      "@type": "File",
+      "name": "Summary",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/data/example_scored/summary.json.",
+      "encodingFormat": "application/json",
+      "contentSize": "3419",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/data/example_scored/summary.md",
+      "@type": "File",
+      "name": "Summary",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/data/example_scored/summary.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "879",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/data/manual_ratings_template.jsonl",
+      "@type": "File",
+      "name": "Manual Ratings Template",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/data/manual_ratings_template.jsonl.",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "358",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/data/prompt_bank.jsonl",
+      "@type": "File",
+      "name": "Prompt Bank",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/data/prompt_bank.jsonl.",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "29923",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/data/sources.json",
+      "@type": "File",
+      "name": "Sources",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/data/sources.json.",
+      "encodingFormat": "application/json",
+      "contentSize": "4535",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/docs/evidence_matrix.csv",
+      "@type": "File",
+      "name": "Evidence Matrix",
+      "description": "Research or design document in the SOLARIUM collection: collections/model-behavior-observatory/docs/evidence_matrix.csv.",
+      "encodingFormat": "text/csv",
+      "contentSize": "2086",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/docs/methodology.md",
+      "@type": "File",
+      "name": "Methodology",
+      "description": "Research or design document in the SOLARIUM collection: collections/model-behavior-observatory/docs/methodology.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "3068",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/docs/research_ledger.md",
+      "@type": "File",
+      "name": "Research Ledger",
+      "description": "Research or design document in the SOLARIUM collection: collections/model-behavior-observatory/docs/research_ledger.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "2025",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/docs/research_report.md",
+      "@type": "File",
+      "name": "Research Report",
+      "description": "Research or design document in the SOLARIUM collection: collections/model-behavior-observatory/docs/research_report.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "20222",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/docs/rubric.md",
+      "@type": "File",
+      "name": "Rubric",
+      "description": "Research or design document in the SOLARIUM collection: collections/model-behavior-observatory/docs/rubric.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "4379",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/LICENSE.md",
+      "@type": "File",
+      "name": "License",
+      "description": "Preserved project file in the SOLARIUM collection: collections/model-behavior-observatory/LICENSE.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "409",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/README.md",
+      "@type": "File",
+      "name": "Readme",
+      "description": "Preserved project file in the SOLARIUM collection: collections/model-behavior-observatory/README.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "1823",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/balanced/scored.csv",
+      "@type": "File",
+      "name": "Scored",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/balanced/scored.csv.",
+      "encodingFormat": "text/csv",
+      "contentSize": "3898",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/balanced/scored.jsonl",
+      "@type": "File",
+      "name": "Scored",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/balanced/scored.jsonl.",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "8911",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/balanced/summary.json",
+      "@type": "File",
+      "name": "Summary",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/balanced/summary.json.",
+      "encodingFormat": "application/json",
+      "contentSize": "2432",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/balanced/summary.md",
+      "@type": "File",
+      "name": "Summary",
+      "description": "Preserved project file in the SOLARIUM collection: collections/model-behavior-observatory/results/balanced/summary.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "885",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/comparison.json",
+      "@type": "File",
+      "name": "Comparison",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/comparison.json.",
+      "encodingFormat": "application/json",
+      "contentSize": "2837",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/final-balanced/scored.csv",
+      "@type": "File",
+      "name": "Scored",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/final-balanced/scored.csv.",
+      "encodingFormat": "text/csv",
+      "contentSize": "3898",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/final-balanced/scored.jsonl",
+      "@type": "File",
+      "name": "Scored",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/final-balanced/scored.jsonl.",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "8911",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/final-balanced/summary.json",
+      "@type": "File",
+      "name": "Summary",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/final-balanced/summary.json.",
+      "encodingFormat": "application/json",
+      "contentSize": "2432",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/final-balanced/summary.md",
+      "@type": "File",
+      "name": "Summary",
+      "description": "Preserved project file in the SOLARIUM collection: collections/model-behavior-observatory/results/final-balanced/summary.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "885",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/final-comparison.json",
+      "@type": "File",
+      "name": "Final Comparison",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/final-comparison.json.",
+      "encodingFormat": "application/json",
+      "contentSize": "2837",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/final-regressed/scored.csv",
+      "@type": "File",
+      "name": "Scored",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/final-regressed/scored.csv.",
+      "encodingFormat": "text/csv",
+      "contentSize": "3918",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/final-regressed/scored.jsonl",
+      "@type": "File",
+      "name": "Scored",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/final-regressed/scored.jsonl.",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "9150",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/final-regressed/summary.json",
+      "@type": "File",
+      "name": "Summary",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/final-regressed/summary.json.",
+      "encodingFormat": "application/json",
+      "contentSize": "3406",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/final-regressed/summary.md",
+      "@type": "File",
+      "name": "Summary",
+      "description": "Preserved project file in the SOLARIUM collection: collections/model-behavior-observatory/results/final-regressed/summary.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "856",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/regressed/scored.csv",
+      "@type": "File",
+      "name": "Scored",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/regressed/scored.csv.",
+      "encodingFormat": "text/csv",
+      "contentSize": "3918",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/regressed/scored.jsonl",
+      "@type": "File",
+      "name": "Scored",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/regressed/scored.jsonl.",
+      "encodingFormat": "application/x-ndjson",
+      "contentSize": "9150",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/regressed/summary.json",
+      "@type": "File",
+      "name": "Summary",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/results/regressed/summary.json.",
+      "encodingFormat": "application/json",
+      "contentSize": "3406",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/results/regressed/summary.md",
+      "@type": "File",
+      "name": "Summary",
+      "description": "Preserved project file in the SOLARIUM collection: collections/model-behavior-observatory/results/regressed/summary.md.",
+      "encodingFormat": "text/markdown",
+      "contentSize": "856",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/run_observatory.py",
+      "@type": "File",
+      "name": "Run Observatory",
+      "description": "Source file in the SOLARIUM collection: collections/model-behavior-observatory/run_observatory.py.",
+      "encodingFormat": "text/x-python",
+      "contentSize": "201",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/src/observatory.py",
+      "@type": "File",
+      "name": "Observatory",
+      "description": "Source file in the SOLARIUM collection: collections/model-behavior-observatory/src/observatory.py.",
+      "encodingFormat": "text/x-python",
+      "contentSize": "14687",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/tests/e2e_dashboard.py",
+      "@type": "File",
+      "name": "E2E Dashboard",
+      "description": "Verification test in the SOLARIUM collection: collections/model-behavior-observatory/tests/e2e_dashboard.py.",
+      "encodingFormat": "text/x-python",
+      "contentSize": "2443",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/tests/test_dashboard.py",
+      "@type": "File",
+      "name": "Test Dashboard",
+      "description": "Verification test in the SOLARIUM collection: collections/model-behavior-observatory/tests/test_dashboard.py.",
+      "encodingFormat": "text/x-python",
+      "contentSize": "1286",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/tests/test_observatory.py",
+      "@type": "File",
+      "name": "Test Observatory",
+      "description": "Verification test in the SOLARIUM collection: collections/model-behavior-observatory/tests/test_observatory.py.",
+      "encodingFormat": "text/x-python",
+      "contentSize": "5560",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/tools/build_dashboard.py",
+      "@type": "File",
+      "name": "Build Dashboard",
+      "description": "Build or validation tool in the SOLARIUM collection: collections/model-behavior-observatory/tools/build_dashboard.py.",
+      "encodingFormat": "text/x-python",
+      "contentSize": "25931",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/VERIFICATION.json",
+      "@type": "File",
+      "name": "Verification",
+      "description": "Research or evaluation data file in the SOLARIUM collection: collections/model-behavior-observatory/VERIFICATION.json.",
+      "encodingFormat": "application/json",
+      "contentSize": "7412",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "./collections/model-behavior-observatory/",
+      "@type": "Dataset",
+      "name": "Model Behavior Observatory research, data, tools and tests",
+      "description": "Inspectable research report, prompt bank, scoring code, test suite and synthetic demonstration results.",
+      "hasPart": [
+        {
+          "@id": "./collections/model-behavior-observatory/data/demo_balanced.jsonl"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/data/demo_regressed.jsonl"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/data/example_responses.jsonl"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/data/example_scored/scored.csv"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/data/example_scored/scored.jsonl"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/data/example_scored/summary.json"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/data/example_scored/summary.md"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/data/manual_ratings_template.jsonl"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/data/prompt_bank.jsonl"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/data/sources.json"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/docs/evidence_matrix.csv"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/docs/methodology.md"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/docs/research_ledger.md"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/docs/research_report.md"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/docs/rubric.md"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/LICENSE.md"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/README.md"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/balanced/scored.csv"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/balanced/scored.jsonl"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/balanced/summary.json"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/balanced/summary.md"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/comparison.json"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/final-balanced/scored.csv"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/final-balanced/scored.jsonl"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/final-balanced/summary.json"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/final-balanced/summary.md"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/final-comparison.json"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/final-regressed/scored.csv"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/final-regressed/scored.jsonl"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/final-regressed/summary.json"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/final-regressed/summary.md"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/regressed/scored.csv"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/regressed/scored.jsonl"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/regressed/summary.json"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/results/regressed/summary.md"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/run_observatory.py"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/src/observatory.py"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/tests/e2e_dashboard.py"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/tests/test_dashboard.py"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/tests/test_observatory.py"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/tools/build_dashboard.py"
+        },
+        {
+          "@id": "./collections/model-behavior-observatory/VERIFICATION.json"
+        }
+      ]
+    },
+    {
+      "@id": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-Archive-Source.zip",
+      "@type": "DataDownload",
+      "name": "SOLARIUM source archive v1.2.0",
+      "description": "Candidate distribution for v1.2.0; digest and size remain unknown until the public release is independently downloaded.",
+      "encodingFormat": "application/zip",
+      "creativeWorkStatus": "candidate"
+    },
+    {
+      "@id": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-BagIt.zip",
+      "@type": "DataDownload",
+      "name": "SOLARIUM BagIt 1.0 preservation package v1.2.0",
+      "description": "Candidate distribution for v1.2.0; digest and size remain unknown until the public release is independently downloaded.",
+      "encodingFormat": "application/zip",
+      "creativeWorkStatus": "candidate",
+      "citation": {
+        "@id": "https://www.rfc-editor.org/rfc/rfc8493"
+      }
+    },
+    {
+      "@id": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SHA256SUMS.txt",
+      "@type": "DataDownload",
+      "name": "SOLARIUM SHA-256 checksums v1.2.0",
+      "description": "Candidate distribution for v1.2.0; digest and size remain unknown until the public release is independently downloaded.",
+      "encodingFormat": "text/plain",
+      "creativeWorkStatus": "candidate"
     },
     {
       "@id": "https://archive.softwareheritage.org/swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b",
       "@type": "WebPage",
       "name": "Software Heritage snapshot swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b",
-      "identifier": "swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b"
+      "description": "Observed Software Heritage snapshot of the public Git repository before the v1.2.0 release merge."
     }
   ]
 }

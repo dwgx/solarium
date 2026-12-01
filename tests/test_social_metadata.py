@@ -14,10 +14,10 @@ IMAGE = ROOT / "assets" / "solarium-social-card.png"
 class SocialMetadataTests(unittest.TestCase):
     def test_social_card_is_not_excluded_from_version_control(self) -> None:
         ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
-        self.assertNotIn("assets/solarium-social-card.png", ignored)
+        self.assertNotIn("./assets/solarium-social-card.png", ignored)
 
     def test_social_card_is_a_1200_by_630_png(self) -> None:
-        self.assertTrue(IMAGE.is_file(), "assets/solarium-social-card.png")
+        self.assertTrue(IMAGE.is_file(), "./assets/solarium-social-card.png")
         data = IMAGE.read_bytes()
         self.assertGreater(len(data), 10_000)
         self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
@@ -65,10 +65,10 @@ class SocialMetadataTests(unittest.TestCase):
         self.assertIn("./assets/solarium-social-card.png", worker)
         crate = json.loads((ROOT / "ro-crate-metadata.json").read_text(encoding="utf-8"))
         graph = {item["@id"]: item for item in crate["@graph"]}
-        self.assertIn("assets/solarium-social-card.png", graph)
-        self.assertEqual(graph["assets/solarium-social-card.png"]["encodingFormat"], "image/png")
+        self.assertIn("./assets/solarium-social-card.png", graph)
+        self.assertEqual(graph["./assets/solarium-social-card.png"]["encodingFormat"], "image/png")
         parts = {item["@id"] for item in graph["./"]["hasPart"]}
-        self.assertIn("assets/solarium-social-card.png", parts)
+        self.assertIn("./assets/solarium-social-card.png", parts)
 
 
 if __name__ == "__main__":

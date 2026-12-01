@@ -47,9 +47,9 @@ class CodeMetaTests(unittest.TestCase):
         crate = json.loads((ROOT / "ro-crate-metadata.json").read_text(encoding="utf-8"))
         graph = {item["@id"]: item for item in crate["@graph"]}
         parts = {item["@id"] for item in graph["./"]["hasPart"]}
-        self.assertIn("codemeta.json", parts)
-        self.assertEqual(graph["codemeta.json"]["@type"], ["CreativeWork", "MediaObject"])
-        self.assertEqual(graph["codemeta.json"]["encodingFormat"], "application/ld+json")
+        self.assertIn("./codemeta.json", parts)
+        self.assertEqual(graph["./codemeta.json"]["@type"], "File")
+        self.assertEqual(graph["./codemeta.json"]["encodingFormat"], "application/json")
 
     def test_codemeta_release_link_matches_current_version(self) -> None:
         metadata = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))

@@ -1,6 +1,6 @@
 {
   "name": "solarium-archive",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,7 +15,11 @@
     "test:offline": "node --test tests/offline.test.mjs",
     "test:html": "html-validate index.html 404.html",
     "bootstrap": "python tools/bootstrap.py",
-    "verify": "python tools/verify.py"
+    "verify": "python tools/verify.py",
+    "metadata:rocrate": "python tools/build_ro_crate.py",
+    "metadata:rocrate:check": "python tools/build_ro_crate.py --check",
+    "test:rocrate": "python tools/validate_ro_crate.py",
+    "release:status": "python tools/release_evidence.py status"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

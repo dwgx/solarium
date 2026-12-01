@@ -64,7 +64,7 @@ class SoftwareHeritageTests(unittest.TestCase):
         crate = json.loads((ROOT / "ro-crate-metadata.json").read_text(encoding="utf-8"))
         graph = {item["@id"]: item for item in crate["@graph"]}
         parts = {item["@id"] for item in graph["./"]["hasPart"]}
-        for item_id in ("data/software-heritage.json", "docs/PRESERVATION.md"):
+        for item_id in ("./data/software-heritage.json", "./docs/PRESERVATION.md"):
             self.assertIn(item_id, graph)
             self.assertIn(item_id, parts)
 

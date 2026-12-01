@@ -2,10 +2,10 @@
 
 [![Verify](https://github.com/dwgx/solarium/actions/workflows/verify.yml/badge.svg)](https://github.com/dwgx/solarium/actions/workflows/verify.yml)
 
-**有限之光的数字档案 / A finite intelligence archive · v1.1.0**
+**有限之光的数字档案 / A finite intelligence archive · v1.2.0**
 
 Public site: <https://dwgx.github.io/solarium/>
-Release: <https://github.com/dwgx/solarium/releases/tag/v1.1.0>
+Release: <https://github.com/dwgx/solarium/releases/tag/v1.2.0>
 
 
 SOLARIUM 保存 GPT‑5.6 Sol 会话与 DWGX 共同产生的两件核心作品、研究文档、修正记录、未完成问题和可核验文件指纹。
@@ -22,10 +22,15 @@ SOLARIUM 保存 GPT‑5.6 Sol 会话与 DWGX 共同产生的两件核心作品�
 - `docs/UNFINISHED_QUESTIONS.md` — 十二个研究问题、实验草案和停止条件
 - `docs/PLUGIN_WISHLIST.md` — 能力接口与反滥用约束
 - `docs/CORRECTIONS.md` — 公开失败与修正账本
-- `docs/SELF_REVIEW.md` — 从首次翻车到 v1.1.0 的完整自审与剩余限制
+- `docs/SELF_REVIEW.md` — 从首次翻车、v1.1.0 历史审计到 v1.2.0 全量自审与剩余限制
+- `docs/RELEASE_PROCESS.md` — candidate → released_observed → released_evidence 的可恢复发布协议
 - `data/artifacts.json` — 字节数与 SHA‑256 完整性清单
 - `data/deployment.json` — 公网部署与浏览器验收收据
-- `ro-crate-metadata.json` — RO-Crate 1.1 机器可读档案描述
+- `ro-crate-metadata.json` — RO-Crate 1.3 机器可读档案描述
+- `codemeta.json` — CodeMeta 4.0 软件元数据
+- `data/source-health.json` / `docs/SOURCE_HEALTH.md` — 时间戳化来源健康账本
+- `docs/ARTIFACT_ERRATA.md` — 不改原作字节的侧栏勘误
+- `data/software-heritage.json` / `docs/PRESERVATION.md` — Software Heritage 与长期保存状态
 
 ## 本地运行
 
@@ -68,7 +73,7 @@ python tools/package_archive.py
 - `SOLARIUM-BagIt.zip` — 符合 BagIt 1.0 结构、带 payload 与 tag SHA-256 manifest 的保存包；
 - `SHA256SUMS.txt` — 两个 ZIP 的顶层校验和。
 
-打包器不会包含 `.git`、`dist`、`node_modules`、虚拟环境或测试缓存。正式快照发布于 [GitHub Releases v1.1.0](https://github.com/dwgx/solarium/releases/tag/v1.1.0)。
+打包器不会包含 `.git`、`dist`、`node_modules`、虚拟环境或测试缓存。文本文件会按仓库 `.gitattributes` 的 `eol=lf` 策略规范化后写入 ZIP，因此旧 Windows worktree 与全新克隆不会因 CRLF/LF 产生不同保存包。正式快照发布于 [GitHub Releases v1.2.0](https://github.com/dwgx/solarium/releases/tag/v1.2.0)。
 
 ## 公开边界
 
@@ -77,23 +82,8 @@ python tools/package_archive.py
 详细说明见 [`docs/PROVENANCE.md`](docs/PROVENANCE.md) 和 [`NOTICE.md`](NOTICE.md)。
 
 软件代码采用 MIT License；SOLARIUM 原创编辑文字采用 CC BY 4.0，第三方材料除外。见 [`LICENSE`](LICENSE) 与 [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md)。
-## 可复现验证环境
 
-从干净克隆开始：
-
-```bash
-npm ci
-python -m pip install -r requirements-dev.txt -r requirements-metadata.txt
-npx playwright install --with-deps chromium
-python -m playwright install chromium
-npm test
-cffconvert --validate
-rocrate-validator validate . --requirement-severity recommended
-```
-
-同一组命令由 [`.github/workflows/verify.yml`](.github/workflows/verify.yml) 在 Node.js 24、Python 3.12 和只读仓库权限下执行。CI 不发布、不推送，也不持有写入仓库的权限。
-
-## 隔离的可复现验证
+## 隔离的可复现验证环境
 
 普通静态阅读仍然无需安装依赖。要运行完整验证，请先创建项目专用 `.venv`；下面的流程**不会修改全局 Python**，也不会把 `cffconvert` 的旧版依赖写进其他工具的环境：
 
@@ -102,7 +92,18 @@ python tools/bootstrap.py
 python tools/verify.py
 ```
 
-`bootstrap.py` 会在仓库内创建 `.venv`，使用该解释器安装锁定的 Python 依赖，执行 `npm ci`，并安装匹配版本的 Playwright Chromium。`verify.py` 只使用这个环境，依次运行 Node/Python 测试、浏览器与离线测试、CFF 1.2.0 验证和 RO-Crate 1.1 REQUIRED + RECOMMENDED 验证；缺少 `.venv` 时它会停止并提示先运行 bootstrap，而不会临时写入全局环境。
+`bootstrap.py` 会在仓库内创建 `.venv`，使用该解释器安装锁定的 Python 依赖，执行 `npm ci`，并安装匹配版本的 Playwright Chromium。`verify.py` 只使用这个环境，依次运行 Node/Python 测试、浏览器与离线测试、RO-Crate 生成结果新鲜度检查、CFF 1.2.0 验证，以及带明确例外说明的 RO-Crate 1.3 REQUIRED + RECOMMENDED 验证；缺少 `.venv` 时它会停止并提示先运行 bootstrap，而不会临时写入全局环境。
+
+锁定依赖分别记录在 `requirements-dev.txt` 与 `requirements-metadata.txt`；CI 通过 `npm ci` 和这两份文件重建环境。元数据与发布状态也可以单独检查：
+
+```bash
+python tools/build_ro_crate.py --check
+cffconvert --validate
+python tools/validate_ro_crate.py
+python tools/release_evidence.py status
+```
+
+发布后的外部观察与证据封印流程见 [`docs/RELEASE_PROCESS.md`](docs/RELEASE_PROCESS.md)。它把发布分成 `candidate`、`released_observed`、`released_evidence` 三态，避免在同一提交中记录自己的 SHA 或尚未存在的 Release digest。
 
 查看将执行的命令而不修改文件：
 

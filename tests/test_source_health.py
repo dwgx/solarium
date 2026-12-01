@@ -115,7 +115,7 @@ class SourceHealthTests(unittest.TestCase):
         crate = json.loads((ROOT / "ro-crate-metadata.json").read_text(encoding="utf-8"))
         graph = {item["@id"]: item for item in crate["@graph"]}
         parts = {item["@id"] for item in graph["./"]["hasPart"]}
-        for item_id in ("data/source-health.json", "docs/SOURCE_HEALTH.md", "docs/ARTIFACT_ERRATA.md"):
+        for item_id in ("./data/source-health.json", "./docs/SOURCE_HEALTH.md", "./docs/ARTIFACT_ERRATA.md"):
             self.assertIn(item_id, graph)
             self.assertIn(item_id, parts)
 

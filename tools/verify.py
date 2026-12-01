@@ -25,11 +25,12 @@ def venv_bin(venv: Path) -> Path:
 
 
 def build_verification_plan(venv: Path) -> list[list[str]]:
-    _ = Path(venv).resolve()
+    python = str(venv_python(Path(venv).resolve()))
     return [
         ["npm", "test"],
+        [python, "tools/build_ro_crate.py", "--check"],
         ["cffconvert", "--validate"],
-        ["rocrate-validator", "validate", ".", "--requirement-severity", "recommended"],
+        [python, "tools/validate_ro_crate.py"],
     ]
 
 
