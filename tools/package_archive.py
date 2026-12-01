@@ -1,35 +1,117 @@
 from __future__ import annotations
 
+import argparse
 import hashlib
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DIST = ROOT / "dist"
-NAME = "SOLARIUM-Archive-Source.zip"
-EXCLUDED_PARTS = {".git", "__pycache__", ".pytest_cache", "dist"}
+DEFAULT_DIST = ROOT / "dist"
+SOURCE_NAME = "SOLARIUM-Archive-Source.zip"
+BAG_NAME = "SOLARIUM-BagIt.zip"
+BAG_ROOT = "SOLARIUM-BagIt"
+FIXED_ZIP_TIME = (2026, 12, 1, 0, 0, 0)
+EXCLUDED_PARTS = {
+    ".git",
+    "__pycache__",
+    ".pytest_cache",
+    ".venv",
+    "node_modules",
+    "test-results",
+    "dist",
+}
+EXCLUDED_SUFFIXES = {".pyc", ".log"}
 
 
 def include(path: Path) -> bool:
     relative = path.relative_to(ROOT)
     if any(part in EXCLUDED_PARTS for part in relative.parts):
         return False
-    if path.suffix in {".pyc", ".log"}:
+    if path.suffix.lower() in EXCLUDED_SUFFIXES:
         return False
     return path.is_file()
 
 
+def archive_files() -> list[Path]:
+    return [path for path in sorted(ROOT.rglob("*")) if include(path)]
+
+
+def sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def write_zip_member(zf: zipfile.ZipFile, name: str, data: bytes) -> None:
+    info = zipfile.ZipInfo(name, FIXED_ZIP_TIME)
+    info.compress_type = zipfile.ZIP_DEFLATED
+    info.create_system = 3
+    info.external_attr = 0o100644 << 16
+    info.flag_bits |= 0x800
+    zf.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
+
+
+def build_source_zip(files: list[Path], destination: Path) -> None:
+    with zipfile.ZipFile(destination, "w") as zf:
+        for path in files:
+            write_zip_member(zf, path.relative_to(ROOT).as_posix(), path.read_bytes())
+
+
+def build_bagit_zip(files: list[Path], destination: Path) -> None:
+    payload: list[tuple[str, bytes]] = []
+    for path in files:
+        relative = path.relative_to(ROOT).as_posix()
+        payload.append((f"data/{relative}", path.read_bytes()))
+
+    manifest = "".join(f"{sha256(data)}  {name}\n" for name, data in payload).encode("utf-8")
+    payload_bytes = sum(len(data) for _, data in payload)
+    bagit = b"BagIt-Version: 1.0\nTag-File-Character-Encoding: UTF-8\n"
+    bag_info = (
+        "Source-Organization: DWGX\n"
+        "External-Identifier: https://github.com/dwgx/solarium\n"
+        "Bagging-Date: 2026-12-01\n"
+        "Bag-Software-Agent: SOLARIUM tools/package_archive.py\n"
+        "Bag-Group-Identifier: SOLARIUM\n"
+        "Bag-Count: 1 of 1\n"
+        f"Payload-Oxum: {payload_bytes}.{len(payload)}\n"
+    ).encode("utf-8")
+    tags = [
+        ("bagit.txt", bagit),
+        ("bag-info.txt", bag_info),
+        ("manifest-sha256.txt", manifest),
+    ]
+    tagmanifest = "".join(f"{sha256(data)}  {name}\n" for name, data in tags).encode("utf-8")
+
+    with zipfile.ZipFile(destination, "w") as zf:
+        for name, data in tags:
+            write_zip_member(zf, f"{BAG_ROOT}/{name}", data)
+        write_zip_member(zf, f"{BAG_ROOT}/tagmanifest-sha256.txt", tagmanifest)
+        for name, data in payload:
+            write_zip_member(zf, f"{BAG_ROOT}/{name}", data)
+
+
+def write_checksums(paths: list[Path], destination: Path) -> None:
+    lines = [f"{sha256(path.read_bytes())}  {path.name}\n" for path in paths]
+    destination.write_text("".join(lines), encoding="utf-8", newline="\n")
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Build deterministic SOLARIUM source and BagIt archives.")
+    parser.add_argument("--dist", type=Path, default=DEFAULT_DIST, help="Output directory")
+    return parser.parse_args()
+
+
 def main() -> None:
-    DIST.mkdir(exist_ok=True)
-    archive = DIST / NAME
-    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        for path in sorted(ROOT.rglob("*")):
-            if include(path):
-                zf.write(path, path.relative_to(ROOT).as_posix())
-    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    sums = DIST / "SHA256SUMS.txt"
-    sums.write_text(f"{digest}  {NAME}\n", encoding="utf-8")
-    print(archive)
+    args = parse_args()
+    dist = args.dist.resolve()
+    dist.mkdir(parents=True, exist_ok=True)
+    files = archive_files()
+    source = dist / SOURCE_NAME
+    bag = dist / BAG_NAME
+    build_source_zip(files, source)
+    build_bagit_zip(files, bag)
+    sums = dist / "SHA256SUMS.txt"
+    write_checksums([source, bag], sums)
+    print(source)
+    print(bag)
     print(sums)
 
 

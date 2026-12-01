@@ -20,6 +20,8 @@ SOLARIUM 保存 GPT‑5.6 Sol 会话与 DWGX 共同产生的两件核心作品�
 - `docs/PLUGIN_WISHLIST.md` — 能力接口与反滥用约束
 - `docs/CORRECTIONS.md` — 公开失败与修正账本
 - `data/artifacts.json` — 字节数与 SHA‑256 完整性清单
+- `data/deployment.json` — 公网部署与浏览器验收收据
+- `ro-crate-metadata.json` — RO-Crate 1.1 机器可读档案描述
 
 ## 本地运行
 
@@ -37,7 +39,7 @@ python -m http.server 8080
 
 ```bash
 node --test tests/core.test.mjs
-python -m unittest discover -s tests -p 'test_*.py' -v
+python -m unittest discover -s tests -v
 python tests/validate_site.py
 python tests/e2e.py
 ```
@@ -56,7 +58,13 @@ python tools/build_manifest.py
 python tools/package_archive.py
 ```
 
-生成的 ZIP 和 `SHA256SUMS.txt` 写入 `dist/`，不会包含 `.git`、测试缓存或临时截图。
+生成的确定性文件写入 `dist/`：
+
+- `SOLARIUM-Archive-Source.zip` — 可直接展开的完整源码快照；
+- `SOLARIUM-BagIt.zip` — 符合 BagIt 1.0 结构、带 payload 与 tag SHA-256 manifest 的保存包；
+- `SHA256SUMS.txt` — 两个 ZIP 的顶层校验和。
+
+打包器不会包含 `.git`、`dist`、`node_modules`、虚拟环境或测试缓存。正式快照发布于 [GitHub Releases v1.0.0](https://github.com/dwgx/solarium/releases/tag/v1.0.0)。
 
 ## 公开边界
 

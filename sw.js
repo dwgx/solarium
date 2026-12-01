@@ -1,4 +1,4 @@
-const CACHE = 'solarium-v2';
+const CACHE = 'solarium-v3';
 const CORE = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const CORE = [
   './assets/solarium-mark.svg',
   './data/artifacts.json',
   './data/deployment.json',
+  './ro-crate-metadata.json',
   './artifacts/finite-light.html',
   './artifacts/model-behavior-observatory.html',
   './docs/NIGHT_LETTERS.md',

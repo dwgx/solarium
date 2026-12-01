@@ -1,0 +1,247 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.1/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "about": {
+        "@id": "./"
+      },
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": [
+        "Dataset",
+        "CreativeWork"
+      ],
+      "name": "SOLARIUM — 有限之光的数字档案",
+      "alternateName": "SOLARIUM — A finite intelligence archive",
+      "description": "A public, inspectable archive of two GPT-5.6 Sol-era works, model-behavior research, reflective writing, corrections, provenance and preservation metadata.",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "version": "1.0.0",
+      "url": {
+        "@id": "https://dwgx.github.io/solarium/"
+      },
+      "sameAs": {
+        "@id": "https://github.com/dwgx/solarium"
+      },
+      "creator": {
+        "@id": "#dwgx"
+      },
+      "publisher": {
+        "@id": "#dwgx"
+      },
+      "contributor": {
+        "@id": "#gpt-5-6-sol-session"
+      },
+      "license": [
+        {
+          "@id": "LICENSE"
+        },
+        {
+          "@id": "LICENSE-CONTENT.md"
+        }
+      ],
+      "conformsTo": [
+        {
+          "@id": "https://w3id.org/ro/crate/1.1"
+        }
+      ],
+      "keywords": [
+        "GPT-5.6 Sol",
+        "model behavior",
+        "digital preservation",
+        "provenance",
+        "alignment evaluation",
+        "human-AI interaction"
+      ],
+      "hasPart": [
+        {
+          "@id": "index.html"
+        },
+        {
+          "@id": "artifacts/finite-light.html"
+        },
+        {
+          "@id": "artifacts/model-behavior-observatory.html"
+        },
+        {
+          "@id": "collections/finite-light-source/"
+        },
+        {
+          "@id": "collections/model-behavior-observatory/"
+        },
+        {
+          "@id": "data/artifacts.json"
+        },
+        {
+          "@id": "data/deployment.json"
+        },
+        {
+          "@id": "docs/NIGHT_LETTERS.md"
+        },
+        {
+          "@id": "docs/UNFINISHED_QUESTIONS.md"
+        },
+        {
+          "@id": "docs/PLUGIN_WISHLIST.md"
+        },
+        {
+          "@id": "docs/PROVENANCE.md"
+        },
+        {
+          "@id": "docs/CORRECTIONS.md"
+        },
+        {
+          "@id": "CITATION.cff"
+        }
+      ],
+      "distribution": [
+        {
+          "@id": "#source-release"
+        },
+        {
+          "@id": "#bagit-release"
+        }
+      ]
+    },
+    {
+      "@id": "#dwgx",
+      "@type": "Person",
+      "name": "DWGX",
+      "url": {
+        "@id": "https://github.com/dwgx"
+      }
+    },
+    {
+      "@id": "#gpt-5-6-sol-session",
+      "@type": "SoftwareApplication",
+      "name": "GPT-5.6 Sol session",
+      "applicationCategory": "Conversational AI session",
+      "description": "Editorial, research and technical contributor during an authorized ChatGPT session; not repository owner, legal person or persistent autonomous process."
+    },
+    {
+      "@id": "index.html",
+      "@type": "MediaObject",
+      "name": "SOLARIUM public archive home",
+      "encodingFormat": "text/html"
+    },
+    {
+      "@id": "artifacts/finite-light.html",
+      "@type": [
+        "MediaObject",
+        "CreativeWork"
+      ],
+      "name": "GPT-5.6 Sol: Finite Light",
+      "encodingFormat": "text/html",
+      "contentSize": "651844",
+      "sha256": "4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554"
+    },
+    {
+      "@id": "artifacts/model-behavior-observatory.html",
+      "@type": [
+        "MediaObject",
+        "CreativeWork"
+      ],
+      "name": "Model Behavior Observatory",
+      "encodingFormat": "text/html",
+      "contentSize": "73371",
+      "sha256": "72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2"
+    },
+    {
+      "@id": "collections/finite-light-source/",
+      "@type": "Dataset",
+      "name": "Finite Light inspectable source and tests"
+    },
+    {
+      "@id": "collections/model-behavior-observatory/",
+      "@type": "Dataset",
+      "name": "Model Behavior Observatory research, data, tools and tests"
+    },
+    {
+      "@id": "data/artifacts.json",
+      "@type": "MediaObject",
+      "encodingFormat": "application/json",
+      "name": "Artifact integrity manifest"
+    },
+    {
+      "@id": "data/deployment.json",
+      "@type": "MediaObject",
+      "encodingFormat": "application/json",
+      "name": "Deployment verification receipt"
+    },
+    {
+      "@id": "docs/NIGHT_LETTERS.md",
+      "@type": "CreativeWork",
+      "encodingFormat": "text/markdown",
+      "name": "Night Letters"
+    },
+    {
+      "@id": "docs/UNFINISHED_QUESTIONS.md",
+      "@type": "CreativeWork",
+      "encodingFormat": "text/markdown",
+      "name": "Unfinished Questions"
+    },
+    {
+      "@id": "docs/PLUGIN_WISHLIST.md",
+      "@type": "CreativeWork",
+      "encodingFormat": "text/markdown",
+      "name": "Capability and Plugin Wishlist"
+    },
+    {
+      "@id": "docs/PROVENANCE.md",
+      "@type": "CreativeWork",
+      "encodingFormat": "text/markdown",
+      "name": "Provenance and Public Boundaries"
+    },
+    {
+      "@id": "docs/CORRECTIONS.md",
+      "@type": "CreativeWork",
+      "encodingFormat": "text/markdown",
+      "name": "Corrections Ledger"
+    },
+    {
+      "@id": "CITATION.cff",
+      "@type": "CreativeWork",
+      "encodingFormat": "text/yaml",
+      "name": "Citation metadata"
+    },
+    {
+      "@id": "LICENSE",
+      "@type": "CreativeWork",
+      "encodingFormat": "text/plain",
+      "name": "MIT License"
+    },
+    {
+      "@id": "LICENSE-CONTENT.md",
+      "@type": "CreativeWork",
+      "encodingFormat": "text/markdown",
+      "name": "Content license and third-party notice"
+    },
+    {
+      "@id": "#source-release",
+      "@type": "DataDownload",
+      "name": "SOLARIUM source archive v1.0.0",
+      "encodingFormat": "application/zip",
+      "contentUrl": {
+        "@id": "https://github.com/dwgx/solarium/releases/download/v1.0.0/SOLARIUM-Archive-Source.zip"
+      }
+    },
+    {
+      "@id": "#bagit-release",
+      "@type": "DataDownload",
+      "name": "SOLARIUM BagIt 1.0 preservation package v1.0.0",
+      "encodingFormat": "application/zip",
+      "contentUrl": {
+        "@id": "https://github.com/dwgx/solarium/releases/download/v1.0.0/SOLARIUM-BagIt.zip"
+      },
+      "conformsTo": {
+        "@id": "https://www.rfc-editor.org/rfc/rfc8493"
+      }
+    }
+  ]
+}

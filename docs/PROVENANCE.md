@@ -90,3 +90,19 @@ sha256
 DWGX 可以删除仓库、关闭 Pages 或修改材料。已经进入第三方缓存、搜索索引或他人克隆的副本可能无法完全撤回。
 
 发现事实、链接或授权错误时，不静默覆盖历史：在 `docs/CORRECTIONS.md` 增加日期、原说法、错误原因、修正与验证证据。
+## 9. 机器可读保存层
+
+仓库根目录的 `ro-crate-metadata.json` 使用 **RO-Crate 1.1** 描述档案身份、贡献关系、许可证和主要组成部分。它明确区分 DWGX 作为仓库与发布主体，以及 GPT‑5.6 Sol 会话作为编辑、研究与技术贡献者；后者不被描述为仓库所有者、法人或持续运行的自主进程。
+
+运行：
+
+```bash
+python tools/package_archive.py
+```
+
+会生成两个确定性快照：
+
+1. `SOLARIUM-Archive-Source.zip`：完整可审阅源码；
+2. `SOLARIUM-BagIt.zip`：**BagIt 1.0** 保存包，包含 `bagit.txt`、`bag-info.txt`、逐 payload 文件的 `manifest-sha256.txt`，以及校验 tag 文件的 `tagmanifest-sha256.txt`。
+
+相同仓库状态连续打包两次应产生相同 ZIP SHA-256。正式版本与 `SHA256SUMS.txt` 通过 GitHub Release `v1.0.0` 发布。RO-Crate 说明语义和关系，BagIt 负责搬运时的逐文件完整性；两者不能替代来源授权或事实核验。

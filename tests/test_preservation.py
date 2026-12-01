@@ -1,0 +1,124 @@
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class PreservationMetadataTests(unittest.TestCase):
+    def test_ro_crate_describes_archive_and_contributors(self) -> None:
+        path = ROOT / "ro-crate-metadata.json"
+        self.assertTrue(path.is_file(), "ro-crate-metadata.json")
+        crate = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(crate["@context"], "https://w3id.org/ro/crate/1.1/context")
+        graph = {item["@id"]: item for item in crate["@graph"]}
+        metadata = graph["ro-crate-metadata.json"]
+        self.assertEqual(metadata["about"]["@id"], "./")
+        self.assertEqual(metadata["conformsTo"]["@id"], "https://w3id.org/ro/crate/1.1")
+        dataset = graph["./"]
+        self.assertIn("Dataset", dataset["@type"])
+        self.assertEqual(dataset["version"], "1.0.0")
+        self.assertEqual(dataset["creator"]["@id"], "#dwgx")
+        self.assertEqual(dataset["contributor"]["@id"], "#gpt-5-6-sol-session")
+        distributions = {item["@id"] for item in dataset["distribution"]}
+        self.assertEqual(distributions, {"#source-release", "#bagit-release"})
+        self.assertEqual(
+            graph["#bagit-release"]["conformsTo"]["@id"],
+            "https://www.rfc-editor.org/rfc/rfc8493",
+        )
+        parts = {item["@id"] for item in dataset["hasPart"]}
+        self.assertTrue({
+            "artifacts/finite-light.html",
+            "artifacts/model-behavior-observatory.html",
+            "data/artifacts.json",
+            "data/deployment.json",
+            "docs/CORRECTIONS.md",
+            "docs/PLUGIN_WISHLIST.md",
+        }.issubset(parts))
+        self.assertEqual(graph["#dwgx"]["@type"], "Person")
+        self.assertIn("not repository owner", graph["#gpt-5-6-sol-session"]["description"])
+
+    def test_packager_builds_reproducible_source_and_valid_bagit_archives(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            command = [
+                sys.executable,
+                str(ROOT / "tools" / "package_archive.py"),
+                "--dist",
+                str(output),
+            ]
+            subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)
+            source = output / "SOLARIUM-Archive-Source.zip"
+            bag = output / "SOLARIUM-BagIt.zip"
+            sums = output / "SHA256SUMS.txt"
+            self.assertTrue(source.is_file())
+            self.assertTrue(bag.is_file())
+            self.assertTrue(sums.is_file())
+
+            declared = {}
+            for line in sums.read_text(encoding="utf-8").splitlines():
+                digest, name = line.split("  ", 1)
+                declared[name] = digest
+            self.assertEqual(declared[source.name], hashlib.sha256(source.read_bytes()).hexdigest())
+            self.assertEqual(declared[bag.name], hashlib.sha256(bag.read_bytes()).hexdigest())
+
+            with zipfile.ZipFile(bag) as zf:
+                names = set(zf.namelist())
+                prefix = "SOLARIUM-BagIt/"
+                self.assertIn(prefix + "bagit.txt", names)
+                self.assertIn(prefix + "bag-info.txt", names)
+                self.assertIn(prefix + "manifest-sha256.txt", names)
+                self.assertIn(prefix + "tagmanifest-sha256.txt", names)
+                self.assertIn(prefix + "data/index.html", names)
+                self.assertIn(prefix + "data/ro-crate-metadata.json", names)
+                self.assertFalse(any("/.git/" in name or "/dist/" in name or "/node_modules/" in name for name in names))
+
+                bagit = zf.read(prefix + "bagit.txt").decode("utf-8")
+                self.assertEqual(
+                    bagit,
+                    "BagIt-Version: 1.0\nTag-File-Character-Encoding: UTF-8\n",
+                )
+                self._verify_manifest(zf, prefix, "manifest-sha256.txt")
+                self._verify_manifest(zf, prefix, "tagmanifest-sha256.txt")
+
+            first_source = hashlib.sha256(source.read_bytes()).hexdigest()
+            first_bag = hashlib.sha256(bag.read_bytes()).hexdigest()
+            subprocess.run(command, cwd=ROOT, check=True, capture_output=True, text=True)
+            self.assertEqual(first_source, hashlib.sha256(source.read_bytes()).hexdigest())
+            self.assertEqual(first_bag, hashlib.sha256(bag.read_bytes()).hexdigest())
+
+    def test_public_archive_exposes_preservation_and_release_links(self) -> None:
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="ro-crate-metadata.json"', index)
+        self.assertIn("https://github.com/dwgx/solarium/releases/tag/v1.0.0", index)
+        worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        self.assertIn("./ro-crate-metadata.json", worker)
+        receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
+        self.assertEqual(receipt["preservation"]["release_version"], "v1.0.0")
+        self.assertEqual(receipt["preservation"]["ro_crate"], "ro-crate-metadata.json")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("RO-Crate", readme)
+        self.assertIn("BagIt", readme)
+        self.assertIn("python -m unittest discover -s tests -v", readme)
+        provenance = (ROOT / "docs/PROVENANCE.md").read_text(encoding="utf-8")
+        self.assertIn("RO-Crate", provenance)
+        self.assertIn("BagIt", provenance)
+
+    @staticmethod
+    def _verify_manifest(zf: zipfile.ZipFile, prefix: str, manifest_name: str) -> None:
+        content = zf.read(prefix + manifest_name).decode("utf-8")
+        for line in content.splitlines():
+            digest, relative = line.split("  ", 1)
+            data = zf.read(prefix + relative)
+            assert hashlib.sha256(data).hexdigest() == digest, relative
+
+
+if __name__ == "__main__":
+    unittest.main()

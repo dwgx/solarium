@@ -63,5 +63,14 @@
     "previous_incident": "2026-11-28 gpt-5-6-sol false completion claim and public 404",
     "status": "resolved",
     "ledger": "docs/CORRECTIONS.md"
-  }
+  },
+  "preservation": {
+    "release_version": "v1.0.0",
+    "release_url": "https://github.com/dwgx/solarium/releases/tag/v1.0.0",
+    "ro_crate": "ro-crate-metadata.json",
+    "source_asset": "SOLARIUM-Archive-Source.zip",
+    "bagit_asset": "SOLARIUM-BagIt.zip",
+    "checksums_asset": "SHA256SUMS.txt"
+  },
+  "updated_at": "2026-12-01T14:35:43+09:00"
 }
