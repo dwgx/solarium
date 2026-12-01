@@ -216,9 +216,14 @@ class PreservationMetadataTests(unittest.TestCase):
         self.assertIn(CURRENT_RELEASE_URL, index)
         self.assertIn("https://github.com/dwgx/solarium/releases/tag/v1.1.0", index)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn(f"GitHub Releases {CURRENT_TAG}", readme)
+        receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
+        self.assertEqual(receipt["current_main"]["state"], "candidate")
+        self.assertIn(f"v{CURRENT_VERSION} candidate", readme)
+        self.assertIn(f"Release target: <{CURRENT_RELEASE_URL}>", readme)
+        self.assertIn("GitHub Releases v1.2.0", readme)
         provenance = (ROOT / "docs/PROVENANCE.md").read_text(encoding="utf-8")
-        self.assertIn(f"GitHub Release `{CURRENT_TAG}`", provenance)
+        self.assertIn(f"## 13. {CURRENT_TAG} 不可变发布证据", provenance)
+        self.assertIn("v1.2.0 仍按其真实历史标记", provenance)
 
         citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
         self.assertIn(f"version: {CURRENT_VERSION}", citation)
@@ -247,7 +252,7 @@ class PreservationMetadataTests(unittest.TestCase):
         )
 
         receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
-        self.assertEqual(receipt["schema"], 3)
+        self.assertEqual(receipt["schema"], 4)
         current = receipt["current_main"]
         self.assertEqual(current["version"], CURRENT_VERSION)
         self.assertIn(current["state"], {"candidate", "released_observed", "released_evidence"})

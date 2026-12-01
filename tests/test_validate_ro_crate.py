@@ -14,6 +14,12 @@ class RoCrateValidationPlanTests(unittest.TestCase):
         self.assertEqual(len(plan["explicit_skips"]), 3)
         self.assertNotIn("--skip-availability-check", plan["command"])
 
+    def test_candidate_reason_names_the_actual_release_tag(self) -> None:
+        plan = validate_ro_crate.validation_plan("candidate", "v9.9.9")
+        reason = plan["reasons"]["ro-crate-1.3_75.1"]
+        self.assertIn("v9.9.9", reason)
+        self.assertNotIn("v1.2.0", reason)
+
     def test_released_state_checks_distribution_availability(self) -> None:
         for state in ("released_observed", "released_evidence"):
             plan = validate_ro_crate.validation_plan(state)

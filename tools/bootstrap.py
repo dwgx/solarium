@@ -38,7 +38,12 @@ def build_bootstrap_plan(venv: Path, *, install_browser: bool = True) -> list[li
         ["npm", "ci"],
     ]
     if install_browser:
-        plan.append([str(python), "-m", "playwright", "install", "chromium"])
+        plan.extend(
+            [
+                [str(python), "-m", "playwright", "install", "chromium"],
+                ["npm", "exec", "--", "playwright", "install", "chromium"],
+            ]
+        )
     return plan
 
 

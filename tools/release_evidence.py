@@ -139,6 +139,48 @@ def _validate_public_pages(public: dict[str, Any], release_commit: str) -> None:
             raise ValueError(f"public file {path} must exactly match the release repository file")
 
 
+def _validate_github_release(
+    value: Any,
+    *,
+    tag: str,
+    release_commit: str,
+    assets: list[dict[str, Any]],
+) -> None:
+    if not isinstance(value, dict):
+        raise ValueError("github_release must record an actual result")
+    release_id = value.get("release_id")
+    if not isinstance(release_id, int) or release_id <= 0:
+        raise ValueError("github_release.release_id must be a positive integer")
+    if value.get("immutable") is not True:
+        raise ValueError("github_release.immutable must be true")
+    if value.get("attestation_verified") is not True:
+        raise ValueError("github_release.attestation_verified must be true")
+    if value.get("api_version") != "2026-03-10":
+        raise ValueError("github_release.api_version must be 2026-03-10")
+    if value.get("attested_tag") != tag:
+        raise ValueError("github_release.attested_tag must match the release tag")
+    if value.get("attested_commit") != release_commit:
+        raise ValueError("github_release.attested_commit must equal the release commit")
+    observed_at = value.get("observed_at")
+    if not isinstance(observed_at, str) or not observed_at:
+        raise ValueError("github_release.observed_at is required")
+
+    expected = {item["name"]: f"sha256:{item['sha256']}" for item in assets}
+    attested = value.get("attested_assets")
+    if not isinstance(attested, list):
+        raise ValueError("github_release.attested_assets must be a list")
+    records = {
+        item.get("name"): item.get("digest")
+        for item in attested
+        if isinstance(item, dict)
+    }
+    if set(records) != set(expected):
+        raise ValueError("github_release attested asset names must match release assets")
+    for name, digest in expected.items():
+        if records[name] != digest:
+            raise ValueError(f"github_release attested asset digest mismatch: {name}")
+
+
 def _validate_swh(value: Any) -> None:
     if not isinstance(value, dict):
         raise ValueError("software_heritage_follow_up must record an actual result")
@@ -163,8 +205,8 @@ def validate_observation(root: Path, observation: dict[str, Any]) -> tuple[dict[
     root = Path(root)
     receipt = _read_json(root / "data" / "deployment.json")
     crate = _read_json(root / "ro-crate-metadata.json")
-    if observation.get("schema") != 1:
-        raise ValueError("release observation schema must be 1")
+    if observation.get("schema") != 2:
+        raise ValueError("release observation schema must be 2")
     current = receipt.get("current_main")
     if not isinstance(current, dict):
         raise ValueError("deployment receipt is missing current_main")
@@ -207,6 +249,13 @@ def validate_observation(root: Path, observation: dict[str, Any]) -> tuple[dict[
             raise ValueError(f"asset {name} URL does not match the release tag")
         if item.get("public_download_verified") is not True:
             raise ValueError(f"asset {name} public download must be verified")
+
+    _validate_github_release(
+        observation.get("github_release"),
+        tag=tag,
+        release_commit=release_commit,
+        assets=assets,
+    )
 
     public = observation.get("public_pages")
     if not isinstance(public, dict):
@@ -271,6 +320,7 @@ def apply_observation(root: Path, observation: dict[str, Any]) -> dict[str, Any]
             "assets": observation["assets"],
             "public_pages": observation["public_pages"],
             "software_heritage_follow_up": observation["software_heritage_follow_up"],
+            "github_release": observation["github_release"],
         }
     )
     swh = observation["software_heritage_follow_up"]
@@ -334,13 +384,22 @@ def release_status(root: Path, tag: str | None = None) -> dict[str, Any]:
     missing: list[str] = []
     if release.get("status") != "released" or not release.get("release_commit"):
         missing.append("release_observation")
+    requirements = release.get("required_integrity") or {}
+    github_release = release.get("github_release") or {}
+    if requirements.get("immutable_release") is True and github_release.get("immutable") is not True:
+        missing.append("immutable_release")
+    if requirements.get("release_attestation") is True and github_release.get("attestation_verified") is not True:
+        missing.append("release_attestation")
     if not HEX40.fullmatch(str(release.get("evidence_commit") or "")):
         missing.append("sealed_evidence_commit")
-    complete = current.get("state") == "released_evidence" and not missing
+    is_current = selected == current.get("release_tag")
+    state = current.get("state") if is_current else release.get("status")
+    state_complete = current.get("state") == "released_evidence" if is_current else release.get("status") == "released"
+    complete = state_complete and not missing
     return {
         "version": release.get("version"),
         "tag": selected,
-        "state": current.get("state") if selected == current.get("release_tag") else release.get("status"),
+        "state": state,
         "complete": complete,
         "missing": missing,
         "release_commit": release.get("release_commit"),

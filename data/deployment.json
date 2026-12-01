@@ -1,6 +1,6 @@
 {
-  "schema": 3,
-  "generated_at": "2026-12-01T21:40:12+09:00",
+  "schema": 4,
+  "generated_at": "2026-12-02T02:27:29+09:00",
   "archive_identity": {
     "name": "SOLARIUM",
     "repository": "https://github.com/dwgx/solarium",
@@ -9,15 +9,25 @@
     "repository_owner": "DWGX",
     "public_title": "SOLARIUM｜有限之光的数字档案"
   },
+  "repository_controls": {
+    "release_immutability": {
+      "enabled": true,
+      "enforced_by_owner": false,
+      "api_version": "2026-03-10",
+      "future_releases_only": true,
+      "observed_at": "2026-12-02T02:14:52+09:00",
+      "endpoint": "https://api.github.com/repos/dwgx/solarium/immutable-releases"
+    }
+  },
   "current_main": {
-    "version": "1.2.0",
-    "state": "released_evidence",
-    "working_branch": "main",
-    "base_commit": "cb1d5d8b18a4997557f549345bad775d7313610d",
-    "release_tag": "v1.2.0",
-    "observed_commit": "7279f379deae2759cdb91b02bc5b9490586bbf5e",
-    "evidence_commit": "626029b38e8cb25c354cd0383042f18c59a50c04",
-    "note": "Public release evidence was recorded in prior commit 626029b38e8cb25c354cd0383042f18c59a50c04; this seal references that existing commit to avoid self-reference."
+    "version": "1.2.1",
+    "state": "candidate",
+    "working_branch": "audit/immutable-release-v1.2.1",
+    "base_commit": "ddd2e127a4fd26da9b3d4f4d962e8cccad9f2069",
+    "release_tag": "v1.2.1",
+    "observed_commit": null,
+    "evidence_commit": null,
+    "note": "Candidate metadata intentionally leaves the future merge commit, immutable release ID, attestation, public digests, workflow runs, Pages results, and preservation follow-up unknown."
   },
   "immutable_artifacts": [
     {
@@ -486,6 +496,48 @@
         "verified_main_revision": "7279f379deae2759cdb91b02bc5b9490586bbf5e",
         "verified_main_revision_url": "https://archive.softwareheritage.org/api/1/revision/7279f379deae2759cdb91b02bc5b9490586bbf5e/",
         "observed_at": "2026-12-01T13:56:46.431058+00:00"
+      },
+      "required_integrity": {
+        "immutable_release": false,
+        "release_attestation": false
+      },
+      "github_release": {
+        "release_id": 464849515,
+        "immutable": false,
+        "attestation_verified": false,
+        "attested_tag": null,
+        "attested_commit": null,
+        "attested_assets": [],
+        "api_version": "2026-03-10",
+        "observed_at": "2026-12-02T02:14:52+09:00",
+        "verification_error": "no attestations for tag v1.2.0"
+      }
+    },
+    "v1.2.1": {
+      "version": "1.2.1",
+      "status": "candidate",
+      "release_commit": null,
+      "evidence_commit": null,
+      "release_url": "https://github.com/dwgx/solarium/releases/tag/v1.2.1",
+      "published_at": null,
+      "pull_request": null,
+      "workflows": {},
+      "assets": [],
+      "public_pages": {},
+      "software_heritage_follow_up": null,
+      "required_integrity": {
+        "immutable_release": true,
+        "release_attestation": true
+      },
+      "github_release": {
+        "release_id": null,
+        "immutable": null,
+        "attestation_verified": null,
+        "attested_tag": null,
+        "attested_commit": null,
+        "attested_assets": [],
+        "api_version": "2026-03-10",
+        "observed_at": null
       }
     }
   },
@@ -586,9 +638,10 @@
     }
   },
   "evidence_model": {
-    "release_commit_is_immutable": true,
+    "git_commit_content_addressed": true,
+    "github_release_immutability_required_from": "v1.2.1",
     "external_observations_location": "post-release evidence commit on main",
     "reason": "Recording a release asset digest inside the release commit would create self-reference because the receipt is part of the packaged source and BagIt payload.",
-    "candidate_rule": "Candidate metadata must not invent a future release commit, workflow ID, public digest, Pages result, or Software Heritage snapshot."
+    "candidate_rule": "Candidate metadata must not invent a future release commit, workflow ID, public digest, immutable release result, attestation, Pages result, or Software Heritage snapshot."
   }
 }

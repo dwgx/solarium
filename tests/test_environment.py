@@ -34,6 +34,8 @@ class IsolatedEnvironmentTests(unittest.TestCase):
         self.assertIn("python tools/verify.py", readme)
         self.assertIn(".venv", readme)
         self.assertIn("不会修改全局 Python", readme)
+        self.assertIn("Python Playwright", readme)
+        self.assertIn("Node Playwright", readme)
         self.assertNotIn("python -m pip install -r requirements-dev.txt -r requirements-metadata.txt", readme)
 
     def test_bootstrap_plan_installs_with_venv_python_only(self) -> None:
@@ -46,6 +48,10 @@ class IsolatedEnvironmentTests(unittest.TestCase):
         for command in pip_commands:
             self.assertEqual(Path(command[0]), expected_python)
         self.assertTrue(any(command[:3] == [str(expected_python), "-m", "playwright"] for command in plan))
+        self.assertIn(["npm", "exec", "--", "playwright", "install", "chromium"], plan)
+        python_browser_index = plan.index([str(expected_python), "-m", "playwright", "install", "chromium"])
+        node_browser_index = plan.index(["npm", "exec", "--", "playwright", "install", "chromium"])
+        self.assertLess(python_browser_index, node_browser_index)
         self.assertFalse(any(Path(command[0]) == Path(sys.executable) and "pip" in command for command in plan))
 
     def test_bootstrap_dry_run_is_machine_readable_and_non_mutating(self) -> None:

@@ -15,18 +15,20 @@ PERMANENT_EXCEPTIONS = {
     "ro-crate-1.3_89.0": "SOLARIUM is not a registered research organization, so a ROR must not be fabricated.",
     "ro-crate-1.3_91.0": "No ORCID has been supplied by DWGX, so an ORCID must not be guessed.",
 }
-CANDIDATE_EXCEPTION = {
-    "ro-crate-1.3_75.1": "The v1.2.0 distribution URLs do not exist until the public release is created; release evidence verifies them afterward.",
-}
+CANDIDATE_AVAILABILITY_CHECK = "ro-crate-1.3_75.1"
 SUPPORTED_STATES = {"candidate", "released_observed", "released_evidence"}
 
 
-def validation_plan(state: str) -> dict[str, Any]:
+def validation_plan(state: str, tag: str | None = None) -> dict[str, Any]:
     if state not in SUPPORTED_STATES:
         raise ValueError(f"unsupported release state: {state}")
     exceptions = dict(PERMANENT_EXCEPTIONS)
     if state == "candidate":
-        exceptions.update(CANDIDATE_EXCEPTION)
+        release_label = tag or "current candidate release"
+        exceptions[CANDIDATE_AVAILABILITY_CHECK] = (
+            f"The {release_label} distribution URLs do not exist until the public release "
+            "is created; release evidence verifies them afterward."
+        )
     skips = sorted(exceptions)
     command = [
         "rocrate-validator",
@@ -42,12 +44,20 @@ def validation_plan(state: str) -> dict[str, Any]:
     return {"state": state, "explicit_skips": skips, "reasons": exceptions, "command": command}
 
 
-def current_state(root: Path) -> str:
+def current_release(root: Path) -> tuple[str, str]:
     receipt = json.loads((Path(root) / "data" / "deployment.json").read_text(encoding="utf-8"))
-    state = receipt.get("current_main", {}).get("state")
+    current = receipt.get("current_main", {})
+    state = current.get("state")
+    tag = current.get("release_tag")
     if not isinstance(state, str):
         raise ValueError("deployment receipt is missing current_main.state")
-    return state
+    if not isinstance(tag, str) or not tag:
+        raise ValueError("deployment receipt is missing current_main.release_tag")
+    return state, tag
+
+
+def current_state(root: Path) -> str:
+    return current_release(root)[0]
 
 
 def _resolve_validator(env: dict[str, str]) -> str:
@@ -59,8 +69,9 @@ def _resolve_validator(env: dict[str, str]) -> str:
 
 def run_validation(root: Path = ROOT, state: str | None = None) -> dict[str, Any]:
     root = Path(root).resolve()
-    selected_state = state or current_state(root)
-    plan = validation_plan(selected_state)
+    receipt_state, receipt_tag = current_release(root)
+    selected_state = state or receipt_state
+    plan = validation_plan(selected_state, receipt_tag)
     env = os.environ.copy()
     env["PYTHONUTF8"] = "1"
     with tempfile.TemporaryDirectory(prefix="solarium-rocrate-") as tmp:
@@ -127,9 +138,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--state", choices=sorted(SUPPORTED_STATES))
     parser.add_argument("--plan", action="store_true")
     args = parser.parse_args(argv)
-    selected_state = args.state or current_state(args.root)
+    receipt_state, receipt_tag = current_release(args.root)
+    selected_state = args.state or receipt_state
     if args.plan:
-        output = validation_plan(selected_state)
+        output = validation_plan(selected_state, receipt_tag)
     else:
         output = run_validation(args.root, selected_state)
     print(json.dumps(output, ensure_ascii=False, indent=2))

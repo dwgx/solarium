@@ -27,7 +27,7 @@ python tools/release_evidence.py status
 python tools/verify.py
 ```
 
-候选态的 RO-Crate 1.3 校验只显式跳过三项：尚不存在的 v1.2.0 Release 下载链接、未提供且不得猜测的 DWGX ORCID、以及并非注册研究机构的 SOLARIUM 所不存在的 ROR。所有跳过项和原因由工具输出，不允许使用笼统的“忽略推荐项”。
+候选态的 RO-Crate 1.3 校验只显式跳过三项：尚不存在的当前候选 Release 下载链接、未提供且不得猜测的 DWGX ORCID、以及并非注册研究机构的 SOLARIUM 所不存在的 ROR。所有跳过项和原因由工具输出，不允许使用笼统的“忽略推荐项”。
 
 ## 3. 合并与正式 Release
 
@@ -36,8 +36,10 @@ python tools/verify.py
 3. 合并后读取真实 merge commit；
 4. 等待 `main` Verify 与 Pages 工作流在该 merge commit 上成功；
 5. 从 merge commit 的干净工作树连续构建两次 Source ZIP、BagIt ZIP 和 `SHA256SUMS.txt`，要求字节完全一致；打包器依据 `.gitattributes` 的 LF 策略规范化文本字节，防止旧 Windows worktree 的 CRLF 与 Git blob 不一致；
-6. 创建 `v1.2.0` tag 与 GitHub Release，上传三项资产；
-7. 从公共下载 URL 重新下载每项资产，验证 HTTP、字节数和 SHA-256。
+6. 使用 `X-GitHub-Api-Version: 2026-03-10` 查询仓库 immutable release 设置，必须得到 `enabled: true`；旧 API 版本的字段不得作为判断依据；
+7. 按 `draft → upload → publish` 顺序创建当前 tag 的 GitHub Release：先创建 draft，再附加三项最终资产，最后发布；不可在发布后替换资产；
+8. 发布后用同一 API 版本读取 Release，必须得到 `immutable: true`，并运行 `gh release verify <tag>`；attestation 必须绑定 release commit 与全部三项资产 digest；
+9. 从公共下载 URL 重新下载每项资产，验证 HTTP、字节数和 SHA-256。
 
 Release commit 只包含可在该提交产生前确定的内容。任何尚不存在的 URL、digest、run ID 或 SWHID 保持未知。
 
@@ -50,6 +52,7 @@ Release commit 只包含可在该提交产生前确定的内容。任何尚不�
 - 390×844 与桌面视口无水平溢出、正常阶段控制台错误为 0、阻断级 axe 结果为空；
 - Service Worker 控制下首页与深层作品均可离线重载；
 - 深层不存在路径返回 HTTP 404，并提供 `/solarium/` 返回入口；
+- GitHub Release API 的 `immutable: true`、release ID、API 版本，以及 `gh release verify` 对 tag、commit 和三项资产 digest 的成功结果；
 - 合并后再次调用 Software Heritage Save Code Now，记录成功、失败或限流的真实结果，不把请求提交等同于快照成功。
 
 这些观察写入一个独立 JSON 文件，再执行：

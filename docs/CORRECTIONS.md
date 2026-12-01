@@ -122,3 +122,26 @@ v1.2.0 的发布后观察已经由提交 `626029b38e8cb25c354cd0383042f18c59a50c
 - 后续版本将先启用 release immutability，并用 draft → 上传全部资产 → publish 的顺序验证 `immutable: true` 与 `gh release verify`。
 
 这条记录避免把“哈希已核对”扩大解释成“平台已锁定且有签名证明”。
+
+## 2026-12-02：Immutable Releases API 版本误判
+
+第一次读取 `/repos/dwgx/solarium/immutable-releases` 时使用了 GitHub CLI 的旧默认 REST 版本，结果为 `enabled: false`。无请求体 `PUT` 返回成功后，同一旧版本 GET 仍显示 false，容易被误判成设置未生效。
+
+随后按照当前官方 REST 文档显式发送 `X-GitHub-Api-Version: 2026-03-10`：版本化 GET 返回 `enabled: true`，版本化无请求体 `PUT` 返回 `204 No Content`，再次 GET 仍为 true。由此形成的新规则是：
+
+- 新增 API 特性必须记录并固定 API 版本；
+- 不能把旧版本响应与当前版本响应混为同一事实；
+- immutable Release 的真正验收仍须由未来 Release 的 `immutable: true` 和 `gh release verify` 证明，仓库设置本身不够。
+
+## 2026-12-02：Bootstrap 只安装 Python Playwright 浏览器
+
+在 v1.2.1 的非临时、干净工作区中，`tools/bootstrap.py` 正常完成后，完整验证仍在 Node accessibility 测试阶段失败：Node Playwright 需要 Chromium revision `1255`，而 bootstrap 只执行了 Python Playwright 安装器，后者安装 revision `1254`。此前临时环境中的全局浏览器缓存掩盖了这个缺口。
+
+修正后 bootstrap 明确按以下顺序执行：
+
+1. 安装锁定的 Python 与 Node 依赖；
+2. 由 Python Playwright 安装其匹配的 Chromium；
+3. 由 Node Playwright 再安装其匹配的 Chromium；
+4. 完整运行 axe、离线和 Python 浏览器测试。
+
+回归测试现在要求计划中同时存在两个安装器，并要求 Python 安装先于 Node 安装。修复后的干净环境完整验证通过。由此形成的规则是：版本号相同不代表不同语言绑定使用同一浏览器 revision，不能让全局缓存替代 bootstrap 契约。

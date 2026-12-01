@@ -105,9 +105,9 @@ python tools/package_archive.py
 1. `SOLARIUM-Archive-Source.zip`：完整可审阅源码；
 2. `SOLARIUM-BagIt.zip`：**BagIt 1.0** 保存包，包含 `bagit.txt`、`bag-info.txt`、逐 payload 文件的 `manifest-sha256.txt`，以及校验 tag 文件的 `tagmanifest-sha256.txt`。
 
-相同仓库状态连续打包两次应产生相同 ZIP SHA-256。当前候选以 GitHub Release `v1.2.0` 为目标；release commit 不预写尚不存在的公共 digest，准确资产哈希只在发布后证据提交中记录。RO-Crate 说明语义和关系，BagIt 负责搬运时的逐文件完整性；两者不能替代来源授权或事实核验。
+相同仓库状态连续打包两次应产生相同 ZIP SHA-256。当前候选以 GitHub Release `v1.2.1` 为目标；release commit 不预写尚不存在的公共 digest，准确资产哈希只在发布后证据提交中记录。RO-Crate 说明语义和关系，BagIt 负责搬运时的逐文件完整性；两者不能替代来源授权或事实核验。
 
-RO-Crate 由 `tools/build_ro_crate.py` 确定性生成，并由 `tools/validate_ro_crate.py` 按部署状态验证。候选态只显式跳过尚不存在的 v1.2.0 下载链接、未提供且不得猜测的 ORCID，以及并非注册研究机构的项目所不存在的 ROR；Release 进入 `released_observed` 后，下载可用性必须实际通过。
+RO-Crate 由 `tools/build_ro_crate.py` 确定性生成，并由 `tools/validate_ro_crate.py` 按部署状态验证。候选态只显式跳过尚不存在的 v1.2.1 下载链接、未提供且不得猜测的 ORCID，以及并非注册研究机构的项目所不存在的 ROR；Release 进入 `released_observed` 后，下载可用性必须实际通过。
 
 ## 10. v1.1.0 自审
 
@@ -129,3 +129,9 @@ v1.2.0 从公开 v1.1.0 与主分支证据提交 `cb1d5d8b18a4997557f549345bad77
 v1.2.0 使用 `candidate → released_observed → released_evidence` 三态。外部系统完成前不预写未来证据；公开 Release、CI、Pages、浏览器、资产 digest 与 Software Heritage 结果由 `tools/release_evidence.py apply` 在发布后原子导入。该观察先形成一个普通 evidence commit，随后另一个提交用 `seal` 记录前一提交 SHA，避免收据自指。
 
 完整命令、恢复规则、冲突处理和停止条件见 [`RELEASE_PROCESS.md`](RELEASE_PROCESS.md)。任何网络失败、限流或第三方不可用都必须以实际状态保留，不能用“预计成功”补齐。
+
+## 13. v1.2.1 不可变发布证据
+
+从 v1.2.1 起，GitHub Release 的完成证据不再只依赖资产 SHA-256。仓库必须在 API 版本 `2026-03-10` 下确认 immutable releases 已启用；Release 必须按 `draft → upload → publish` 顺序生成，并在发布后同时满足 API `immutable: true` 与 `gh release verify` 成功。attestation 必须绑定 tag、release commit 和三项最终资产 digest。
+
+v1.2.0 仍按其真实历史标记为 `immutable: false` 且无 release attestation。新设置不追溯修改旧 Release。
