@@ -73,7 +73,7 @@ python tools/package_archive.py
 - `SOLARIUM-BagIt.zip` — 符合 BagIt 1.0 结构、带 payload 与 tag SHA-256 manifest 的保存包；
 - `SHA256SUMS.txt` — 两个 ZIP 的顶层校验和。
 
-打包器不会包含 `.git`、`dist`、`node_modules`、虚拟环境或测试缓存。文本文件会按仓库 `.gitattributes` 的 `eol=lf` 策略规范化后写入 ZIP，因此旧 Windows worktree 与全新克隆不会因 CRLF/LF 产生不同保存包。历史封印快照 [v1.2.0](https://github.com/dwgx/solarium/releases/tag/v1.2.0) 保持不变；[v1.2.1](https://github.com/dwgx/solarium/releases/tag/v1.2.1) 已按 `draft → upload → publish` 发布，GitHub API 返回 `immutable: true`，`gh release verify v1.2.1` 成功。当前证据状态为 `released_observed`，只剩下一提交封印本 evidence commit 后进入 `released_evidence`。
+打包器不会包含 `.git`、`dist`、`node_modules`、虚拟环境或测试缓存。文本文件会按仓库 `.gitattributes` 的 `eol=lf` 策略规范化后写入 ZIP，因此旧 Windows worktree 与全新克隆不会因 CRLF/LF 产生不同保存包。历史封印快照 [v1.2.0](https://github.com/dwgx/solarium/releases/tag/v1.2.0) 保持不变；[v1.2.1](https://github.com/dwgx/solarium/releases/tag/v1.2.1) 已按 `draft → upload → publish` 发布，GitHub API 返回 `immutable: true`，`gh release verify v1.2.1` 成功。发布后观察已由 evidence merge commit `d59d4f97c4826ebe97cee29e5299193068647604` 固定，随后通过无自指封印进入 `released_evidence`；`release_evidence.py status` 现在返回 `complete: true`。
 
 ## 公开边界
 

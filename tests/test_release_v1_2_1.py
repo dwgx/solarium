@@ -11,9 +11,10 @@ VERSION = "1.2.1"
 TAG = f"v{VERSION}"
 RELEASE_URL = f"https://github.com/dwgx/solarium/releases/tag/{TAG}"
 V120 = "v1.2.0"
+EVIDENCE_COMMIT = "d59d4f97c4826ebe97cee29e5299193068647604"
 
 
-class ImmutableReleaseObservedTests(unittest.TestCase):
+class ImmutableReleaseSealedTests(unittest.TestCase):
     def test_current_version_surfaces_are_v1_2_1(self) -> None:
         package = json.loads((ROOT / "package.json").read_text(encoding="utf-8-sig"))
         lock = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8-sig"))
@@ -40,7 +41,11 @@ class ImmutableReleaseObservedTests(unittest.TestCase):
         self.assertIn(f"Release: <{RELEASE_URL}>", readme)
         self.assertNotIn("发布后可用", index)
         self.assertNotIn("当前页面仍是候选态", index)
-        self.assertIn("released_observed", index)
+        self.assertIn("released_evidence", index)
+        self.assertIn(f'href="https://github.com/dwgx/solarium/commit/{EVIDENCE_COMMIT}"', index)
+        self.assertIn(">d59d4f97…</code></a>", index)
+        self.assertNotIn("只剩证据提交封印", index)
+        self.assertIn("released_evidence", readme)
 
     def test_schema_4_records_immutable_release_and_preserves_v1_2_history(self) -> None:
         receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
@@ -57,14 +62,16 @@ class ImmutableReleaseObservedTests(unittest.TestCase):
         current = receipt["current_main"]
         self.assertEqual(current["version"], VERSION)
         self.assertEqual(current["release_tag"], TAG)
-        self.assertEqual(current["state"], "released_observed")
+        self.assertEqual(current["state"], "released_evidence")
         self.assertEqual(current["observed_commit"], "300007aa6ab7d4e861064908c465e6c7e4034ab4")
-        self.assertIsNone(current["evidence_commit"])
+        self.assertEqual(current["evidence_commit"], EVIDENCE_COMMIT)
+        self.assertIn(EVIDENCE_COMMIT, current["note"])
 
         release = receipt["releases"][TAG]
         self.assertEqual(release["status"], "released")
         self.assertEqual(release["release_commit"], current["observed_commit"])
         self.assertEqual(release["release_url"], RELEASE_URL)
+        self.assertEqual(release["evidence_commit"], EVIDENCE_COMMIT)
         self.assertEqual(len(release["assets"]), 3)
         self.assertTrue(all(item["public_download_verified"] for item in release["assets"]))
         self.assertTrue(release["github_release"]["immutable"])
@@ -83,15 +90,18 @@ class ImmutableReleaseObservedTests(unittest.TestCase):
         )
 
         status = release_evidence.release_status(ROOT)
-        self.assertFalse(status["complete"])
-        self.assertEqual(status["state"], "released_observed")
-        self.assertEqual(status["missing"], ["sealed_evidence_commit"])
+        self.assertTrue(status["complete"])
+        self.assertEqual(status["state"], "released_evidence")
+        self.assertEqual(status["missing"], [])
+        self.assertEqual(status["evidence_commit"], EVIDENCE_COMMIT)
 
         provenance = (ROOT / "docs/PROVENANCE.md").read_text(encoding="utf-8")
         self.assertIn("v1.2.0 仍按其真实历史标记", provenance)
         self.assertIn("v1.2.1 已按", provenance)
         self.assertIn("immutable: true", provenance)
         self.assertIn("gh release verify v1.2.1", provenance)
+        self.assertIn("released_evidence", provenance)
+        self.assertIn(EVIDENCE_COMMIT, provenance)
 
     def test_human_process_requires_draft_publish_and_attestation(self) -> None:
         process = (ROOT / "docs/RELEASE_PROCESS.md").read_text(encoding="utf-8")
@@ -102,6 +112,9 @@ class ImmutableReleaseObservedTests(unittest.TestCase):
         self.assertIn("v1.2.1", review)
         self.assertIn("v1.2.0 没有 GitHub Release attestation", review)
         self.assertIn("v1.2.0 证据封印与 Release 不可变性边界", corrections)
+        self.assertIn("v1.2.1 证据封印", corrections)
+        self.assertIn(EVIDENCE_COMMIT, corrections)
+        self.assertIn(EVIDENCE_COMMIT, review)
 
 
 if __name__ == "__main__":

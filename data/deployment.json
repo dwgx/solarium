@@ -21,13 +21,13 @@
   },
   "current_main": {
     "version": "1.2.1",
-    "state": "released_observed",
+    "state": "released_evidence",
     "working_branch": "main",
     "base_commit": "ddd2e127a4fd26da9b3d4f4d962e8cccad9f2069",
     "release_tag": "v1.2.1",
     "observed_commit": "300007aa6ab7d4e861064908c465e6c7e4034ab4",
-    "evidence_commit": null,
-    "note": "Public release evidence was independently observed for commit 300007aa6ab7d4e861064908c465e6c7e4034ab4; immutable release, attestation, public downloads, Pages, browser checks, and preservation follow-up are recorded. Evidence commit sealing is still pending."
+    "evidence_commit": "d59d4f97c4826ebe97cee29e5299193068647604",
+    "note": "Public release evidence was recorded in prior commit d59d4f97c4826ebe97cee29e5299193068647604; this seal references that existing commit to avoid self-reference."
   },
   "immutable_artifacts": [
     {
@@ -517,7 +517,7 @@
       "version": "1.2.1",
       "status": "released",
       "release_commit": "300007aa6ab7d4e861064908c465e6c7e4034ab4",
-      "evidence_commit": null,
+      "evidence_commit": "d59d4f97c4826ebe97cee29e5299193068647604",
       "release_url": "https://github.com/dwgx/solarium/releases/tag/v1.2.1",
       "published_at": "2026-12-01T17:39:56Z",
       "pull_request": {

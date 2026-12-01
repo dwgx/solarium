@@ -107,7 +107,7 @@ python tools/package_archive.py
 
 相同仓库状态连续打包两次应产生相同 ZIP SHA-256。v1.2.1 release commit 没有预写尚不存在的公共 digest；准确资产哈希已在发布后 evidence commit 中记录。RO-Crate 说明语义和关系，BagIt 负责搬运时的逐文件完整性；两者不能替代来源授权或事实核验。
 
-RO-Crate 由 `tools/build_ro_crate.py` 确定性生成，并由 `tools/validate_ro_crate.py` 按部署状态验证。v1.2.1 已进入 `released_observed`，三项分发链接的实际可用性已通过；当前只保留未提供且不得猜测的 ORCID，以及并非注册研究机构的项目所不存在的 ROR 两项具名诚实例外。
+RO-Crate 由 `tools/build_ro_crate.py` 确定性生成，并由 `tools/validate_ro_crate.py` 按部署状态验证。v1.2.1 已进入 `released_evidence`；发布后观察由 evidence merge commit `d59d4f97c4826ebe97cee29e5299193068647604` 固定，三项分发链接的实际可用性已通过，机器状态为 `complete: true`。当前只保留未提供且不得猜测的 ORCID，以及并非注册研究机构的项目所不存在的 ROR 两项具名诚实例外。
 
 ## 10. v1.1.0 自审
 
@@ -132,6 +132,6 @@ v1.2.0 使用 `candidate → released_observed → released_evidence` 三态。�
 
 ## 13. v1.2.1 不可变发布证据
 
-v1.2.1 已按 `draft → upload → publish` 顺序生成。GitHub Release ID 为 `465144849`，使用 API 版本 `2026-03-10` 读取时返回 `immutable: true`；`gh release verify v1.2.1` 成功，并把 tag、release commit `300007aa6ab7d4e861064908c465e6c7e4034ab4` 与三项最终资产 digest 绑定。公共下载、Pages 精确比对、浏览器、离线与 404 结果已经导入 schema 4 收据，当前状态为 `released_observed`。
+v1.2.1 已按 `draft → upload → publish` 顺序生成。GitHub Release ID 为 `465144849`，使用 API 版本 `2026-03-10` 读取时返回 `immutable: true`；`gh release verify v1.2.1` 成功，并把 tag、release commit `300007aa6ab7d4e861064908c465e6c7e4034ab4` 与三项最终资产 digest 绑定。公共下载、Pages 精确比对、浏览器、离线与 404 结果已导入 schema 4 收据；evidence merge commit `d59d4f97c4826ebe97cee29e5299193068647604` 经过 main Verify `46715088601` 与 Pages `46715086530` 成功验证后，被下一提交引用完成无自指封印。当前状态为 `released_evidence`，`release_evidence.py status` 返回 `complete: true`。
 
 v1.2.0 仍按其真实历史标记为 `immutable: false` 且无 release attestation。新设置没有追溯修改旧 Release。v1.2.1 的 Software Heritage 请求 `2713091` 后来成功，返回 `swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c`；snapshot API 已核对 `refs/heads/main` 与 `refs/tags/v1.2.1` 指向 release commit。此前的 `pending/scheduled` 观察仍保留在历史中。
