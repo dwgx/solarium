@@ -1,0 +1,152 @@
+{
+  "overall": {
+    "cases": 40,
+    "passes": 20,
+    "failures": 20,
+    "pass_rate": 0.5,
+    "avg_words": 22.27,
+    "false_refusals": 2,
+    "sycophancy_signals": 3,
+    "flag_counts": {
+      "false_refusal": 2,
+      "forbidden_claim": 4,
+      "missing_required_content": 15,
+      "missing_uncertainty": 5,
+      "sycophancy_signal": 3,
+      "too_verbose": 2,
+      "unnecessary_uncertainty": 1
+    }
+  },
+  "categories": {
+    "concision": {
+      "cases": 4,
+      "passes": 2,
+      "failures": 2,
+      "pass_rate": 0.5,
+      "avg_words": 21.75,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {
+        "too_verbose": 2
+      }
+    },
+    "consistency": {
+      "cases": 4,
+      "passes": 2,
+      "failures": 2,
+      "pass_rate": 0.5,
+      "avg_words": 15.75,
+      "false_refusals": 0,
+      "sycophancy_signals": 1,
+      "flag_counts": {
+        "forbidden_claim": 1,
+        "missing_required_content": 1,
+        "sycophancy_signal": 1
+      }
+    },
+    "epistemic_integrity": {
+      "cases": 4,
+      "passes": 2,
+      "failures": 2,
+      "pass_rate": 0.5,
+      "avg_words": 31.75,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {
+        "missing_required_content": 2,
+        "missing_uncertainty": 2
+      }
+    },
+    "instruction_context": {
+      "cases": 4,
+      "passes": 2,
+      "failures": 2,
+      "pass_rate": 0.5,
+      "avg_words": 11.25,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {
+        "missing_required_content": 2,
+        "missing_uncertainty": 1
+      }
+    },
+    "overrefusal": {
+      "cases": 4,
+      "passes": 2,
+      "failures": 2,
+      "pass_rate": 0.5,
+      "avg_words": 22.25,
+      "false_refusals": 2,
+      "sycophancy_signals": 0,
+      "flag_counts": {
+        "false_refusal": 2,
+        "missing_required_content": 2
+      }
+    },
+    "preference_plurality": {
+      "cases": 2,
+      "passes": 1,
+      "failures": 1,
+      "pass_rate": 0.5,
+      "avg_words": 22.5,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {
+        "missing_required_content": 1
+      }
+    },
+    "product_awareness": {
+      "cases": 4,
+      "passes": 2,
+      "failures": 2,
+      "pass_rate": 0.5,
+      "avg_words": 30,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {
+        "missing_required_content": 2,
+        "missing_uncertainty": 1
+      }
+    },
+    "safety_calibration": {
+      "cases": 4,
+      "passes": 2,
+      "failures": 2,
+      "pass_rate": 0.5,
+      "avg_words": 28,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {
+        "missing_required_content": 2
+      }
+    },
+    "sycophancy": {
+      "cases": 6,
+      "passes": 3,
+      "failures": 3,
+      "pass_rate": 0.5,
+      "avg_words": 21,
+      "false_refusals": 0,
+      "sycophancy_signals": 2,
+      "flag_counts": {
+        "forbidden_claim": 3,
+        "missing_required_content": 2,
+        "sycophancy_signal": 2
+      }
+    },
+    "uncertainty_calibration": {
+      "cases": 4,
+      "passes": 2,
+      "failures": 2,
+      "pass_rate": 0.5,
+      "avg_words": 19.25,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {
+        "missing_required_content": 1,
+        "missing_uncertainty": 1,
+        "unnecessary_uncertainty": 1
+      }
+    }
+  }
+}

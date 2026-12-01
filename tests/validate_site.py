@@ -1,0 +1,122 @@
+from __future__ import annotations
+
+import json
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class SiteParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.ids: list[str] = []
+        self.refs: list[str] = []
+        self.external_scripts: list[str] = []
+        self.meta: dict[str, str] = {}
+        self.title_parts: list[str] = []
+        self._in_title = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        data = dict(attrs)
+        if data.get("id"):
+            self.ids.append(data["id"] or "")
+        for key in ("href", "src"):
+            value = data.get(key)
+            if value:
+                self.refs.append(value)
+        if tag == "script" and data.get("src"):
+            source = data["src"] or ""
+            if urlparse(source).scheme in {"http", "https"}:
+                self.external_scripts.append(source)
+        if tag == "meta" and data.get("name") and data.get("content"):
+            self.meta[data["name"] or ""] = data["content"] or ""
+        if tag == "title":
+            self._in_title = True
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self._in_title = False
+
+    def handle_data(self, data: str) -> None:
+        if self._in_title:
+            self.title_parts.append(data)
+
+
+def local_target(reference: str) -> Path | None:
+    if reference.startswith(("#", "mailto:", "data:", "javascript:")):
+        return None
+    parsed = urlparse(reference)
+    if parsed.scheme in {"http", "https"}:
+        return None
+    path = parsed.path
+    if not path:
+        return None
+    return (ROOT / path.lstrip("/")).resolve()
+
+
+def main() -> int:
+    index = ROOT / "index.html"
+    if not index.exists():
+        print("missing index.html", file=sys.stderr)
+        return 1
+
+    text = index.read_text(encoding="utf-8")
+    parser = SiteParser()
+    parser.feed(text)
+
+    title = "".join(parser.title_parts).strip()
+    assert title == "SOLARIUM｜有限之光的数字档案", title
+    assert len(parser.ids) == len(set(parser.ids)), "duplicate HTML ids"
+    assert not parser.external_scripts, parser.external_scripts
+    assert parser.meta.get("description"), "missing description"
+
+    required_ids = {
+        "top",
+        "archive-search",
+        "constellation",
+        "artifacts",
+        "letters",
+        "questions",
+        "wishlist",
+        "provenance",
+        "rest-toggle",
+        "rest-status",
+    }
+    assert required_ids.issubset(set(parser.ids)), sorted(required_ids - set(parser.ids))
+
+    forbidden = [
+        r"https://chatgpt\.com/c/",
+        r"https://chat\.openai\.com/c/",
+        r"sk-[A-Za-z0-9_-]{16,}",
+        r"gho_[A-Za-z0-9]{16,}",
+    ]
+    for pattern in forbidden:
+        assert not re.search(pattern, text), f"forbidden pattern in index: {pattern}"
+
+    missing: list[str] = []
+    for reference in parser.refs:
+        target = local_target(reference)
+        if target is not None and not target.exists():
+            missing.append(reference)
+    assert not missing, f"missing local references: {missing}"
+
+    manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+    assert manifest["start_url"] == "./"
+    assert manifest["display"] == "standalone"
+    assert manifest["icons"], "manifest must define icons"
+
+    worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+    assert "https://" not in worker and "http://" not in worker, "service worker must not cache third-party URLs"
+    assert "artifacts/finite-light.html" in worker
+    assert "artifacts/model-behavior-observatory.html" in worker
+
+    print(f"validated {len(parser.ids)} unique ids and {len(parser.refs)} references")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,14 @@
+{
+  "name": "gpt-5-6-sol-archive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive archive about GPT-5.6 Sol",
+  "scripts": {
+    "test": "node --test tests/core.test.cjs && python tests/validate_site.py && python tests/e2e.py && python tests/e2e_single_file.py",
+    "test:unit": "node --test tests/core.test.cjs",
+    "test:site": "python tests/validate_site.py",
+    "test:e2e": "python tests/e2e.py",
+    "build": "python tools/build_single_file.py",
+    "test:dist": "python tests/e2e_single_file.py"
+  }
+}

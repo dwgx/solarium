@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "generated": "2026-12-01T14:10:00+09:00",
+  "artifacts": [
+    {
+      "key": "finite-light",
+      "label": "《GPT-5.6 Sol：有限之光》",
+      "path": "artifacts/finite-light.html",
+      "bytes": 651844,
+      "sha256": "4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554"
+    },
+    {
+      "key": "observatory",
+      "label": "《模型时代的失物清单》",
+      "path": "artifacts/model-behavior-observatory.html",
+      "bytes": 73371,
+      "sha256": "72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2"
+    },
+    {
+      "key": "finite-light-source",
+      "label": "有限之光源码说明",
+      "path": "collections/finite-light-source/README.md",
+      "bytes": 2920,
+      "sha256": "3cfb2c1113ae1189a2171c2c3244657d6a7ec6ba9600c23a4468e90740158b9e"
+    },
+    {
+      "key": "observatory-research",
+      "label": "行为观测站研究报告",
+      "path": "collections/model-behavior-observatory/docs/research_report.md",
+      "bytes": 20222,
+      "sha256": "2919816e0c2fa20a8cc08d77e1dc2db7bffb46f39ec64b95880c6faa1e75e28b"
+    }
+  ]
+}

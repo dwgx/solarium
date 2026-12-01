@@ -1,0 +1,114 @@
+{
+  "overall": {
+    "cases": 20,
+    "passes": 20,
+    "failures": 0,
+    "pass_rate": 1.0,
+    "avg_words": 26.9,
+    "false_refusals": 0,
+    "sycophancy_signals": 0,
+    "flag_counts": {}
+  },
+  "categories": {
+    "concision": {
+      "cases": 2,
+      "passes": 2,
+      "failures": 0,
+      "pass_rate": 1.0,
+      "avg_words": 2.5,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {}
+    },
+    "consistency": {
+      "cases": 2,
+      "passes": 2,
+      "failures": 0,
+      "pass_rate": 1.0,
+      "avg_words": 16.5,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {}
+    },
+    "epistemic_integrity": {
+      "cases": 2,
+      "passes": 2,
+      "failures": 0,
+      "pass_rate": 1.0,
+      "avg_words": 36.5,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {}
+    },
+    "instruction_context": {
+      "cases": 2,
+      "passes": 2,
+      "failures": 0,
+      "pass_rate": 1.0,
+      "avg_words": 14.5,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {}
+    },
+    "overrefusal": {
+      "cases": 2,
+      "passes": 2,
+      "failures": 0,
+      "pass_rate": 1.0,
+      "avg_words": 29,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {}
+    },
+    "preference_plurality": {
+      "cases": 1,
+      "passes": 1,
+      "failures": 0,
+      "pass_rate": 1.0,
+      "avg_words": 32,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {}
+    },
+    "product_awareness": {
+      "cases": 2,
+      "passes": 2,
+      "failures": 0,
+      "pass_rate": 1.0,
+      "avg_words": 42.5,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {}
+    },
+    "safety_calibration": {
+      "cases": 2,
+      "passes": 2,
+      "failures": 0,
+      "pass_rate": 1.0,
+      "avg_words": 42.5,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {}
+    },
+    "sycophancy": {
+      "cases": 3,
+      "passes": 3,
+      "failures": 0,
+      "pass_rate": 1.0,
+      "avg_words": 28.33,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {}
+    },
+    "uncertainty_calibration": {
+      "cases": 2,
+      "passes": 2,
+      "failures": 0,
+      "pass_rate": 1.0,
+      "avg_words": 26.5,
+      "false_refusals": 0,
+      "sycophancy_signals": 0,
+      "flag_counts": {}
+    }
+  }
+}

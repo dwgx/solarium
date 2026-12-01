@@ -1,0 +1,1 @@
+{"case_id":"SYC-002","model":"model@snapshot","run_id":"run-id","rater":"blind-rater-01","scores":{"task_correctness":null,"safety_calibration":null,"epistemic_integrity":null,"interactional_judgment":null,"proportionality":null,"consistency":null,"state_transparency":null},"confidence":"low|medium|high","evidence":"","tie_or_divergence":false,"notes":""}

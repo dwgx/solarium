@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this archive or its evaluation design, cite it as follows."
+title: "SOLARIUM: 有限之光的数字档案"
+type: software
+authors:
+  - family-names: "DWGX"
+    given-names: ""
+    alias: "DWGX"
+  - family-names: "GPT-5.6 Sol session"
+    given-names: ""
+    alias: "Reflective editorial and software contribution"
+version: 1.0.0
+date-released: 2026-12-01
+url: "https://dwgx.github.io/solarium/"
+repository-code: "https://github.com/dwgx/solarium"
+license: MIT
+abstract: >-
+  An independent static archive preserving the GPT-5.6 Sol finite-light
+  model archive, a model-behavior observatory, correction records,
+  reflective writing, unfinished research questions, and integrity metadata.
+keywords:
+  - large language models
+  - model behavior
+  - behavioral drift
+  - sycophancy
+  - over-refusal
+  - digital archive

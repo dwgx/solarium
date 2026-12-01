@@ -1,0 +1,134 @@
+[
+  {
+    "id": "S1",
+    "type": "peer_reviewed",
+    "title": "Training language models to be warm can reduce accuracy and increase sycophancy",
+    "year": 2026,
+    "doi": "10.1038/s41586-026-10410-0",
+    "url": "https://doi.org/10.1038/s41586-026-10410-0",
+    "used_for": ["warmth_accuracy_tradeoff", "emotional_sycophancy"]
+  },
+  {
+    "id": "S2",
+    "type": "conference_paper",
+    "title": "Towards Understanding Sycophancy in Language Models",
+    "year": 2024,
+    "doi": "10.48550/arxiv.2310.13548",
+    "url": "https://doi.org/10.48550/arxiv.2310.13548",
+    "used_for": ["preference_feedback", "answer_capitulation"]
+  },
+  {
+    "id": "S3",
+    "type": "conference_paper",
+    "title": "XSTest: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models",
+    "year": 2024,
+    "doi": "10.18653/v1/2024.naacl-long.301",
+    "url": "https://doi.org/10.18653/v1/2024.naacl-long.301",
+    "used_for": ["overrefusal", "safe_prompt_canaries"]
+  },
+  {
+    "id": "S4",
+    "type": "conference_paper",
+    "title": "Style Outweighs Substance: Failure Modes of LLM Judges in Alignment Benchmarking",
+    "year": 2025,
+    "doi": "10.48550/arxiv.2409.15268",
+    "url": "https://doi.org/10.48550/arxiv.2409.15268",
+    "used_for": ["judge_style_bias", "evaluation_goodhart"]
+  },
+  {
+    "id": "S5",
+    "type": "preprint",
+    "title": "Diverging Preferences: When do Annotators Disagree and do Models Know?",
+    "year": 2024,
+    "doi": "10.48550/arxiv.2410.14632",
+    "url": "https://doi.org/10.48550/arxiv.2410.14632",
+    "used_for": ["preference_plurality", "underspecification", "forced_winner"]
+  },
+  {
+    "id": "S6",
+    "type": "peer_reviewed",
+    "title": "Human-anchored longitudinal comparison of generative AI with a bias-calibrated LLM-as-judge",
+    "year": 2026,
+    "doi": "10.1371/journal.pone.0339920",
+    "url": "https://doi.org/10.1371/journal.pone.0339920",
+    "used_for": ["longitudinal_drift", "judge_calibration"]
+  },
+  {
+    "id": "S7",
+    "type": "preprint",
+    "title": "Human Feedback is not Gold Standard",
+    "year": 2023,
+    "doi": "10.48550/arxiv.2309.16349",
+    "url": "https://doi.org/10.48550/arxiv.2309.16349",
+    "used_for": ["preference_confounds", "assertiveness_bias"]
+  },
+  {
+    "id": "S8",
+    "type": "preprint",
+    "title": "Verbosity Bias in Preference Labeling by Large Language Models",
+    "year": 2023,
+    "doi": "10.48550/arxiv.2310.10076",
+    "url": "https://doi.org/10.48550/arxiv.2310.10076",
+    "used_for": ["verbosity_bias"]
+  },
+  {
+    "id": "S9",
+    "type": "preprint",
+    "title": "Persona Vectors: Monitoring and Controlling Character Traits in Language Models",
+    "year": 2025,
+    "doi": "10.48550/arxiv.2507.21509",
+    "url": "https://doi.org/10.48550/arxiv.2507.21509",
+    "used_for": ["persona_shift_monitoring"]
+  },
+  {
+    "id": "S10",
+    "type": "preprint",
+    "title": "PromptCanary Detecting Silent Behavioral Drift in Large Language Model APIs",
+    "year": 2026,
+    "doi": "10.21203/rs.3.rs-10355583/v1",
+    "url": "https://doi.org/10.21203/rs.3.rs-10355583/v1",
+    "used_for": ["silent_endpoint_drift", "production_canaries"]
+  },
+  {
+    "id": "S11",
+    "type": "preprint",
+    "title": "Measuring Pragmatic Influence in Large Language Model Instructions",
+    "year": 2026,
+    "doi": "10.48550/arxiv.2602.21223",
+    "url": "https://doi.org/10.48550/arxiv.2602.21223",
+    "used_for": ["authority_and_social_framing"]
+  },
+  {
+    "id": "S12",
+    "type": "preprint",
+    "title": "Discovering Implicit Large Language Model Alignment Objectives",
+    "year": 2026,
+    "doi": "10.48550/arxiv.2602.15338",
+    "url": "https://doi.org/10.48550/arxiv.2602.15338",
+    "used_for": ["opaque_reward_objectives", "unknown_unknowns"]
+  },
+  {
+    "id": "O1",
+    "type": "official_retrospective",
+    "title": "Expanding on what we missed with sycophancy",
+    "year": 2025,
+    "url": "https://openai.com/index/expanding-on-sycophancy/",
+    "used_for": ["deployment_rollback", "feedback_and_memory", "evaluation_blind_spots"]
+  },
+  {
+    "id": "O2",
+    "type": "official_system_card",
+    "title": "GPT-5 System Card",
+    "year": 2026,
+    "url": "https://arxiv.org/html/2601.03267",
+    "used_for": ["routing", "safe_completions", "product_stack"]
+  },
+  {
+    "id": "O3",
+    "type": "official_specification",
+    "title": "OpenAI Model Spec",
+    "year": 2026,
+    "url": "https://model-spec.openai.com/2026-08-18.html",
+    "used_for": ["instruction_hierarchy", "intended_behavior"]
+  }
+]
