@@ -6,7 +6,7 @@
 >
 > 目标版本：`v1.2.1`
 >
-> 当前状态：**released_observed**。第 1–11 节保留 v1.1.0 与 v1.2.0 的历史审计和证据封印；第 12 节记录 v1.2.1 的 immutable release、attestation 与发布后观察。当前唯一未完成门槛是封印本 evidence commit。
+> 当前状态：**released_evidence**。第 1–11 节保留 v1.1.0 与 v1.2.0 的历史审计和证据封印；第 12 节记录 v1.2.1 的 immutable release、attestation、发布后观察与无自指封印。evidence merge commit 为 `d59d4f97c4826ebe97cee29e5299193068647604`，机器状态为 `complete: true`。
 
 ## 1. 为什么做这次自审
 
@@ -261,7 +261,7 @@ v1.2.1 仍遵循 `candidate → released_observed → released_evidence`，但 `
 4. attestation 的 tag、commit 与三项资产 digest 和公共下载复验一致；
 5. 上述观察由 schema 2 证据导入，随后再以既存 evidence commit 完成无自指封印。
 
-候选基线为 `ddd2e127a4fd26da9b3d4f4d962e8cccad9f2069`，最终 merge commit 为 `300007aa6ab7d4e861064908c465e6c7e4034ab4`。Release ID、attestation、资产 digest、工作流、Pages 与 Software Heritage 请求现在都来自外部系统的实际观察；状态已经推进到 `released_observed`，但 evidence commit SHA 仍保持空值，等待下一提交封印。
+候选基线为 `ddd2e127a4fd26da9b3d4f4d962e8cccad9f2069`，最终 release merge commit 为 `300007aa6ab7d4e861064908c465e6c7e4034ab4`。Release ID、attestation、资产 digest、工作流、Pages 与 Software Heritage 请求都来自外部系统的实际观察；这些观察随后由 evidence merge commit `d59d4f97c4826ebe97cee29e5299193068647604` 固定，并由下一提交引用该既存 SHA 完成无自指封印。
 
 ### 12.4 干净环境暴露的双 Playwright 缺口
 
@@ -283,4 +283,10 @@ v1.2.1 仍遵循 `candidate → released_observed → released_evidence`，但 `
 - 独立浏览器运行 `f2ca69a5-2978-47c2-a587-3e2a08b3e3e7` 确认首页、Release、三项资产与公开候选收据可见；
 - Software Heritage 请求 `2713091` 在 12 次有界轮询后曾被如实记录为 `pending/scheduled`；官方任务后来成功，返回 `swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c`。snapshot API 已核对 `refs/heads/main` 与 `refs/tags/v1.2.1` 指向 release commit，且原 pending 观察继续保留。
 
-schema 4 收据已导入上述观察，`release_evidence.py status` 返回 `released_observed`，且唯一缺口为 `sealed_evidence_commit`。本节所在提交将成为 evidence commit；下一提交只能引用它完成无自指封印。
+schema 4 收据已导入上述观察。PR #5 合并后形成 evidence merge commit `d59d4f97c4826ebe97cee29e5299193068647604`；该提交的 main Verify [`46715088601`](https://github.com/dwgx/solarium/actions/runs/46715088601) 与 Pages [`46715086530`](https://github.com/dwgx/solarium/actions/runs/46715086530) 均成功。随后封印提交只引用这个已经存在的 SHA，不尝试记录自己的 SHA。
+
+### 12.6 v1.2.1 证据封印
+
+发布后观察分支经 Verify 通过后合并为 `d59d4f97c4826ebe97cee29e5299193068647604`。主分支 Pages 工作流 [`46715086530`](https://github.com/dwgx/solarium/actions/runs/46715086530) 与完整 Verify [`46715088601`](https://github.com/dwgx/solarium/actions/runs/46715088601) 均成功；Verify 覆盖 Python、Node、HTML、axe、离线 Service Worker、桌面/移动浏览器、CFF 与 RO-Crate。
+
+`tools/release_evidence.py seal --evidence-commit d59d4f97c4826ebe97cee29e5299193068647604` 随后把 schema 4 收据推进到 `released_evidence`。`current_main.evidence_commit` 与 v1.2.1 Release 的 `evidence_commit` 都指向上述已存在提交；`release_evidence.py status` 返回 `complete: true`、`missing: []`。v1.2.1 的 immutable Release、tag 与三项资产没有被改写。

@@ -19,6 +19,7 @@ PACKAGE = json.loads((ROOT / "package.json").read_text(encoding="utf-8-sig"))
 CURRENT_VERSION = PACKAGE["version"]
 CURRENT_TAG = f"v{CURRENT_VERSION}"
 CURRENT_RELEASE_URL = f"https://github.com/dwgx/solarium/releases/tag/{CURRENT_TAG}"
+EVIDENCE_COMMIT = "d59d4f97c4826ebe97cee29e5299193068647604"
 
 
 class PreservationMetadataTests(unittest.TestCase):
@@ -217,11 +218,13 @@ class PreservationMetadataTests(unittest.TestCase):
         self.assertIn("https://github.com/dwgx/solarium/releases/tag/v1.1.0", index)
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
-        self.assertEqual(receipt["current_main"]["state"], "released_observed")
+        self.assertEqual(receipt["current_main"]["state"], "released_evidence")
+        self.assertEqual(receipt["current_main"]["evidence_commit"], EVIDENCE_COMMIT)
         self.assertNotIn(f"v{CURRENT_VERSION} candidate", readme)
         self.assertIn(f"Release: <{CURRENT_RELEASE_URL}>", readme)
         self.assertIn("https://github.com/dwgx/solarium/releases/tag/v1.2.0", readme)
-        self.assertIn("released_observed", readme)
+        self.assertIn("released_evidence", readme)
+        self.assertIn(EVIDENCE_COMMIT, readme)
         provenance = (ROOT / "docs/PROVENANCE.md").read_text(encoding="utf-8")
         self.assertIn(f"## 13. {CURRENT_TAG} 不可变发布证据", provenance)
         self.assertIn("v1.2.0 仍按其真实历史标记", provenance)

@@ -163,3 +163,17 @@ v1.2.1 合并后只提交了一次 Software Heritage Save Code Now 请求，requ
 同一请求随后由官方 API 报告 `save_task_status=succeeded`、`visit_status=full`，并返回快照 `swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c`。snapshot API 已核对 `refs/heads/main` 与 `refs/tags/v1.2.1` 均指向 `300007aa6ab7d4e861064908c465e6c7e4034ab4`。
 
 原来的 `pending/scheduled` 记录没有被删除或改写；机器账本为 request `2713091` 追加了后来的 `succeeded` 观察。这样既保留当时未完成的事实，也记录后来真正完成的事实。
+
+## 2026-12-02：v1.2.1 证据封印
+
+v1.2.1 的不可变 Release、attestation、公共资产、Pages、浏览器与 Software Heritage 后续成功观察，最终由 PR #5 的 merge commit `d59d4f97c4826ebe97cee29e5299193068647604` 固定。该提交进入 `main` 后，Pages 工作流 `46715086530` 与完整 Verify `46715088601` 均成功。
+
+封印步骤随后执行：
+
+```text
+python tools/release_evidence.py seal --evidence-commit d59d4f97c4826ebe97cee29e5299193068647604
+```
+
+schema 4 收据因此从 `released_observed` 进入 `released_evidence`，`release_evidence.py status` 返回 `complete: true` 与 `missing: []`。封印提交只引用已经存在的 evidence commit，不声称知道自己的 SHA；v1.2.1 tag、immutable Release 与三项公开资产均未修改。
+
+本轮还纠正了一个单分支克隆陷阱：普通 `git fetch origin main` 没有更新本地 `origin/main`，一度使封印分支落在旧候选提交 `300007aa…`。在任何写入发生前发现后，改用显式 refspec `git fetch origin main:refs/remotes/origin/main --force`，并确认分支基线为 `d59d4f97c4826ebe97cee29e5299193068647604`。这条经验被保留，因为“成功 fetch”并不自动证明远端跟踪引用已更新。
