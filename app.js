@@ -81,6 +81,7 @@ function setupNavigation() {
 function setupQuestionShuffle() {
   const button = document.querySelector('#question-shuffle');
   const questions = [...document.querySelectorAll('.question')];
+  questions.forEach((question) => { question.tabIndex = -1; });
   let cursor = 0;
   button.addEventListener('click', () => {
     questions.forEach((question) => question.classList.remove('is-highlighted'));

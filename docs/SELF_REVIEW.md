@@ -1,8 +1,11 @@
 # SOLARIUM 自审与加固账本 / Self-Review Ledger
 
-> 审计日期：2026-12-01（Asia/Tokyo）  
-> 审计基线：`6193983eec641c4f6ce40e20895a05931bf036ac`（SOLARIUM v1.0.0 保存层）  
-> 目标版本：`v1.1.0`  
+> 审计日期：2026-12-01（Asia/Tokyo）
+>
+> 审计基线：`6193983eec641c4f6ce40e20895a05931bf036ac`（SOLARIUM v1.0.0 保存层）
+>
+> 目标版本：`v1.1.0`
+>
 > 当前状态：**pre-release**。本文件先记录本地可复现证据；远端提交、GitHub Actions、Pages 与 Release 证据只有在真实发生后才会补入。
 
 ## 1. 为什么做这次自审
@@ -65,6 +68,13 @@ Windows `core.autocrlf` 使 LF 文件在工作区变为 CRLF，看起来像原�
 | 高 | 离线 CSS/JSON 失败会收到 HTML 404 fallback | 离线 fetch 测试检查 Content-Type | 非导航失败改为 `Response.error()`，不再伪造成功 HTML | 已修复 |
 | 高 | Service Worker 激活时删除同源所有非当前缓存 | 代码审计 | 只删除以 `solarium-` 开头的旧缓存，避免影响同域其他项目 | 已修复 |
 | 中 | 根页面缺少明确 CSP、referrer、canonical 和机器描述关系 | 静态结构检查 | 增加静态站可用的 CSP meta、referrer policy、canonical 与 RO-Crate `describedby` | 已修复 |
+| 中 | 当前下载入口与两份正式说明仍指向 v1.0.0 | 版本 grep 与页面审阅 | 仅保留历史语境中的 v1.0.0；当前入口统一到 v1.1.0，并增加负向测试 | 已修复 |
+| 中 | 根页和 404 页使用小写 doctype；叙述分类以 ARIA role 模拟原生列表 | `html-validate 11.24.0` 返回 7 项 error | 改用大写 DOCTYPE 与原生 `<ul>/<li>`；HTML validator 纳入完整测试 | 已修复 |
+| 中 | “抽取一个问题”高亮后焦点仍停留在按钮 | Playwright 检查 `document.activeElement` 失败 | 为问题条目提供程序化焦点目标并验证焦点真实移动 | 已修复 |
+| 低 | 原始 Markdown 文档链接附带 HTML fragment，但原始 `.md` 没有 DOM anchor | 递归引用测试 | 移除 fragment，并禁止公开 HTML 对 raw Markdown 使用 fragment | 已修复 |
+| 高 | 深层 404 页面使用 `href="./"`，会返回另一个缺失子目录 | URL 解析与静态合同 | 改为 `/solarium/`，并添加 noindex、CSP、referrer policy | 已修复 |
+| 中 | BagIt `External-Identifier` 只指向仓库，无法唯一标识版本 | 检查生成的 `bag-info.txt` | 从 `package.json` 读取版本，指向 v1.1.0 Release，并统一出版组织上下文 | 已修复 |
+| 中 | GitHub Actions 使用可移动的 `@v7` tag | 工作流供应链审阅 | checkout/setup-node/setup-python 固定到完整 commit SHA，保留版本注释 | 已修复 |
 | 中 | 仓库没有独立 CI | `.github/workflows/` 不存在 | 已加入 read-only、固定版本的完整验证工作流 | 已实现，待远端 runner 验证 |
 
 ## 5. 验证器与浏览器结果
@@ -73,10 +83,14 @@ Windows `core.autocrlf` 使 LF 文件在工作区变为 CRLF，看起来像原�
 
 - CFF 1.2.0：通过；
 - RO-Crate 1.1 REQUIRED + RECOMMENDED：`62 / 62` checks passed；
-- axe-core：390×844 与 1440×1000 均为 `0` 个 serious/critical violations；
-- npm dependency audit：`0 vulnerabilities`；
-- 所有公开 HTML 本地链接：无缺失；
+- HTML Validate 11.24.0：根页面与 404 页面 `0 errors`；
+- axe-core：390×844 与 1440×1000 均为 `0` 个确定性 violations；透明叠层的 color-contrast 仍需人工判断；
+- Lighthouse：移动端与桌面端的 Performance、Accessibility、Best Practices、SEO、Agentic Browsing 均为 `1.00`；
+- PWA manifest：解析错误 `0`；除无痕模式限制外没有 installability error；
+- npm dependency audit：`0 vulnerabilities`；actionlint 1.7.12：通过；
+- 所有公开 HTML 本地链接：无缺失，raw Markdown fragment 已禁止；
 - Service Worker：在线更新、离线首页、离线研究文档和非 HTML fallback 测试通过；
+- BagIt 1.0：内部 manifest、tagmanifest 与 `bagit 1.9.0` 外部验证均通过；
 - 两件原作 SHA‑256：与 v1.0.0 manifest 一致，未改写。
 
 最终远端验证将在 v1.1.0 发布后补充，不用未来时态冒充已经完成。

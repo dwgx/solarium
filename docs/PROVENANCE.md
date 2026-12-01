@@ -105,7 +105,7 @@ python tools/package_archive.py
 1. `SOLARIUM-Archive-Source.zip`：完整可审阅源码；
 2. `SOLARIUM-BagIt.zip`：**BagIt 1.0** 保存包，包含 `bagit.txt`、`bag-info.txt`、逐 payload 文件的 `manifest-sha256.txt`，以及校验 tag 文件的 `tagmanifest-sha256.txt`。
 
-相同仓库状态连续打包两次应产生相同 ZIP SHA-256。正式版本与 `SHA256SUMS.txt` 通过 GitHub Release `v1.0.0` 发布。RO-Crate 说明语义和关系，BagIt 负责搬运时的逐文件完整性；两者不能替代来源授权或事实核验。
+相同仓库状态连续打包两次应产生相同 ZIP SHA-256。正式版本与 `SHA256SUMS.txt` 通过 GitHub Release `v1.1.0` 发布。RO-Crate 说明语义和关系，BagIt 负责搬运时的逐文件完整性；两者不能替代来源授权或事实核验。
 
 ## 11. v1.1.0 自审
 

@@ -68,7 +68,7 @@ python tools/package_archive.py
 - `SOLARIUM-BagIt.zip` — 符合 BagIt 1.0 结构、带 payload 与 tag SHA-256 manifest 的保存包；
 - `SHA256SUMS.txt` — 两个 ZIP 的顶层校验和。
 
-打包器不会包含 `.git`、`dist`、`node_modules`、虚拟环境或测试缓存。正式快照发布于 [GitHub Releases v1.0.0](https://github.com/dwgx/solarium/releases/tag/v1.0.0)。
+打包器不会包含 `.git`、`dist`、`node_modules`、虚拟环境或测试缓存。正式快照发布于 [GitHub Releases v1.1.0](https://github.com/dwgx/solarium/releases/tag/v1.1.0)。
 
 ## 公开边界
 

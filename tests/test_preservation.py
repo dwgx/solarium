@@ -6,8 +6,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import warnings
 import zipfile
 from pathlib import Path
+
+import bagit as bagit_lib
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -121,8 +124,19 @@ class PreservationMetadataTests(unittest.TestCase):
                     bagit,
                     "BagIt-Version: 1.0\nTag-File-Character-Encoding: UTF-8\n",
                 )
+                bag_info = zf.read(prefix + "bag-info.txt").decode("utf-8")
+                self.assertIn("Source-Organization: SOLARIUM independent archive project (operated by DWGX)\n", bag_info)
+                self.assertIn("External-Identifier: https://github.com/dwgx/solarium/releases/tag/v1.1.0\n", bag_info)
+                self.assertIn("Bag-Group-Identifier: SOLARIUM-v1.1.0\n", bag_info)
                 self._verify_manifest(zf, prefix, "manifest-sha256.txt")
                 self._verify_manifest(zf, prefix, "tagmanifest-sha256.txt")
+                extracted = output / "bagit-extracted"
+                zf.extractall(extracted)
+
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", DeprecationWarning)
+                external_bag = bagit_lib.Bag(str(extracted / "SOLARIUM-BagIt"))
+                self.assertTrue(external_bag.is_valid(), "bagit 1.9.0 rejected the generated bag")
 
             first_source = hashlib.sha256(source.read_bytes()).hexdigest()
             first_bag = hashlib.sha256(bag.read_bytes()).hexdigest()
@@ -160,6 +174,11 @@ class PreservationMetadataTests(unittest.TestCase):
         self.assertIn('id="review"', index)
         self.assertIn('href="docs/SELF_REVIEW.md"', index)
         self.assertIn(release_url, index)
+        self.assertNotIn("https://github.com/dwgx/solarium/releases/tag/v1.0.0", index)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("GitHub Releases v1.1.0", readme)
+        provenance = (ROOT / "docs/PROVENANCE.md").read_text(encoding="utf-8")
+        self.assertIn("GitHub Release `v1.1.0`", provenance)
 
         citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
         self.assertIn("version: 1.1.0", citation)

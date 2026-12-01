@@ -117,6 +117,12 @@ def main() -> int:
     assert ("assets/solarium-icon-192.png", "192x192", "image/png") in icons
     assert ("assets/solarium-icon-512.png", "512x512", "image/png") in icons
 
+    not_found = (ROOT / "404.html").read_text(encoding="utf-8")
+    assert 'href="/solarium/"' in not_found, "nested 404 pages must link to the project root"
+    assert '<meta name="robots" content="noindex">' in not_found
+    assert '<meta name="referrer" content="no-referrer">' in not_found
+    assert '<meta http-equiv="Content-Security-Policy"' in not_found
+
     worker = (ROOT / "sw.js").read_text(encoding="utf-8")
     assert "https://" not in worker and "http://" not in worker, "service worker must not cache third-party URLs"
     assert "artifacts/finite-light.html" in worker
@@ -134,10 +140,10 @@ def main() -> int:
         "workflow_dispatch:",
         "permissions:",
         "contents: read",
-        "actions/checkout@v7",
-        "actions/setup-node@v7",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
         "node-version: '24'",
-        "actions/setup-python@v7",
+        "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
         "python-version: '3.12'",
         "npm ci",
         "python -m pip install -r requirements-dev.txt -r requirements-metadata.txt",

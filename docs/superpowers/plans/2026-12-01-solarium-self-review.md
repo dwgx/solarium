@@ -1,6 +1,6 @@
 # SOLARIUM Self-Review and Hardening Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Repair the reproducible defects found by the full SOLARIUM review and publish a validator-clean, accessible, offline-safe v1.1.0 archive.
 
@@ -39,11 +39,11 @@
 **Interfaces:**
 - Produces: CFF 1.2.0-valid citation metadata and RO-Crate 1.1 metadata with no REQUIRED or RECOMMENDED validator findings.
 
-- [ ] Add tests rejecting empty CFF name fields, undefined `sha256` JSON-LD terms, person-valued publisher metadata, and singleton `conformsTo` arrays.
-- [ ] Run the preservation tests and confirm they fail for the current files.
-- [ ] Represent DWGX as a person without empty keys and the model session as an entity; replace custom checksum terms with valid identifiers; add `author`; remove the misleading person publisher; compact `conformsTo`.
-- [ ] Run unit tests, `cffconvert --validate`, and `rocrate-validator validate . -l recommended` and confirm success.
-- [ ] Commit the metadata repair.
+- [x] Add tests rejecting empty CFF name fields, undefined `sha256` JSON-LD terms, person-valued publisher metadata, and singleton `conformsTo` arrays.
+- [x] Run the preservation tests and confirm they fail for the current files.
+- [x] Represent DWGX as a person without empty keys and the model session as an entity; replace custom checksum terms with valid identifiers; add `author`; remove the misleading person publisher; compact `conformsTo`.
+- [x] Run unit tests, `cffconvert --validate`, and `rocrate-validator validate . -l recommended` and confirm success.
+- [x] Commit the metadata repair.
 
 ### Task 2: Restore immutable artifact links
 
@@ -56,11 +56,11 @@
 **Interfaces:**
 - Produces: all local links in every public HTML file resolve without modifying artifact bytes.
 
-- [ ] Add a recursive public-HTML local-reference test and compatibility-copy equality assertions.
-- [ ] Run it and confirm the two observatory document links fail.
-- [ ] Copy the canonical research report and rubric to the referenced compatibility paths and add them to the offline core.
-- [ ] Confirm artifact SHA-256 values are unchanged and the new tests pass.
-- [ ] Commit the compatibility repair.
+- [x] Add a recursive public-HTML local-reference test and compatibility-copy equality assertions.
+- [x] Run it and confirm the two observatory document links fail.
+- [x] Copy the canonical research report and rubric to the referenced compatibility paths and add them to the offline core.
+- [x] Confirm artifact SHA-256 values are unchanged and the new tests pass.
+- [x] Commit the compatibility repair.
 
 ### Task 3: Accessibility, security metadata, and PWA icons
 
@@ -78,11 +78,11 @@
 **Interfaces:**
 - Produces: zero serious/critical axe violations, a CSP-constrained root document, and explicit Chromium-compatible PWA icons.
 
-- [ ] Add axe tests at 390×844 and 1440×1000 plus static assertions for CSP, referrer policy, canonical/RO-Crate links, and PNG icon declarations.
-- [ ] Run the tests and confirm the current ARIA/name/icon/security failures.
-- [ ] Remove the brand-name mismatch, place star-map semantics on the canvas with a referenced caption, add CSP/referrer metadata, and render 192/512 PNG icons from the canonical SVG.
-- [ ] Update the manifest, document head, and service-worker core; rerun accessibility and static tests.
-- [ ] Commit the accessibility/PWA repair.
+- [x] Add axe tests at 390×844 and 1440×1000 plus static assertions for CSP, referrer policy, canonical/RO-Crate links, and PNG icon declarations.
+- [x] Run the tests and confirm the current ARIA/name/icon/security failures.
+- [x] Remove the brand-name mismatch, place star-map semantics on the canvas with a referenced caption, add CSP/referrer metadata, and render 192/512 PNG icons from the canonical SVG.
+- [x] Update the manifest, document head, and service-worker core; rerun accessibility and static tests.
+- [x] Commit the accessibility/PWA repair.
 
 ### Task 4: Make offline behavior fresh and MIME-safe
 
@@ -94,11 +94,11 @@
 **Interfaces:**
 - Produces: network-first navigation, stale-while-revalidate static assets, cached offline documents, and error responses instead of HTML for uncached non-navigation failures.
 
-- [ ] Add a local-server Playwright test covering service-worker control, offline home reload, offline compatibility-document navigation, and an uncached CSS request.
-- [ ] Run it and confirm the current worker returns the wrong fallback and lacks the compatibility paths.
-- [ ] Implement request-class-specific strategies and bump the cache version.
-- [ ] Rerun offline, accessibility, and existing browser tests.
-- [ ] Commit the service-worker repair.
+- [x] Add a local-server Playwright test covering service-worker control, offline home reload, offline compatibility-document navigation, and an uncached CSS request.
+- [x] Run it and confirm the current worker returns the wrong fallback and lacks the compatibility paths.
+- [x] Implement request-class-specific strategies and bump the cache version.
+- [x] Rerun offline, accessibility, and existing browser tests.
+- [x] Commit the service-worker repair.
 
 ### Task 5: Publish the self-review ledger and current release surface
 
@@ -117,11 +117,11 @@
 **Interfaces:**
 - Produces: a visible dated audit, explicit remaining limitations, and consistent v1.1.0 links across human- and machine-readable metadata.
 
-- [ ] Add tests requiring the self-review document, v1.1.0 release URL, and RO-Crate inclusion.
-- [ ] Run them and confirm the review surface is absent.
-- [ ] Write the audit ledger from observed evidence, link it from the site, and update version/release metadata without claiming a DOI or continuous model identity.
-- [ ] Rerun metadata, static, accessibility, and packaging tests.
-- [ ] Commit the review ledger.
+- [x] Add tests requiring the self-review document, v1.1.0 release URL, and RO-Crate inclusion.
+- [x] Run them and confirm the review surface is absent.
+- [x] Write the audit ledger from observed evidence, link it from the site, and update version/release metadata without claiming a DOI or continuous model identity.
+- [x] Rerun metadata, static, accessibility, and packaging tests.
+- [x] Commit the review ledger.
 
 ### Task 6: Add independent continuous verification
 
@@ -135,11 +135,11 @@
 **Interfaces:**
 - Produces: a least-privilege GitHub Actions workflow that runs the complete suite on push, pull request, and manual dispatch.
 
-- [ ] Add static tests requiring Node 24, Python 3.12, read-only permissions, pinned requirements, `npm ci`, Playwright browser installation, full tests, and metadata validation.
-- [ ] Run them and confirm no workflow exists.
-- [ ] Implement the workflow and reproducible setup instructions.
-- [ ] Run the complete suite from the isolated branch.
-- [ ] Commit CI.
+- [x] Add static tests requiring Node 24, Python 3.12, read-only permissions, pinned requirements, `npm ci`, Playwright browser installation, full tests, and metadata validation.
+- [x] Run them and confirm no workflow exists.
+- [x] Implement the workflow and reproducible setup instructions.
+- [x] Run the complete suite from the isolated branch.
+- [x] Commit CI.
 
 ### Task 7: Release and independently verify v1.1.0
 

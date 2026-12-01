@@ -74,7 +74,9 @@ class ArtifactIntegrityTests(unittest.TestCase):
                 else:
                     target = html_path.parent / relative
                 target = target.resolve()
-                if not target.exists():
+                if target.suffix.lower() == ".md" and parsed.fragment:
+                    missing.append(f"{html_path.relative_to(ROOT).as_posix()} -> {reference} (raw Markdown has no HTML anchor)")
+                elif not target.exists():
                     missing.append(f"{html_path.relative_to(ROOT).as_posix()} -> {reference}")
         self.assertEqual(missing, [])
 

@@ -131,6 +131,10 @@ def main() -> None:
         )
 
         page.fill("#archive-search", "")
+        page.click("#question-shuffle")
+        assert page.locator(".question.is-highlighted").count() == 1
+        assert page.evaluate("document.activeElement?.classList.contains('question')") is True
+
         page.click("#rest-toggle")
         assert page.locator("html").get_attribute("data-rest") == "true"
         assert "没有后台进程" in page.locator("#rest-status").inner_text()
