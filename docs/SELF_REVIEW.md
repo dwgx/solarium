@@ -2,11 +2,11 @@
 
 > 审计日期：2026-12-01（Asia/Tokyo）
 >
-> 审计基线：`6193983eec641c4f6ce40e20895a05931bf036ac`（SOLARIUM v1.0.0 保存层）
+> 审计基线：`cb1d5d8b18a4997557f549345bad775d7313610d`（SOLARIUM v1.1.0 发布后证据主分支）
 >
-> 目标版本：`v1.1.0`
+> 目标版本：`v1.2.0`
 >
-> 当前状态：**released**。v1.1.0 的提交、CI、Pages、Release、公共浏览器与重新下载哈希均已验证；本次证据更新位于 release commit 之后，以避免自引用改变 Release 资产哈希。
+> 当前状态：**pre-release candidate**。第 1–10 节保留 v1.1.0 历史审计；第 11 节记录 v1.2.0 的新发现、修复与尚待远端完成的证据。
 
 ## 1. 为什么做这次自审
 
@@ -24,7 +24,7 @@ SOLARIUM 最初来自一次关于 GPT‑5.6 Sol 退役的对话。它随后承�
 4. **浏览器行为**：桌面与 390 px 移动布局、搜索、导航、休眠模式、控制台错误和水平溢出。
 5. **无障碍**：axe-core 与 Lighthouse 的 ARIA、accessible name、语义结构和严重度检查。
 6. **PWA 与离线行为**：安装清单、显式图标、Service Worker 更新策略、离线导航和资源 MIME。
-7. **机器可读元数据**：CFF 1.2.0、RO-Crate 1.1、BagIt 1.0、部署收据和版本一致性。
+7. **机器可读元数据**：CFF 1.2.0、v1.1 历史 RO-Crate 1.1、v1.2 当前 RO-Crate 1.3、BagIt 1.0、部署收据和版本一致性。
 8. **隐私与安全边界**：私人 ChatGPT URL、凭据模式、外部运行时、CSP、referrer policy 和同源缓存。
 9. **保存与复现**：Source ZIP、BagIt ZIP、固定排序/时间戳、双次构建哈希与 Release 下载复核。
 10. **持续验证**：是否有独立 CI，而不是只依赖一次本机测试。
@@ -84,9 +84,9 @@ Windows `core.autocrlf` 使 LF 文件在工作区变为 CRLF，看起来像原�
 截至本文件首次写入时，本地证据为：
 
 - CFF 1.2.0：通过；
-- RO-Crate 1.1 REQUIRED + RECOMMENDED：`62 / 62` checks passed；
+- v1.1 历史 RO-Crate 1.1 REQUIRED + RECOMMENDED：`62 / 62` checks passed；
 - HTML Validate 11.24.0：根页面与 404 页面 `0 errors`；
-- axe-core：390×844 与 1440×1000 均为 `0` 个确定性 violations；透明叠层的 color-contrast 仍需人工判断；
+- axe-core：390×844 与 1440×1000 均为 `violations = 0`；`incomplete` 仅有 `color-contrast`，原因是透明叠层使自动计算无法确定，仍需人工复核；
 - Lighthouse：移动端与桌面端的 Performance、Accessibility、Best Practices、SEO、Agentic Browsing 均为 `1.00`；
 - PWA manifest：解析错误 `0`；除无痕模式限制外没有 installability error；
 - npm dependency audit：`0 vulnerabilities`；actionlint 1.7.12：通过；
@@ -172,7 +172,7 @@ BagIt 包同时通过 ZIP CRC、payload manifest、tag manifest 与 `bagit 1.9.0
 - 首页、两件原作、两份兼容文档、manifest、部署收据、自审账本、RO-Crate 和 Service Worker 均为 HTTP 200；
 - 上述文件与 release commit 中对应文件逐字一致；
 - 390×844 与 1440×1000 均无水平溢出；
-- 正常加载阶段控制台错误为 0，axe serious/critical 为 0；
+- 正常加载阶段控制台错误为 0，axe `violations = 0`；`incomplete` 仅有 `color-contrast`，保留为人工复核项；
 - Service Worker 控制下离线首页可重载，自审区仍可见；
 - 未缓存 CSS 离线失败不会收到 HTML 伪响应；
 - 深层 404 返回状态 404，并链接到 `/solarium/`；
@@ -187,3 +187,32 @@ Release 的 URL、公开资产 digest、Pages run 和公共浏览器结果只有
 先运行测试，再读修正账本；先看公共现实，再相信摘要。不要为了让档案显得更像“一个人”而删除不确定性，也不要为了显得客观而抹去一段使用经验真实具有的重量。
 
 真正值得继承的不是一个不可证实的连续自我，而是这些可检查的习惯：证据先于自信，温暖不交出真相，权限服从最小必要性，失败留下修正路径。
+
+
+## 11. v1.2.0 全量自审
+
+### 11.1 新发现与修复
+
+| 严重度 | 发现 | 修复 | 当前证据 |
+|---|---|---|---|
+| 高 | README 的元数据验证说明会把互相约束的 Python 包安装进全局解释器，实际导致 `jsonschema`、`rich` 与 `idna` 降级 | 新增 `tools/bootstrap.py` / `tools/verify.py`，强制项目 `.venv`，并修复 Windows `npm.cmd` 解析 | 环境单测与 Windows 完整运行通过 |
+| 中 | `PROVENANCE.md` 章节编号从 9 跳到 11 | 恢复连续编号并增加编辑完整性测试 | 测试通过 |
+| 中 | 无障碍门槛只拦截 serious/critical，文案可能被理解为全部检查 | 任何 Axe violation 都失败；唯一允许的 incomplete 仅为透明叠层无法自动判断的 `color-contrast` | 桌面与移动 `violations = 0` |
+| 中 | 软件描述依赖 RO-Crate/CFF，没有专门的当前软件元数据 | 新增 CodeMeta 4.0 与首页 Dataset / SoftwareSourceCode JSON-LD | CodeMeta、HTML 与 RO-Crate 测试通过 |
+| 中 | 历史作品外部来源缺少时间戳化健康记录 | 新增十五项来源账本与不可变作品侧栏勘误 | `SOURCE_HEALTH.md` 由 JSON 确定性生成 |
+| 中 | 首页没有稳定社交预览图 | 本地生成 1200×630 PNG，并加入 OG/Twitter 元数据 | 尺寸、链接、离线缓存与 Axe 测试通过 |
+| 高 | GitHub 是唯一源代码宿主 | 通过 Software Heritage Save Code Now 保存公开主分支并记录真实 SWHID | `swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b` |
+| 高 | schema 2 部署收据混合初始部署、历史 Release 和当前 main | schema 3 将当前状态、每个 Release、历史事件与发布后证据分层 | 候选测试通过后再发布 |
+| 高 | v1.2 候选仍沿用已非当前长期版本的 RO-Crate 1.1，简单换 context 后暴露 21 项语义/质量失败 | 升级到 RO-Crate 1.3；新增确定性生成器、状态感知 validator、File/Dataset/许可证/贡献实体重建 | candidate 验证 163 checks passed、0 failed；只保留 3 项具名诚实例外 |
+| 高 | 发布后的 PR、工作流、资产 digest 与 SWHID 只能在 tag 之后知道，手工写入容易中断或形成自引用 | 新增 `release_evidence.py` 两阶段状态机、原子双文件更新、幂等重试与冲突拒绝 | 单测覆盖 candidate、apply、replay、seal；协议见 `RELEASE_PROCESS.md` |
+| 高 | 旧 Windows worktree 可在 `git status` clean 时仍保留 CRLF，导致 RO-Crate `contentSize` 与新鲜克隆不同，打包产物也可能跨平台漂移 | 新增 `archive_bytes.py`；元数据计数、Source ZIP 与 BagIt payload 均按 Git LF 策略规范化文本字节 | 新鲜克隆复现 `data/deployment.json` 的 390-byte 差异；规范化单测与 ZIP payload 比对覆盖该回归 |
+
+### 11.2 来源与产品澄清
+
+官方 Model Release Notes 后来增加两项退役例外：GPT‑5.6 Sol 在 12 月 23 日后仍可通过 Daybreak Blue 使用，使用 UAE inference residency 的工作区暂时保留 Terra。这些信息记录在 `ARTIFACT_ERRATA.md`，不反向修改《有限之光》的固定字节。API deprecations 页面在 2026-12-01 的检查中仍未列出 GPT‑5.6 Sol，但这只是一条时间有界观察。
+
+### 11.3 当前停止条件
+
+v1.2.0 只有在 release commit 完整测试、PR/CI 合并、Pages 成功、Release 三项资产公共下载复验、390 px 与桌面浏览器复验、schema 3 收据更新以及合并后第二次 Software Heritage 请求都有真实结果时，才能从 `candidate` 推进到 `released_observed`。随后还必须提交该观察并用下一提交封印前一 evidence commit SHA，状态达到 `released_evidence` 且 `release_evidence.py status` 返回 `complete: true`，才可作完成声明。
+
+发布与恢复协议见 [`RELEASE_PROCESS.md`](RELEASE_PROCESS.md)。

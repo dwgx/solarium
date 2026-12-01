@@ -157,7 +157,8 @@ def main() -> int:
         "npm run test:offline",
         "npm run test:e2e",
         "cffconvert --validate",
-        "rocrate-validator validate . --requirement-severity recommended",
+        "python tools/build_ro_crate.py --check",
+        "python tools/validate_ro_crate.py",
     )
     for fragment in required_workflow_fragments:
         assert fragment in workflow, f"verify workflow missing: {fragment}"
@@ -175,7 +176,7 @@ def main() -> int:
     dev_requirements = (ROOT / "requirements-dev.txt").read_text(encoding="utf-8").splitlines()
     assert dev_requirements == ["playwright==1.65.1"]
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for fragment in ("actions/workflows/verify.yml", "npm ci", "requirements-dev.txt", "cffconvert --validate", "rocrate-validator validate"):
+    for fragment in ("actions/workflows/verify.yml", "npm ci", "requirements-dev.txt", "cffconvert --validate", "tools/validate_ro_crate.py", "tools/build_ro_crate.py --check"):
         assert fragment in readme, f"README missing verification instruction: {fragment}"
 
     print(f"validated {len(parser.ids)} unique ids and {len(parser.refs)} references")

@@ -45,5 +45,6 @@
       "short_name": "自审",
       "url": "./#review"
     }
-  ]
+  ],
+  "version": "1.2.0"
 }

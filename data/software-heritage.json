@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "provider": "Software Heritage",
+  "origin_url": "https://github.com/dwgx/solarium",
+  "visit_type": "git",
+  "api_endpoint": "https://archive.softwareheritage.org/api/1/origin/save/",
+  "official_documentation": "https://archive.softwareheritage.org/api/1/origin/save/doc/",
+  "status": "succeeded",
+  "latest": {
+    "request_id": 2712254,
+    "request_url": "https://archive.softwareheritage.org/api/1/origin/save/2712254/",
+    "submitted_at": "2026-12-01T12:32:04.208375+00:00",
+    "checked_at": "2026-12-01T21:33:18+09:00",
+    "save_request_status": "accepted",
+    "save_task_status": "succeeded",
+    "visit_status": "full",
+    "visit_date": "2026-12-01T12:32:14.070000+00:00",
+    "snapshot_swhid": "swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b",
+    "snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b",
+    "note": "Initial Save Code Now request succeeded and returned an observed snapshot SWHID. A second request will still be issued after the v1.2.0 merge.",
+    "api_snapshot_url": "https://archive.softwareheritage.org/api/1/snapshot/74905c9e6878916fe22d3641356bedfe2b67ac1b/"
+  },
+  "attempts": [
+    {
+      "status": "succeeded",
+      "request_id": 2712254,
+      "request_url": "https://archive.softwareheritage.org/api/1/origin/save/2712254/",
+      "submitted_at": "2026-12-01T12:32:04.208375+00:00",
+      "checked_at": "2026-12-01T21:33:18+09:00",
+      "save_request_status": "accepted",
+      "save_task_status": "succeeded",
+      "visit_status": "full",
+      "visit_date": "2026-12-01T12:32:14.070000+00:00",
+      "snapshot_swhid": "swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b",
+      "snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b",
+      "target_description": "Public main branch before the v1.2.0 audit merge.",
+      "note": "The service completed request 2712254 and returned the snapshot SWHID recorded here.",
+      "api_snapshot_url": "https://archive.softwareheritage.org/api/1/snapshot/74905c9e6878916fe22d3641356bedfe2b67ac1b/"
+    }
+  ],
+  "rules": {
+    "success_condition": "Record a snapshot SWHID only when the official API reports save_task_status=succeeded and supplies snapshot_swhid.",
+    "follow_up": "Submit again after the v1.2.0 merge and preserve every attempt rather than overwriting the first request.",
+    "scope": "Software Heritage preserves repository source history; GitHub Releases, BagIt, RO-Crate and the public Pages rendering remain separate evidence layers."
+  }
+}

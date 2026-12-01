@@ -1,0 +1,218 @@
+from __future__ import annotations
+
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools import release_evidence
+
+ROOT = Path(__file__).resolve().parents[1]
+HEX_A = "a" * 40
+HEX_B = "b" * 40
+HEX_C = "c" * 40
+HEX_D = "d" * 64
+HEX_E = "e" * 64
+HEX_F = "f" * 64
+
+
+def candidate_root(tmp: str) -> Path:
+    root = Path(tmp)
+    (root / "data").mkdir()
+    for relative in ("data/deployment.json", "ro-crate-metadata.json"):
+        source = ROOT / relative
+        target = root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(source.read_bytes())
+    return root
+
+
+def observation() -> dict:
+    return {
+        "schema": 1,
+        "version": "1.2.0",
+        "tag": "v1.2.0",
+        "release_commit": HEX_A,
+        "published_at": "2026-12-01T15:00:00Z",
+        "release_url": "https://github.com/dwgx/solarium/releases/tag/v1.2.0",
+        "pull_request": {
+            "number": 2,
+            "url": "https://github.com/dwgx/solarium/pull/2",
+            "base_commit": HEX_B,
+            "head_commit": HEX_C,
+            "merge_commit": HEX_A,
+            "merged_at": "2026-12-01T14:40:00Z",
+        },
+        "workflows": {
+            "pr_verify": {
+                "id": 1001,
+                "head_sha": HEX_C,
+                "conclusion": "success",
+                "url": "https://github.com/dwgx/solarium/actions/runs/1001",
+            },
+            "main_verify": {
+                "id": 1002,
+                "head_sha": HEX_A,
+                "conclusion": "success",
+                "url": "https://github.com/dwgx/solarium/actions/runs/1002",
+            },
+            "pages": {
+                "id": 1003,
+                "head_sha": HEX_A,
+                "conclusion": "success",
+                "url": "https://github.com/dwgx/solarium/actions/runs/1003",
+            },
+        },
+        "assets": [
+            {
+                "name": "SOLARIUM-Archive-Source.zip",
+                "bytes": 100,
+                "sha256": HEX_D,
+                "url": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-Archive-Source.zip",
+                "public_download_verified": True,
+            },
+            {
+                "name": "SOLARIUM-BagIt.zip",
+                "bytes": 200,
+                "sha256": HEX_E,
+                "url": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-BagIt.zip",
+                "public_download_verified": True,
+            },
+            {
+                "name": "SHA256SUMS.txt",
+                "bytes": 179,
+                "sha256": HEX_F,
+                "url": "https://github.com/dwgx/solarium/releases/download/v1.2.0/SHA256SUMS.txt",
+                "public_download_verified": True,
+            },
+        ],
+        "public_pages": {
+            "tested_commit": HEX_A,
+            "exact_file_matches": True,
+            "mobile": {
+                "viewport": {"width": 390, "height": 844},
+                "client_width": 390,
+                "document_scroll_width": 390,
+                "body_scroll_width": 390,
+                "overflow": False,
+                "normal_console_errors": [],
+                "axe_blocking": [],
+            },
+            "desktop": {
+                "viewport": {"width": 1440, "height": 1000},
+                "client_width": 1440,
+                "document_scroll_width": 1440,
+                "body_scroll_width": 1440,
+                "overflow": False,
+                "normal_console_errors": [],
+                "axe_blocking": [],
+            },
+            "offline": {"home_reload": True, "deep_asset_reload": True},
+            "deep_404": {"status": 404, "home_href": "/solarium/"},
+            "verified_files": [
+                {
+                    "path": path,
+                    "status": 200,
+                    "bytes": index + 1,
+                    "sha256": HEX_D,
+                    "exact_repo_match": True,
+                }
+                for index, path in enumerate(sorted(release_evidence.REQUIRED_PUBLIC_FILES))
+            ],
+        },
+        "software_heritage_follow_up": {
+            "status": "succeeded",
+            "request_id": 2001,
+            "snapshot_swhid": "swh:1:snp:" + ("1" * 40),
+            "snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:" + ("1" * 40),
+            "observed_at": "2026-12-01T15:10:00Z",
+        },
+    }
+
+
+class ReleaseEvidenceToolTests(unittest.TestCase):
+    def test_candidate_status_reports_unfinished_gates(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = candidate_root(tmp)
+            status = release_evidence.release_status(root, "v1.2.0")
+            self.assertEqual(status["state"], "candidate")
+            self.assertFalse(status["complete"])
+            self.assertIn("release_observation", status["missing"])
+            self.assertIn("sealed_evidence_commit", status["missing"])
+
+    def test_pr_workflow_requires_a_real_run_id_and_url(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = candidate_root(tmp)
+            for key, value in (("id", 0), ("url", "not-a-run-url")):
+                bad = observation()
+                bad["workflows"]["pr_verify"][key] = value
+                with self.assertRaisesRegex(ValueError, "pr_verify workflow"):
+                    release_evidence.apply_observation(root, bad)
+
+    def test_invalid_observation_is_rejected_without_partial_writes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = candidate_root(tmp)
+            before_receipt = (root / "data/deployment.json").read_bytes()
+            before_crate = (root / "ro-crate-metadata.json").read_bytes()
+            bad = observation()
+            bad["workflows"]["pages"]["conclusion"] = "failure"
+            with self.assertRaisesRegex(ValueError, "pages.*success"):
+                release_evidence.apply_observation(root, bad)
+            self.assertEqual((root / "data/deployment.json").read_bytes(), before_receipt)
+            self.assertEqual((root / "ro-crate-metadata.json").read_bytes(), before_crate)
+
+    def test_apply_is_atomic_and_idempotent_then_seal_records_prior_commit(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = candidate_root(tmp)
+            result = release_evidence.apply_observation(root, observation())
+            self.assertTrue(result["changed"])
+            self.assertEqual(result["state"], "released_observed")
+
+            receipt = json.loads((root / "data/deployment.json").read_text(encoding="utf-8"))
+            release = receipt["releases"]["v1.2.0"]
+            self.assertEqual(release["status"], "released")
+            self.assertEqual(release["release_commit"], HEX_A)
+            self.assertIsNone(release["evidence_commit"])
+            self.assertEqual(receipt["current_main"]["state"], "released_observed")
+            self.assertEqual(receipt["current_main"]["observed_commit"], HEX_A)
+
+            crate = json.loads((root / "ro-crate-metadata.json").read_text(encoding="utf-8"))
+            graph = {item["@id"]: item for item in crate["@graph"]}
+            source_url = "https://github.com/dwgx/solarium/releases/download/v1.2.0/SOLARIUM-Archive-Source.zip"
+            self.assertEqual(graph[source_url]["identifier"], "sha256:" + HEX_D)
+            self.assertEqual(graph[source_url]["contentSize"], "100")
+            self.assertEqual(graph[source_url]["creativeWorkStatus"], "released")
+            self.assertEqual(
+                graph["./data/deployment.json"]["contentSize"],
+                str((root / "data/deployment.json").stat().st_size),
+            )
+
+            second = release_evidence.apply_observation(root, copy.deepcopy(observation()))
+            self.assertFalse(second["changed"])
+
+            sealed = release_evidence.seal_evidence(root, HEX_B)
+            self.assertTrue(sealed["changed"])
+            self.assertEqual(sealed["state"], "released_evidence")
+            receipt = json.loads((root / "data/deployment.json").read_text(encoding="utf-8"))
+            self.assertEqual(receipt["current_main"]["evidence_commit"], HEX_B)
+            self.assertEqual(receipt["releases"]["v1.2.0"]["evidence_commit"], HEX_B)
+            self.assertFalse(release_evidence.seal_evidence(root, HEX_B)["changed"])
+            self.assertTrue(release_evidence.release_status(root, "v1.2.0")["complete"])
+
+    def test_conflicting_replay_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = candidate_root(tmp)
+            release_evidence.apply_observation(root, observation())
+            conflict = observation()
+            conflict["release_commit"] = HEX_B
+            conflict["pull_request"]["merge_commit"] = HEX_B
+            conflict["workflows"]["main_verify"]["head_sha"] = HEX_B
+            conflict["workflows"]["pages"]["head_sha"] = HEX_B
+            conflict["public_pages"]["tested_commit"] = HEX_B
+            with self.assertRaisesRegex(ValueError, "conflicting release observation"):
+                release_evidence.apply_observation(root, conflict)
+
+
+if __name__ == "__main__":
+    unittest.main()

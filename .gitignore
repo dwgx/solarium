@@ -1,3 +1,5 @@
+.venv/
+.superpowers/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -9,4 +11,3 @@ dist/
 downloads/
 
 assets/solarium-preview-*.png
-assets/solarium-social-card.png

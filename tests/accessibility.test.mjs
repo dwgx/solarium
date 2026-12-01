@@ -48,7 +48,15 @@ function startServer() {
   });
 }
 
-test('root archive has no serious or critical axe violations on desktop or mobile', { timeout: 30_000 }, async () => {
+function summarize(items) {
+  return items.map(({ id, impact, nodes }) => ({
+    id,
+    impact,
+    targets: nodes.map((node) => node.target),
+  }));
+}
+
+test('root archive has no Axe violations and only documented contrast incompletes', { timeout: 30_000 }, async () => {
   await withServerAndBrowser(startServer, async ({ harness, browser }) => {
     for (const viewport of [
       { width: 390, height: 844 },
@@ -59,15 +67,16 @@ test('root archive has no serious or critical axe violations on desktop or mobil
         const page = await context.newPage();
         await page.goto(harness.url, { waitUntil: 'networkidle' });
         const result = await new AxeBuilder({ page }).analyze();
-        const blocking = result.violations.filter(({ impact }) => impact === 'serious' || impact === 'critical');
         assert.deepEqual(
-          blocking.map(({ id, impact, nodes }) => ({
-            id,
-            impact,
-            targets: nodes.map((node) => node.target),
-          })),
+          summarize(result.violations),
           [],
           `axe violations at ${viewport.width}x${viewport.height}`,
+        );
+        const incompleteIds = [...new Set(result.incomplete.map(({ id }) => id))].sort();
+        assert.deepEqual(
+          incompleteIds,
+          ['color-contrast'],
+          `unexpected Axe incomplete checks at ${viewport.width}x${viewport.height}: ${JSON.stringify(summarize(result.incomplete))}`,
         );
       } finally {
         await context.close();

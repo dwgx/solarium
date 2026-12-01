@@ -85,6 +85,10 @@ jobs:
         timeout-minutes: 2
         run: cffconvert --validate
 
-      - name: Validate RO-Crate 1.1 metadata
+      - name: Check deterministic RO-Crate 1.3 metadata
         timeout-minutes: 2
-        run: rocrate-validator validate . --requirement-severity recommended
+        run: python tools/build_ro_crate.py --check
+
+      - name: Validate RO-Crate 1.3 metadata
+        timeout-minutes: 2
+        run: python tools/validate_ro_crate.py

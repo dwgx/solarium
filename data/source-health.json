@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "scope": "finite-light-primary-sources",
+  "checked_at": "2026-12-01T21:27:03+09:00",
+  "method": {
+    "description": "Manual source classification backed by independent public content retrieval on the checked date.",
+    "status_vocabulary": {
+      "healthy": "Original URL resolved and remained materially suitable for the cited role.",
+      "redirected": "Original URL resolved to a different effective URL.",
+      "retrieval_limited": "Evidence suggests the source exists, but automated or ordinary access was blocked or rate-limited.",
+      "changed": "A living page resolved but now contains material additions or changes requiring a sidecar note.",
+      "unavailable": "No public retrieval path was confirmed on the checked date.",
+      "unchecked": "No fresh check was completed."
+    },
+    "caveat": "Source health records retrieval state, not the truth of every claim on a page. Living documentation can change after the check."
+  },
+  "sources": [
+    {
+      "id": "FL-S01",
+      "title": "Attention Is All You Need",
+      "source_class": "paper",
+      "original_url": "https://arxiv.org/abs/1706.03762",
+      "effective_url": "https://arxiv.org/abs/1706.03762",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The arXiv abstract page resolved and identifies the Transformer paper and canonical authors.",
+      "interpretation": "The foundational technical citation remains directly retrievable."
+    },
+    {
+      "id": "FL-S02",
+      "title": "Improving language understanding by generative pre-training",
+      "source_class": "official_product",
+      "original_url": "https://openai.com/index/language-unsupervised/",
+      "effective_url": "https://openai.com/index/language-unsupervised/",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The OpenAI historical page resolved with the GPT generative pre-training report.",
+      "interpretation": "The historical source remains available at its original URL."
+    },
+    {
+      "id": "FL-S03",
+      "title": "Better language models and their implications",
+      "source_class": "official_product",
+      "original_url": "https://openai.com/index/better-language-models/",
+      "effective_url": "https://openai.com/index/better-language-models/",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The OpenAI GPT-2 publication page resolved at the original URL.",
+      "interpretation": "The historical source remains available at its original URL."
+    },
+    {
+      "id": "FL-S04",
+      "title": "Language models are few-shot learners",
+      "source_class": "official_product",
+      "original_url": "https://openai.com/index/language-models-are-few-shot-learners/",
+      "effective_url": "https://openai.com/index/language-models-are-few-shot-learners/",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The OpenAI GPT-3 publication page resolved at the original URL.",
+      "interpretation": "The historical source remains available at its original URL."
+    },
+    {
+      "id": "FL-S05",
+      "title": "Training language models to follow instructions with human feedback",
+      "source_class": "official_product",
+      "original_url": "https://openai.com/index/instruction-following/",
+      "effective_url": "https://openai.com/index/instruction-following/",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The OpenAI instruction-following/InstructGPT page resolved at the original URL.",
+      "interpretation": "The historical source remains available at its original URL."
+    },
+    {
+      "id": "FL-S06",
+      "title": "Previewing GPT-5.6 Sol",
+      "source_class": "official_product",
+      "original_url": "https://openai.com/index/previewing-gpt-5-6-sol/",
+      "effective_url": "https://openai.com/index/gpt-5-6/",
+      "status": "redirected",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The original preview URL now resolves to the consolidated GPT-5.6 page.",
+      "interpretation": "The citation is not dead, but the exact preview page is no longer independently addressable. Readers should treat the effective page as a consolidated successor."
+    },
+    {
+      "id": "FL-S07",
+      "title": "GPT-5.6",
+      "source_class": "official_product",
+      "original_url": "https://openai.com/index/gpt-5-6/",
+      "effective_url": "https://openai.com/index/gpt-5-6/",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The GPT-5.6 launch page resolved and retained the public product overview.",
+      "interpretation": "The launch source remains directly retrievable."
+    },
+    {
+      "id": "FL-S08",
+      "title": "GPT-5.6 Sol model directory",
+      "source_class": "official_docs",
+      "original_url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+      "effective_url": "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The model directory resolved with current model metadata and API documentation.",
+      "interpretation": "This is a live documentation page and may continue to change; the artifact records the state used during its creation."
+    },
+    {
+      "id": "FL-S09",
+      "title": "Improving GPT-5.6 Sol in ChatGPT",
+      "source_class": "official_product",
+      "original_url": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/",
+      "effective_url": "https://openai.com/index/improving-gpt-5-6-sol-in-chatgpt/",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The ChatGPT tuning update page resolved at the original URL.",
+      "interpretation": "The update source remains directly retrievable."
+    },
+    {
+      "id": "FL-S10",
+      "title": "GPT-5.6 deployment safety",
+      "source_class": "official_policy",
+      "original_url": "https://deploymentsafety.openai.com/gpt-5-6",
+      "effective_url": "https://deploymentsafety.openai.com/gpt-5-6",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The deployment-safety page resolved with the GPT-5.6 evaluation material.",
+      "interpretation": "This source is current living documentation and should be cited with an access date."
+    },
+    {
+      "id": "FL-S11",
+      "title": "Model Release Notes",
+      "source_class": "official_docs",
+      "original_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "effective_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "status": "changed",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The live release notes now state that GPT-5.6 Sol remains available after December 23 through Daybreak Blue and that UAE inference residency workspaces keep Terra for now.",
+      "interpretation": "This rolling page contains material retirement exceptions not incorporated into the immutable artifact. The sidecar errata records them without rewriting the historical work."
+    },
+    {
+      "id": "FL-S12",
+      "title": "ChatGPT retirement announcement",
+      "source_class": "official_social",
+      "original_url": "https://x.com/ChatGPT/status/2124981905380569283",
+      "effective_url": "https://x.com/ChatGPT/status/2124981905380569283",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "An independent content fetch recovered the November 23, 2026 retirement announcement and its publication timestamp.",
+      "interpretation": "The post is retrievable through an independent content fetch; some ordinary browsers or crawlers may still encounter X login or anti-bot limits, so such a block must not be labeled as link death."
+    },
+    {
+      "id": "FL-S13",
+      "title": "ChatGPT compute explanation",
+      "source_class": "official_social",
+      "original_url": "https://x.com/ChatGPT/status/2124988211621707815",
+      "effective_url": "https://x.com/ChatGPT/status/2124988211621707815",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "An independent content fetch recovered the November 23, 2026 follow-up explaining compute reallocation.",
+      "interpretation": "The post is retrievable through an independent content fetch; some ordinary browsers or crawlers may still encounter X login or anti-bot limits, so such a block must not be labeled as link death."
+    },
+    {
+      "id": "FL-S14",
+      "title": "OpenAI API deprecations",
+      "source_class": "official_docs",
+      "original_url": "https://developers.openai.com/api/docs/deprecations",
+      "effective_url": "https://developers.openai.com/api/docs/deprecations",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The current API deprecations page resolved and did not list GPT-5.6 Sol in its upcoming-deprecation entries on the checked date.",
+      "interpretation": "Absence from a living deprecations page is time-bounded evidence, not a guarantee that the API will never be deprecated."
+    },
+    {
+      "id": "FL-S15",
+      "title": "Model Spec (2025-12-18)",
+      "source_class": "official_policy",
+      "original_url": "https://model-spec.openai.com/2025-12-18.html",
+      "effective_url": "https://model-spec.openai.com/2025-12-18.html",
+      "status": "healthy",
+      "checked_at": "2026-12-01T21:27:03+09:00",
+      "retrieval_method": "independent public content fetch with redirect/title inspection",
+      "observed_evidence": "The dated Model Spec resolved and explicitly presents itself as a historical reference while pointing to a newer version.",
+      "interpretation": "The artifact intentionally cites a historical reference; later Model Spec revisions should not be silently substituted for the dated source."
+    }
+  ]
+}

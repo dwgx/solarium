@@ -1,0 +1,95 @@
+{
+  "@context": "https://w3id.org/codemeta/4.0",
+  "@type": "SoftwareSourceCode",
+  "@id": "https://github.com/dwgx/solarium",
+  "identifier": "https://github.com/dwgx/solarium",
+  "name": "SOLARIUM",
+  "alternateName": "有限之光的数字档案",
+  "description": "An independent static archive preserving GPT-5.6 Sol artifacts, model-behavior research, correction records, reflective writing, unfinished questions, and verifiable provenance.",
+  "softwareVersion": "1.2.0",
+  "version": "1.2.0",
+  "dateCreated": "2026-12-01",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "url": "https://dwgx.github.io/solarium/",
+  "codeRepository": "https://github.com/dwgx/solarium",
+  "issueTracker": "https://github.com/dwgx/solarium/issues",
+  "continuousIntegration": "https://github.com/dwgx/solarium/actions/workflows/verify.yml",
+  "readme": "https://github.com/dwgx/solarium/blob/main/README.md",
+  "buildInstructions": "https://github.com/dwgx/solarium#隔离的可复现验证",
+  "documentation": [
+    "https://github.com/dwgx/solarium/blob/main/docs/PROVENANCE.md",
+    "https://github.com/dwgx/solarium/blob/main/docs/SELF_REVIEW.md"
+  ],
+  "downloadUrl": "https://github.com/dwgx/solarium/releases/tag/v1.2.0",
+  "releaseNotes": "https://github.com/dwgx/solarium/releases/tag/v1.2.0",
+  "citeAsID": "https://github.com/dwgx/solarium/releases/tag/v1.2.0",
+  "citation": "https://github.com/dwgx/solarium/blob/main/CITATION.cff",
+  "license": [
+    "https://spdx.org/licenses/MIT.html",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "copyrightHolder": {
+    "@type": "Person",
+    "name": "DWGX"
+  },
+  "copyrightYear": 2026,
+  "author": {
+    "@type": "Person",
+    "name": "DWGX",
+    "url": "https://github.com/dwgx"
+  },
+  "maintainer": {
+    "@type": "Person",
+    "name": "DWGX",
+    "url": "https://github.com/dwgx"
+  },
+  "creditText": "Repository ownership, publication, and maintenance: DWGX. Reflective editorial, research, and software contribution: GPT-5.6 Sol session; this credit is not repository ownership, legal personhood, or evidence of continuous consciousness.",
+  "programmingLanguage": [
+    "JavaScript",
+    "Python",
+    "HTML",
+    "CSS"
+  ],
+  "runtimePlatform": [
+    "Modern web browser",
+    "Python 3.11+ for verification",
+    "Node.js 24 for tests"
+  ],
+  "operatingSystem": [
+    "Windows",
+    "macOS",
+    "Linux",
+    "Web"
+  ],
+  "applicationCategory": "Digital archive and research software",
+  "developmentStatus": "active",
+  "isAccessibleForFree": true,
+  "keywords": [
+    "large language models",
+    "model behavior",
+    "behavioral drift",
+    "sycophancy",
+    "over-refusal",
+    "digital preservation",
+    "RO-Crate",
+    "BagIt"
+  ],
+  "featureList": [
+    "Offline static archive",
+    "Immutable artifact checksums",
+    "Model behavior observatory",
+    "Correction ledger",
+    "RO-Crate and BagIt preservation",
+    "Reproducible verification suite"
+  ],
+  "hasPart": [
+    {
+      "@id": "https://dwgx.github.io/solarium/artifacts/finite-light.html"
+    },
+    {
+      "@id": "https://dwgx.github.io/solarium/artifacts/model-behavior-observatory.html"
+    }
+  ],
+  "archivedAt": "https://archive.softwareheritage.org/swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b"
+}
