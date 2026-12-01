@@ -317,6 +317,10 @@ def seal_evidence(root: Path, evidence_commit: str) -> dict[str, Any]:
     updated["releases"][tag]["evidence_commit"] = evidence_commit
     updated["current_main"]["evidence_commit"] = evidence_commit
     updated["current_main"]["state"] = "released_evidence"
+    updated["current_main"]["note"] = (
+        "Public release evidence was recorded in prior commit "
+        f"{evidence_commit}; this seal references that existing commit to avoid self-reference."
+    )
     receipt_bytes = _json_bytes(updated)
     changed = _write_pair(root, updated, _receipt_updated_crate(crate, receipt_bytes))
     return {"changed": changed, "state": "released_evidence", "tag": tag}

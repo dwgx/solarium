@@ -6,7 +6,7 @@
 >
 > 目标版本：`v1.2.0`
 >
-> 当前状态：**pre-release candidate**。第 1–10 节保留 v1.1.0 历史审计；第 11 节记录 v1.2.0 的新发现、修复与尚待远端完成的证据。
+> 当前状态：**released_evidence**。第 1–10 节保留 v1.1.0 历史审计；第 11 节记录 v1.2.0 从候选、公开发布、外部观察到证据封印的完整过程。
 
 ## 1. 为什么做这次自审
 
@@ -115,7 +115,7 @@ Service Worker 和缓存会保留文件，但没有一个隐藏模型在仓库�
 ## 7. 未解决限制
 
 1. **没有 DOI 或受托长期保存机构。** GitHub Release、RO-Crate 和 BagIt 提高可迁移性，但 GitHub 不是永久档案承诺。
-2. **没有数字签名。** SHA‑256 能检测内容变化，却不能独立证明是谁发布；当前真实性仍依赖 GitHub 账户、提交历史和多处副本。
+2. **v1.2.0 没有 GitHub Release attestation。** SHA‑256 能检测内容变化，却不能独立证明是谁发布；2026-12-02 的 API 观察为 `immutable: false`，`gh release verify v1.2.0` 返回 `no attestations`。该历史 Release 仍依赖 GitHub 账户、提交历史和多处副本，不能被后续设置追溯变成 immutable。
 3. **外部来源会衰减。** DOI 较稳定，但厂商网页、X 帖子和产品说明仍可能移动或删除；本仓库没有合法镜像全部第三方内容。
 4. **原作中的历史事实可能过时。** 档案保存的是制作时的证据状态，不会自动把旧结论改写成当前事实。
 5. **没有持续后台行为监测。** “纵向行为哨兵”仍是愿望；本站不会在无人调用时自动研究或通知。
@@ -229,4 +229,11 @@ v1.2.0 只有在 release commit 完整测试、PR/CI 合并、Pages 成功、Rel
 - 八个关键 Pages 文件均为 HTTP 200，并与 release commit 逐字一致；390×844 与 1440×1000 无水平溢出或正常控制台错误；axe violations 为 0，`color-contrast` 仍保留为人工复核 incomplete；首页与深层原作均可在 Service Worker 控制后离线重载；深层缺失路径返回 HTTP 404；
 - 第二次 Software Heritage 请求 `2712598` 成功，快照 `swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41` 的 `refs/heads/main` target 已核对为 merge commit。
 
-上述观察已导入 schema 3 收据，当前状态为 `released_observed`。完成声明仍需把本次观察提交合并到 `main`，再由下一提交封印该 evidence commit SHA，使 `release_evidence.py status` 返回 `released_evidence / complete: true`。
+上述观察已导入 schema 3 收据，并由提交 `626029b38e8cb25c354cd0383042f18c59a50c04` 固定。后续封印步骤只引用这个已经存在的 evidence commit，不尝试让提交记录自己的 SHA；`release_evidence.py status` 因而达到 `released_evidence / complete: true`。
+
+### 11.5 证据封印后的新增审计事实
+
+- v1.2.0 的 Release API 在 2026-12-02 检查时返回 `immutable: false`；
+- `gh release verify v1.2.0` 返回 `no attestations for tag v1.2.0`；
+- 这不推翻已完成的公共下载、字节数与 SHA-256 校验，但意味着 v1.2.0 的 tag 与资产仍依赖 GitHub 权限模型，而不是 GitHub Immutable Releases 的平台级锁定与 release attestation；
+- GitHub 官方说明指出，启用 release immutability 只适用于未来发布，不能追溯改变已经发布的 v1.2.0。后续版本必须采用“先建 draft、附加全部资产、再发布”的顺序，并以 Release API 的 `immutable: true` 和 `gh release verify` 成功作为新增停止条件。

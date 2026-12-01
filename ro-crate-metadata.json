@@ -275,7 +275,7 @@
     {
       "@id": "./data/deployment.json",
       "@type": "File",
-      "contentSize": "23616",
+      "contentSize": "23729",
       "description": "Versioned release, workflow, public-page and preservation evidence ledger.",
       "encodingFormat": "application/json",
       "license": {
@@ -352,7 +352,7 @@
     {
       "@id": "./docs/CORRECTIONS.md",
       "@type": "File",
-      "contentSize": "6326",
+      "contentSize": "7634",
       "description": "Public record of false completion claims, deployment failures, fixes and evidence-backed corrections.",
       "encodingFormat": "text/markdown",
       "license": {
@@ -363,7 +363,7 @@
     {
       "@id": "./docs/SELF_REVIEW.md",
       "@type": "File",
-      "contentSize": "22075",
+      "contentSize": "23025",
       "description": "Repository-wide audit findings, repairs, unresolved limits and stopping conditions.",
       "encodingFormat": "text/markdown",
       "license": {

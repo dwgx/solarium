@@ -243,6 +243,8 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             receipt = json.loads((root / "data/deployment.json").read_text(encoding="utf-8"))
             self.assertEqual(receipt["current_main"]["evidence_commit"], HEX_B)
             self.assertEqual(receipt["releases"]["v1.2.0"]["evidence_commit"], HEX_B)
+            self.assertIn(HEX_B, receipt["current_main"]["note"])
+            self.assertNotIn("pre-release candidate", receipt["current_main"]["note"])
             self.assertFalse(release_evidence.seal_evidence(root, HEX_B)["changed"])
             self.assertTrue(release_evidence.release_status(root, "v1.2.0")["complete"])
 
@@ -258,6 +260,23 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             conflict["public_pages"]["tested_commit"] = HEX_B
             with self.assertRaisesRegex(ValueError, "conflicting release observation"):
                 release_evidence.apply_observation(root, conflict)
+
+
+class CheckedInReleaseEvidenceTests(unittest.TestCase):
+    def test_v1_2_checked_in_evidence_is_sealed_and_documented(self) -> None:
+        receipt = json.loads((ROOT / "data" / "deployment.json").read_text(encoding="utf-8"))
+        current = receipt["current_main"]
+        release = receipt["releases"]["v1.2.0"]
+        expected = "626029b38e8cb25c354cd0383042f18c59a50c04"
+
+        self.assertEqual(current["state"], "released_evidence")
+        self.assertEqual(current["evidence_commit"], expected)
+        self.assertEqual(release["evidence_commit"], expected)
+        self.assertTrue(release_evidence.release_status(ROOT)["complete"])
+
+        review = (ROOT / "docs" / "SELF_REVIEW.md").read_text(encoding="utf-8")
+        self.assertNotIn("当前状态：**pre-release candidate**", review)
+        self.assertIn("当前状态：**released_evidence**", review)
 
 
 if __name__ == "__main__":
