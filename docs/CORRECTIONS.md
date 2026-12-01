@@ -145,3 +145,15 @@ v1.2.0 的发布后观察已经由提交 `626029b38e8cb25c354cd0383042f18c59a50c
 4. 完整运行 axe、离线和 Python 浏览器测试。
 
 回归测试现在要求计划中同时存在两个安装器，并要求 Python 安装先于 Node 安装。修复后的干净环境完整验证通过。由此形成的规则是：版本号相同不代表不同语言绑定使用同一浏览器 revision，不能让全局缓存替代 bootstrap 契约。
+
+## 2026-12-02：v1.2.1 Software Heritage 请求仍在排队
+
+v1.2.1 合并后只提交了一次 Software Heritage Save Code Now 请求，request ID 为 `2713091`。官方返回 `save_request_status=accepted`、`save_task_status=scheduled`。在 12 次、约 224 秒的有界轮询后仍未返回 `snapshot_swhid`。
+
+因此：
+
+- `data/software-heritage.json` 保留 v1.2.0 的最近成功快照；
+- v1.2.1 作为独立 `current_follow_up` 与新 attempt 记录为 `pending`；
+- schema 4 部署收据记录 request ID 与 pending 状态，SWHID 保持 `null`；
+- GitHub Release 的 `immutable: true` 与 attestation 证据不被错误扩大为 Software Heritage 已完成；
+- 若请求后来成功，必须再读取 snapshot API 并核对 `refs/heads/main` 是否为 `300007aa6ab7d4e861064908c465e6c7e4034ab4`。

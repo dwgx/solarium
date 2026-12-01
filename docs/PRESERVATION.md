@@ -2,19 +2,30 @@
 
 ## 当前状态
 
+### 最近一次成功快照
+
 - **提供方：** Software Heritage
 - **公开源：** <https://github.com/dwgx/solarium>
-- **Save Code Now 状态：** `succeeded`
-- **最新请求 ID：** `2712598`
-- **状态端点：** <https://archive.softwareheritage.org/api/1/origin/save/2712598/>
-- **提交时间：** `2026-12-01T13:56:31.298797+00:00`
-- **完成时间：** `2026-12-01T13:56:32.195000+00:00`
+- **成功请求 ID：** `2712598`
 - **快照 SWHID：** [`swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41`](https://archive.softwareheritage.org/swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41)
 - **已核对主分支 revision：** [`7279f379deae2759cdb91b02bc5b9490586bbf5e`](https://archive.softwareheritage.org/api/1/revision/7279f379deae2759cdb91b02bc5b9490586bbf5e/)
 
-官方 Save Code Now API 已完成 v1.2.0 合并后的第二次请求。快照 API 中 `refs/heads/main` 的 target 为上面的 merge commit，因此这不是仅凭任务状态推断的保存声明。**SWHID 只在 API 实际返回后记录**。
+上述快照对应 v1.2.0 合并后的公开主分支，是当前最近一次已验证成功的 Software Heritage 保存结果。机器顶层状态仍为 `succeeded`，它描述最近成功快照，不覆盖下面的 pending 跟进请求。
 
-第一次请求 `2712254` 也保留在机器记录中；它返回 `swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b`，对应 v1.2 合并前的公开主分支。后一次成功没有覆盖前一次历史。
+第一次请求 `2712254` 也已成功，返回快照 `swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b`，对应 v1.2.0 审计合并前的公开主分支；第二次请求 `2712598` 在合并后重新保存并核对了 release commit。两次历史都保留在机器账本中。
+
+### v1.2.1 当前跟进请求
+
+- **请求 ID：** `2713091`
+- **状态端点：** <https://archive.softwareheritage.org/api/1/origin/save/2713091/>
+- **提交时间：** `2026-12-01T17:41:47.172884+00:00`
+- **最后观察：** `2026-12-01T17:46:37.666400+00:00`
+- **请求状态：** `accepted`
+- **任务状态：** `scheduled`
+- **目标 release commit：** `300007aa6ab7d4e861064908c465e6c7e4034ab4`
+- **快照 SWHID：** 未返回
+
+请求在 12 次有界轮询后仍处于排队状态，因此机器记录标为 `pending`。这不阻止 GitHub Immutable Release 与 attestation 的证据成立，但也不能被描述为 Software Heritage 已保存成功。若官方任务后来完成，应追加新的观察并核对 snapshot API 的 `refs/heads/main` target，不覆盖这次等待记录。
 
 机器可读状态见 [`data/software-heritage.json`](../data/software-heritage.json)。
 
@@ -32,12 +43,13 @@ GitHub Pages、GitHub Release、BagIt、RO-Crate 与 Software Heritage 处理的
 
 ## 请求规则
 
-1. 使用官方端点 <https://archive.softwareheritage.org/api/1/origin/save/doc/>。
+1. 使用官方 **Save Code Now** 端点 <https://archive.softwareheritage.org/api/1/origin/save/doc/>。
 2. 记录每次请求，不用后一次成功覆盖前一次 pending 或 failed。
 3. `save_request_status=accepted` 只表示请求被接收，不等于仓库已归档。
 4. 只有 `save_task_status=succeeded` 且 API 返回 `snapshot_swhid` 时，状态才能标为 `succeeded`。
 5. 对关键版本还应读取 snapshot API，核对目标分支 revision 是否为预期提交。
-6. Software Heritage 抓取失败或限流时如实保留状态，不把等待描述为完成。
+6. Software Heritage 抓取失败、限流或排队时如实保留状态，不把等待描述为完成。
+7. **SWHID 只在 API 实际返回后记录**；不得根据请求 ID、commit 或先前快照推导新的 SWHID。
 
 ## 仍存在的边界
 

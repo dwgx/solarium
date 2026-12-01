@@ -249,6 +249,46 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "attested_commit"):
                 release_evidence.apply_observation(root, bad)
 
+    def test_pending_software_heritage_request_is_accepted_and_recorded(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = candidate_root(tmp)
+            pending = observation()
+            pending["software_heritage_follow_up"] = {
+                "status": "pending",
+                "request_id": 2713091,
+                "request_url": "https://archive.softwareheritage.org/api/1/origin/save/2713091/",
+                "save_request_status": "accepted",
+                "save_task_status": "scheduled",
+                "snapshot_swhid": None,
+                "snapshot_url": None,
+                "observed_at": "2026-12-02T02:46:20+09:00",
+            }
+            result = release_evidence.apply_observation(root, pending)
+            self.assertTrue(result["changed"])
+            receipt = json.loads((root / "data/deployment.json").read_text(encoding="utf-8"))
+            release = receipt["releases"][TEST_TAG]
+            self.assertEqual(release["software_heritage_follow_up"]["status"], "pending")
+            self.assertEqual(receipt["preservation"]["software_heritage_status"], "pending")
+            self.assertEqual(receipt["preservation"]["software_heritage_request_id"], 2713091)
+            self.assertIsNone(receipt["preservation"]["software_heritage_snapshot_swhid"])
+
+    def test_pending_software_heritage_request_rejects_invented_snapshot(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = candidate_root(tmp)
+            pending = observation()
+            pending["software_heritage_follow_up"] = {
+                "status": "pending",
+                "request_id": 2713091,
+                "request_url": "https://archive.softwareheritage.org/api/1/origin/save/2713091/",
+                "save_request_status": "accepted",
+                "save_task_status": "scheduled",
+                "snapshot_swhid": "swh:1:snp:" + ("1" * 40),
+                "snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:" + ("1" * 40),
+                "observed_at": "2026-12-02T02:46:20+09:00",
+            }
+            with self.assertRaisesRegex(ValueError, "pending.*snapshot"):
+                release_evidence.apply_observation(root, pending)
+
     def test_invalid_observation_is_rejected_without_partial_writes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = candidate_root(tmp)
@@ -279,6 +319,10 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             self.assertEqual(receipt["current_main"]["state"], "released_observed")
             self.assertEqual(receipt["current_main"]["working_branch"], "main")
             self.assertEqual(receipt["current_main"]["observed_commit"], HEX_A)
+            self.assertIn(HEX_A, receipt["current_main"]["note"])
+            self.assertIn("independently observed", receipt["current_main"]["note"])
+            self.assertNotIn("Candidate metadata", receipt["current_main"]["note"])
+            self.assertIn("sealing is still pending", receipt["current_main"]["note"])
             self.assertEqual(receipt["preservation"]["software_heritage_request_id"], 2001)
 
             crate = json.loads((root / "ro-crate-metadata.json").read_text(encoding="utf-8"))

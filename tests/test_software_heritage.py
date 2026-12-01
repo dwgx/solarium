@@ -59,6 +59,22 @@ class SoftwareHeritageTests(unittest.TestCase):
         self.assertIn(latest["verified_main_revision"], text)
         self.assertIn("第一次请求", text)
 
+    def test_v1_2_1_follow_up_is_pending_without_invented_snapshot(self) -> None:
+        data = json.loads(RECORD.read_text(encoding="utf-8"))
+        follow_up = data["current_follow_up"]
+        self.assertEqual(follow_up["status"], "pending")
+        self.assertEqual(follow_up["request_id"], 2713091)
+        self.assertEqual(follow_up["save_request_status"], "accepted")
+        self.assertEqual(follow_up["save_task_status"], "scheduled")
+        self.assertIsNone(follow_up["snapshot_swhid"])
+        self.assertIsNone(follow_up["snapshot_url"])
+        self.assertEqual(data["latest"]["snapshot_swhid"], "swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41")
+        self.assertEqual(data["attempts"][-1]["request_id"], 2713091)
+        self.assertEqual(data["attempts"][-1]["status"], "pending")
+        deployment = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
+        self.assertEqual(deployment["preservation"]["software_heritage_status"], follow_up["status"])
+        self.assertEqual(deployment["preservation"]["software_heritage_request_id"], follow_up["request_id"])
+
     def test_preservation_document_matches_machine_state(self) -> None:
         data = json.loads(RECORD.read_text(encoding="utf-8"))
         text = DOC.read_text(encoding="utf-8")
@@ -99,7 +115,8 @@ class SoftwareHeritageTests(unittest.TestCase):
         deployment = json.loads((ROOT / "data" / "deployment.json").read_text(encoding="utf-8"))
         self.assertEqual(deployment["preservation"]["record"], "data/software-heritage.json")
         data = json.loads(RECORD.read_text(encoding="utf-8"))
-        self.assertEqual(deployment["preservation"]["software_heritage_status"], data["status"])
+        expected_status = data.get("current_follow_up", {}).get("status", data["status"])
+        self.assertEqual(deployment["preservation"]["software_heritage_status"], expected_status)
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@
 >
 > 目标版本：`v1.2.1`
 >
-> 当前状态：**pre-release candidate**。第 1–11 节保留 v1.1.0 与 v1.2.0 的历史审计和证据封印；第 12 节记录 v1.2.1 的 immutable release 与 attestation 加固。
+> 当前状态：**released_observed**。第 1–11 节保留 v1.1.0 与 v1.2.0 的历史审计和证据封印；第 12 节记录 v1.2.1 的 immutable release、attestation 与发布后观察。当前唯一未完成门槛是封印本 evidence commit。
 
 ## 1. 为什么做这次自审
 
@@ -261,10 +261,26 @@ v1.2.1 仍遵循 `candidate → released_observed → released_evidence`，但 `
 4. attestation 的 tag、commit 与三项资产 digest 和公共下载复验一致；
 5. 上述观察由 schema 2 证据导入，随后再以既存 evidence commit 完成无自指封印。
 
-当前候选基线是 `ddd2e127a4fd26da9b3d4f4d962e8cccad9f2069`。未来 merge commit、Release ID、attestation、资产 digest、工作流、Pages 和 Software Heritage 结果保持空值，直到外部系统真实产生。
+候选基线为 `ddd2e127a4fd26da9b3d4f4d962e8cccad9f2069`，最终 merge commit 为 `300007aa6ab7d4e861064908c465e6c7e4034ab4`。Release ID、attestation、资产 digest、工作流、Pages 与 Software Heritage 请求现在都来自外部系统的实际观察；状态已经推进到 `released_observed`，但 evidence commit SHA 仍保持空值，等待下一提交封印。
 
 ### 12.4 干净环境暴露的双 Playwright 缺口
 
 第一次 v1.2.1 完整验证在 Node accessibility 测试中失败。Python 与 Node 依赖都声明 Playwright 1.65.1，但其驱动包分别寻找 Chromium revision 1254 与 1255；旧 bootstrap 只运行 Python 安装器。此前成功依赖机器上残留的 Node 浏览器缓存，不满足可复现环境要求。
 
 `tools/bootstrap.py` 现在同时运行 Python 和 Node Playwright 安装器，且测试固定二者顺序。清理缓存后重新 bootstrap，71 个 Python 测试、7 个 Node 单元测试、axe、离线、Python e2e、CFF 与 RO-Crate 验证全部通过。这个失败被保留，因为它说明“依赖版本一致”仍不足以证明跨语言运行资产一致。
+
+### 12.5 v1.2.1 已观察发布证据
+
+- Pull Request：[`#4`](https://github.com/dwgx/solarium/pull/4)；head `482e2c51150326aded5462220b686f1be937272a`，merge commit `300007aa6ab7d4e861064908c465e6c7e4034ab4`；
+- PR Verify [`46704420169`](https://github.com/dwgx/solarium/actions/runs/46704420169)、main Verify [`46704708952`](https://github.com/dwgx/solarium/actions/runs/46704708952) 与 Pages [`46704706202`](https://github.com/dwgx/solarium/actions/runs/46704706202) 均成功；
+- [`v1.2.1`](https://github.com/dwgx/solarium/releases/tag/v1.2.1) 采用 `draft → upload → publish`，Release ID `465144849`，API 版本 `2026-03-10` 返回 `immutable: true`；
+- `gh release verify v1.2.1` 成功，attestation predicate 为 `https://in-toto.io/attestation/release/v0.1`，tag、merge commit 与三项资产 digest 一致；
+- 三项公共资产重新下载并复验：
+  - Source ZIP：1,311,190 bytes，`582bca2c50ac40ee1dbb4a8b7939dfbecc49c4b40c5ae3e772de091355145f5c`；
+  - BagIt ZIP：1,325,094 bytes，`c77824ebcf62dee2287e6785ee8742dfa8e7a4e21fe85f2f6220e366f78e0506`；
+  - checksums：179 bytes，`4cba3117c4e6c0ffe956961f4636792ccbdc01176c4079178aa20f0907dc3d4d`；
+- 八个关键 Pages 文件与 merge commit 逐字一致；390×844 与 1440×1000 无水平溢出、正常控制台错误或 axe violation；首页与行为观测站可离线重载，缺失深层路径返回 HTTP 404；
+- 独立浏览器运行 `f2ca69a5-2978-47c2-a587-3e2a08b3e3e7` 确认首页、Release、三项资产与公开候选收据可见；
+- Software Heritage 请求 `2713091` 已被官方接受，12 次有界轮询后仍为 `scheduled`。它被记录为 `pending`，没有 SWHID，也没有被冒充为保存成功；最近一次成功快照仍是 v1.2.0 的 `swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41`。
+
+schema 4 收据已导入上述观察，`release_evidence.py status` 返回 `released_observed`，且唯一缺口为 `sealed_evidence_commit`。本节所在提交将成为 evidence commit；下一提交只能引用它完成无自指封印。
