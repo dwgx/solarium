@@ -5,13 +5,16 @@
 - **提供方：** Software Heritage
 - **公开源：** <https://github.com/dwgx/solarium>
 - **Save Code Now 状态：** `succeeded`
-- **请求 ID：** `2712254`
-- **状态端点：** <https://archive.softwareheritage.org/api/1/origin/save/2712254/>
-- **提交时间：** `2026-12-01T12:32:04.208375+00:00`
-- **完成时间：** `2026-12-01T12:32:14.070000+00:00`
-- **快照 SWHID：** [`swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b`](https://archive.softwareheritage.org/swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b)
+- **最新请求 ID：** `2712598`
+- **状态端点：** <https://archive.softwareheritage.org/api/1/origin/save/2712598/>
+- **提交时间：** `2026-12-01T13:56:31.298797+00:00`
+- **完成时间：** `2026-12-01T13:56:32.195000+00:00`
+- **快照 SWHID：** [`swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41`](https://archive.softwareheritage.org/swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41)
+- **已核对主分支 revision：** [`7279f379deae2759cdb91b02bc5b9490586bbf5e`](https://archive.softwareheritage.org/api/1/revision/7279f379deae2759cdb91b02bc5b9490586bbf5e/)
 
-官方 Save Code Now API 已完成第一次请求并返回上面的快照标识。**SWHID 只在 API 实际返回后记录**；本记录保留 request ID、完成时间、API snapshot URL 与标准 SWHID permalink。v1.2.0 合并后仍会再次提交，因为第一次快照对应提交前的公开主分支。
+官方 Save Code Now API 已完成 v1.2.0 合并后的第二次请求。快照 API 中 `refs/heads/main` 的 target 为上面的 merge commit，因此这不是仅凭任务状态推断的保存声明。**SWHID 只在 API 实际返回后记录**。
+
+第一次请求 `2712254` 也保留在机器记录中；它返回 `swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b`，对应 v1.2 合并前的公开主分支。后一次成功没有覆盖前一次历史。
 
 机器可读状态见 [`data/software-heritage.json`](../data/software-heritage.json)。
 
@@ -33,7 +36,7 @@ GitHub Pages、GitHub Release、BagIt、RO-Crate 与 Software Heritage 处理的
 2. 记录每次请求，不用后一次成功覆盖前一次 pending 或 failed。
 3. `save_request_status=accepted` 只表示请求被接收，不等于仓库已归档。
 4. 只有 `save_task_status=succeeded` 且 API 返回 `snapshot_swhid` 时，状态才能标为 `succeeded`。
-5. v1.2.0 合并后再次提交，以确保新版本提交进入后续快照。
+5. 对关键版本还应读取 snapshot API，核对目标分支 revision 是否为预期提交。
 6. Software Heritage 抓取失败或限流时如实保留状态，不把等待描述为完成。
 
 ## 仍存在的边界

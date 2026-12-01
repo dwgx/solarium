@@ -37,8 +37,10 @@ def _read_json(path: Path) -> dict[str, Any]:
     return value
 
 
-def _json_bytes(value: dict[str, Any]) -> bytes:
-    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+def _json_bytes(value: dict[str, Any], *, sort_keys: bool = False) -> bytes:
+    return (
+        json.dumps(value, ensure_ascii=False, indent=2, sort_keys=sort_keys) + "\n"
+    ).encode("utf-8")
 
 
 def _atomic_replace(path: Path, data: bytes) -> None:
@@ -59,7 +61,7 @@ def _write_pair(root: Path, receipt: dict[str, Any], crate: dict[str, Any]) -> b
     receipt_path = root / "data" / "deployment.json"
     crate_path = root / "ro-crate-metadata.json"
     receipt_bytes = _json_bytes(receipt)
-    crate_bytes = _json_bytes(crate)
+    crate_bytes = _json_bytes(crate, sort_keys=True)
     before_receipt = receipt_path.read_bytes()
     before_crate = crate_path.read_bytes()
     if receipt_bytes == before_receipt and crate_bytes == before_crate:
@@ -271,9 +273,19 @@ def apply_observation(root: Path, observation: dict[str, Any]) -> dict[str, Any]
             "software_heritage_follow_up": observation["software_heritage_follow_up"],
         }
     )
+    swh = observation["software_heritage_follow_up"]
+    updated["preservation"].update(
+        {
+            "software_heritage_status": swh["status"],
+            "software_heritage_request_id": swh.get("request_id"),
+            "software_heritage_snapshot_swhid": swh.get("snapshot_swhid"),
+            "software_heritage_snapshot_url": swh.get("snapshot_url"),
+        }
+    )
     updated["current_main"].update(
         {
             "state": "released_observed",
+            "working_branch": "main",
             "observed_commit": observation["release_commit"],
             "evidence_commit": None,
         }
@@ -305,6 +317,10 @@ def seal_evidence(root: Path, evidence_commit: str) -> dict[str, Any]:
     updated["releases"][tag]["evidence_commit"] = evidence_commit
     updated["current_main"]["evidence_commit"] = evidence_commit
     updated["current_main"]["state"] = "released_evidence"
+    updated["current_main"]["note"] = (
+        "Public release evidence was recorded in prior commit "
+        f"{evidence_commit}; this seal references that existing commit to avoid self-reference."
+    )
     receipt_bytes = _json_bytes(updated)
     changed = _write_pair(root, updated, _receipt_updated_crate(crate, receipt_bytes))
     return {"changed": changed, "state": "released_evidence", "tag": tag}

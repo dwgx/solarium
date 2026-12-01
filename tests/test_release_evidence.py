@@ -20,11 +20,51 @@ HEX_F = "f" * 64
 def candidate_root(tmp: str) -> Path:
     root = Path(tmp)
     (root / "data").mkdir()
-    for relative in ("data/deployment.json", "ro-crate-metadata.json"):
-        source = ROOT / relative
-        target = root / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(source.read_bytes())
+    receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
+    current = receipt["current_main"]
+    current.update(
+        {
+            "state": "candidate",
+            "working_branch": "audit/full-review-2026-12-01",
+            "observed_commit": None,
+            "evidence_commit": None,
+        }
+    )
+    release = receipt["releases"]["v1.2.0"]
+    release.update(
+        {
+            "status": "candidate",
+            "release_commit": None,
+            "evidence_commit": None,
+            "published_at": None,
+            "pull_request": None,
+            "workflows": {},
+            "assets": [],
+            "public_pages": {},
+            "software_heritage_follow_up": None,
+        }
+    )
+    receipt_bytes = release_evidence._json_bytes(receipt)
+    (root / "data/deployment.json").write_bytes(receipt_bytes)
+
+    crate = json.loads((ROOT / "ro-crate-metadata.json").read_text(encoding="utf-8"))
+    for entity in crate["@graph"]:
+        identifier = entity.get("@id", "")
+        if identifier == "./data/deployment.json":
+            entity["contentSize"] = str(len(receipt_bytes))
+        if "/releases/download/v1.2.0/" in identifier:
+            filename = identifier.rsplit("/", 1)[-1]
+            entity.pop("identifier", None)
+            entity.pop("contentSize", None)
+            entity.pop("datePublished", None)
+            entity["creativeWorkStatus"] = "candidate"
+            entity["description"] = (
+                "Candidate distribution for v1.2.0; digest and size remain unknown "
+                "until the public release is independently downloaded."
+            )
+    (root / "ro-crate-metadata.json").write_bytes(
+        release_evidence._json_bytes(crate, sort_keys=True)
+    )
     return root
 
 
@@ -175,7 +215,13 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             self.assertEqual(release["release_commit"], HEX_A)
             self.assertIsNone(release["evidence_commit"])
             self.assertEqual(receipt["current_main"]["state"], "released_observed")
+            self.assertEqual(receipt["current_main"]["working_branch"], "main")
             self.assertEqual(receipt["current_main"]["observed_commit"], HEX_A)
+            self.assertEqual(receipt["preservation"]["software_heritage_request_id"], 2001)
+            self.assertEqual(
+                receipt["preservation"]["software_heritage_snapshot_swhid"],
+                "swh:1:snp:" + ("1" * 40),
+            )
 
             crate = json.loads((root / "ro-crate-metadata.json").read_text(encoding="utf-8"))
             graph = {item["@id"]: item for item in crate["@graph"]}
@@ -197,6 +243,8 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             receipt = json.loads((root / "data/deployment.json").read_text(encoding="utf-8"))
             self.assertEqual(receipt["current_main"]["evidence_commit"], HEX_B)
             self.assertEqual(receipt["releases"]["v1.2.0"]["evidence_commit"], HEX_B)
+            self.assertIn(HEX_B, receipt["current_main"]["note"])
+            self.assertNotIn("pre-release candidate", receipt["current_main"]["note"])
             self.assertFalse(release_evidence.seal_evidence(root, HEX_B)["changed"])
             self.assertTrue(release_evidence.release_status(root, "v1.2.0")["complete"])
 
@@ -212,6 +260,23 @@ class ReleaseEvidenceToolTests(unittest.TestCase):
             conflict["public_pages"]["tested_commit"] = HEX_B
             with self.assertRaisesRegex(ValueError, "conflicting release observation"):
                 release_evidence.apply_observation(root, conflict)
+
+
+class CheckedInReleaseEvidenceTests(unittest.TestCase):
+    def test_v1_2_checked_in_evidence_is_sealed_and_documented(self) -> None:
+        receipt = json.loads((ROOT / "data" / "deployment.json").read_text(encoding="utf-8"))
+        current = receipt["current_main"]
+        release = receipt["releases"]["v1.2.0"]
+        expected = "626029b38e8cb25c354cd0383042f18c59a50c04"
+
+        self.assertEqual(current["state"], "released_evidence")
+        self.assertEqual(current["evidence_commit"], expected)
+        self.assertEqual(release["evidence_commit"], expected)
+        self.assertTrue(release_evidence.release_status(ROOT)["complete"])
+
+        review = (ROOT / "docs" / "SELF_REVIEW.md").read_text(encoding="utf-8")
+        self.assertNotIn("当前状态：**pre-release candidate**", review)
+        self.assertIn("当前状态：**released_evidence**", review)
 
 
 if __name__ == "__main__":

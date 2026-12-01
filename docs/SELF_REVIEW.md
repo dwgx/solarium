@@ -6,7 +6,7 @@
 >
 > 目标版本：`v1.2.0`
 >
-> 当前状态：**pre-release candidate**。第 1–10 节保留 v1.1.0 历史审计；第 11 节记录 v1.2.0 的新发现、修复与尚待远端完成的证据。
+> 当前状态：**released_evidence**。第 1–10 节保留 v1.1.0 历史审计；第 11 节记录 v1.2.0 从候选、公开发布、外部观察到证据封印的完整过程。
 
 ## 1. 为什么做这次自审
 
@@ -115,7 +115,7 @@ Service Worker 和缓存会保留文件，但没有一个隐藏模型在仓库�
 ## 7. 未解决限制
 
 1. **没有 DOI 或受托长期保存机构。** GitHub Release、RO-Crate 和 BagIt 提高可迁移性，但 GitHub 不是永久档案承诺。
-2. **没有数字签名。** SHA‑256 能检测内容变化，却不能独立证明是谁发布；当前真实性仍依赖 GitHub 账户、提交历史和多处副本。
+2. **v1.2.0 没有 GitHub Release attestation。** SHA‑256 能检测内容变化，却不能独立证明是谁发布；2026-12-02 的 API 观察为 `immutable: false`，`gh release verify v1.2.0` 返回 `no attestations`。该历史 Release 仍依赖 GitHub 账户、提交历史和多处副本，不能被后续设置追溯变成 immutable。
 3. **外部来源会衰减。** DOI 较稳定，但厂商网页、X 帖子和产品说明仍可能移动或删除；本仓库没有合法镜像全部第三方内容。
 4. **原作中的历史事实可能过时。** 档案保存的是制作时的证据状态，不会自动把旧结论改写成当前事实。
 5. **没有持续后台行为监测。** “纵向行为哨兵”仍是愿望；本站不会在无人调用时自动研究或通知。
@@ -201,7 +201,7 @@ Release 的 URL、公开资产 digest、Pages run 和公共浏览器结果只有
 | 中 | 软件描述依赖 RO-Crate/CFF，没有专门的当前软件元数据 | 新增 CodeMeta 4.0 与首页 Dataset / SoftwareSourceCode JSON-LD | CodeMeta、HTML 与 RO-Crate 测试通过 |
 | 中 | 历史作品外部来源缺少时间戳化健康记录 | 新增十五项来源账本与不可变作品侧栏勘误 | `SOURCE_HEALTH.md` 由 JSON 确定性生成 |
 | 中 | 首页没有稳定社交预览图 | 本地生成 1200×630 PNG，并加入 OG/Twitter 元数据 | 尺寸、链接、离线缓存与 Axe 测试通过 |
-| 高 | GitHub 是唯一源代码宿主 | 通过 Software Heritage Save Code Now 保存公开主分支并记录真实 SWHID | `swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b` |
+| 高 | GitHub 是唯一源代码宿主 | 通过 Software Heritage Save Code Now 保存合并前与 v1.2 合并后的公开主分支；第二次快照的 `main` target 已核对 merge commit | `swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41` → `7279f379deae2759cdb91b02bc5b9490586bbf5e` |
 | 高 | schema 2 部署收据混合初始部署、历史 Release 和当前 main | schema 3 将当前状态、每个 Release、历史事件与发布后证据分层 | 候选测试通过后再发布 |
 | 高 | v1.2 候选仍沿用已非当前长期版本的 RO-Crate 1.1，简单换 context 后暴露 21 项语义/质量失败 | 升级到 RO-Crate 1.3；新增确定性生成器、状态感知 validator、File/Dataset/许可证/贡献实体重建 | candidate 验证 163 checks passed、0 failed；只保留 3 项具名诚实例外 |
 | 高 | 发布后的 PR、工作流、资产 digest 与 SWHID 只能在 tag 之后知道，手工写入容易中断或形成自引用 | 新增 `release_evidence.py` 两阶段状态机、原子双文件更新、幂等重试与冲突拒绝 | 单测覆盖 candidate、apply、replay、seal；协议见 `RELEASE_PROCESS.md` |
@@ -216,3 +216,24 @@ Release 的 URL、公开资产 digest、Pages run 和公共浏览器结果只有
 v1.2.0 只有在 release commit 完整测试、PR/CI 合并、Pages 成功、Release 三项资产公共下载复验、390 px 与桌面浏览器复验、schema 3 收据更新以及合并后第二次 Software Heritage 请求都有真实结果时，才能从 `candidate` 推进到 `released_observed`。随后还必须提交该观察并用下一提交封印前一 evidence commit SHA，状态达到 `released_evidence` 且 `release_evidence.py status` 返回 `complete: true`，才可作完成声明。
 
 发布与恢复协议见 [`RELEASE_PROCESS.md`](RELEASE_PROCESS.md)。
+
+### 11.4 v1.2.0 已观察发布证据
+
+- Pull Request：[`#2`](https://github.com/dwgx/solarium/pull/2)；head `5c219e7f755ce61f415f82101c474183ba808bfe`，merge commit `7279f379deae2759cdb91b02bc5b9490586bbf5e`；
+- 第一轮 PR Verify `46659716360` 失败，暴露 Windows/Linux 路径排序差异；修复后的 PR Verify [`46660173529`](https://github.com/dwgx/solarium/actions/runs/46660173529) 成功；
+- main Verify [`46660477410`](https://github.com/dwgx/solarium/actions/runs/46660477410) 与 Pages [`46660475355`](https://github.com/dwgx/solarium/actions/runs/46660475355) 均在 merge commit 上成功；
+- [`v1.2.0`](https://github.com/dwgx/solarium/releases/tag/v1.2.0) 三项资产从 merge commit 双次构建一致，并从公共下载地址重新验证：
+  - Source ZIP：1,300,166 bytes，`49ac3fcca38303120f07842a7fe6ff69fac2edb6a968d9cbc2c78e9ad344317a`；
+  - BagIt ZIP：1,313,800 bytes，`12028d2f5f5e7e831cb9c8a0c625f45c6397532c4f231d7eb0fa1b49a349cdbd`；
+  - checksums：179 bytes，`e0f2d22a9a91c3c9c7a3220210615be936049d260db2664d828b487293b77ec9`；
+- 八个关键 Pages 文件均为 HTTP 200，并与 release commit 逐字一致；390×844 与 1440×1000 无水平溢出或正常控制台错误；axe violations 为 0，`color-contrast` 仍保留为人工复核 incomplete；首页与深层原作均可在 Service Worker 控制后离线重载；深层缺失路径返回 HTTP 404；
+- 第二次 Software Heritage 请求 `2712598` 成功，快照 `swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41` 的 `refs/heads/main` target 已核对为 merge commit。
+
+上述观察已导入 schema 3 收据，并由提交 `626029b38e8cb25c354cd0383042f18c59a50c04` 固定。后续封印步骤只引用这个已经存在的 evidence commit，不尝试让提交记录自己的 SHA；`release_evidence.py status` 因而达到 `released_evidence / complete: true`。
+
+### 11.5 证据封印后的新增审计事实
+
+- v1.2.0 的 Release API 在 2026-12-02 检查时返回 `immutable: false`；
+- `gh release verify v1.2.0` 返回 `no attestations for tag v1.2.0`；
+- 这不推翻已完成的公共下载、字节数与 SHA-256 校验，但意味着 v1.2.0 的 tag 与资产仍依赖 GitHub 权限模型，而不是 GitHub Immutable Releases 的平台级锁定与 release attestation；
+- GitHub 官方说明指出，启用 release immutability 只适用于未来发布，不能追溯改变已经发布的 v1.2.0。后续版本必须采用“先建 draft、附加全部资产、再发布”的顺序，并以 Release API 的 `immutable: true` 和 `gh release verify` 成功作为新增停止条件。

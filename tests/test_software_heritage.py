@@ -39,6 +39,26 @@ class SoftwareHeritageTests(unittest.TestCase):
         else:
             self.assertIsNone(latest.get("snapshot_swhid"))
 
+    def test_post_merge_snapshot_captures_the_v1_2_release_commit(self) -> None:
+        data = json.loads(RECORD.read_text(encoding="utf-8"))
+        deployment = json.loads((ROOT / "data" / "deployment.json").read_text(encoding="utf-8"))
+        release = deployment["releases"]["v1.2.0"]
+        latest = data["latest"]
+        self.assertGreaterEqual(len(data["attempts"]), 2)
+        self.assertEqual(latest["request_id"], 2712598)
+        self.assertEqual(latest["verified_main_revision"], release["release_commit"])
+        self.assertEqual(
+            latest["verified_main_revision_url"],
+            f"https://archive.softwareheritage.org/api/1/revision/{release['release_commit']}/",
+        )
+        self.assertEqual(latest["snapshot_swhid"], "swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41")
+        codemeta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
+        self.assertEqual(codemeta["archivedAt"], latest["snapshot_url"])
+        text = DOC.read_text(encoding="utf-8")
+        self.assertIn(str(latest["request_id"]), text)
+        self.assertIn(latest["verified_main_revision"], text)
+        self.assertIn("第一次请求", text)
+
     def test_preservation_document_matches_machine_state(self) -> None:
         data = json.loads(RECORD.read_text(encoding="utf-8"))
         text = DOC.read_text(encoding="utf-8")

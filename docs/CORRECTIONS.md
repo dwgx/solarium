@@ -98,3 +98,27 @@ DWGX 打开这些地址时看到：
 第一次 PR CI run `46591005261` 在 Ubuntu 浏览器启动失败后暴露服务器未回收连接的问题，并被人工取消。修复后，PR runs `46592309667`、`46592569632` 以及 main run `46592854625` 均成功；Pages run `46592852671` 成功。
 
 v1.1.0 Release 固定在 `ebd29a4f48193b8438c8f5da02aeb770f20575ee`。三个公共资产重新下载后的 SHA-256 与发布前双次可重复构建一致。完整证据位于 [`SELF_REVIEW.md`](SELF_REVIEW.md) 与 [`data/deployment.json`](../data/deployment.json)。
+
+## 2026-12-01：SOLARIUM v1.2.0 全量自审与跨平台修正
+
+本轮发布前审计没有假定 v1.1.0 的通过结果可以自动继承。新鲜克隆和 GitHub Linux CI 先后发现两项只有跨环境才会显现的问题：
+
+1. 旧 Windows worktree 在 `git status` clean 时仍可能保留 CRLF，而 Git index、Pages 和全新克隆使用 LF。这使 RO-Crate `contentSize` 与真实发布文件相差 390 bytes，也可能令 Source ZIP/BagIt 跨平台漂移。修复后，元数据计数与两类归档 payload 都使用仓库 `.gitattributes` 所声明的 canonical LF bytes。
+2. `sorted(Path)` 在 Windows 与 Linux 对大小写路径的次序不同。PR Verify run `46659716360` 因 RO-Crate collection 成员排序差异失败。修复后统一使用 POSIX path + `casefold` + 原始路径作为稳定排序键；PR Verify run `46660173529` 与 main run `46660477410` 成功。
+
+审计还发现 RO-Crate 1.1 已不是当前长期版本。单纯更换 context 会产生 21 项语义与质量失败，因此重建为 RO-Crate 1.3 的 File/Dataset、许可、贡献、外部链接与 Release 分发模型。候选态验证结果为 163 checks passed、0 failed；显式例外仅限尚未创建的候选下载链接、不得猜测的 ORCID，以及并非注册研究机构的 SOLARIUM 所不存在的 ROR。
+
+v1.2.0 Release、公共资产、Pages、双视口浏览器、离线缓存、404、axe 与第二次 Software Heritage 快照均已获得真实结果。发布后证据采用 `candidate → released_observed → released_evidence` 两阶段协议，避免一个提交试图记录自己的 SHA。当前条目写入时状态为 `released_observed`；封印完成后由后续提交更新最终状态，而不改写本段历史。
+
+## 2026-12-02：v1.2.0 证据封印与 Release 不可变性边界
+
+v1.2.0 的发布后观察已经由提交 `626029b38e8cb25c354cd0383042f18c59a50c04` 固定。下一提交通过 `tools/release_evidence.py seal` 引用该已存在提交，使 schema 3 收据进入 `released_evidence`，且 `release_evidence.py status` 返回 `complete: true`。这种两提交协议保留了真实因果顺序：先产生公开 Release 与观察，再记录观察，最后引用已存在的证据提交；没有任何提交声称知道自己的 SHA。
+
+本轮同时发现一个此前没有明确记录的供应链边界：GitHub Release API 对 v1.2.0 返回 `immutable: false`，`gh release verify v1.2.0` 返回 `no attestations for tag v1.2.0`。因此：
+
+- v1.2.0 的三项资产仍有公共重下载、字节数、SHA-256、BagIt 与提交历史证据；
+- 但它不是 GitHub Immutable Release，也没有平台生成的 release attestation；
+- GitHub 官方说明表明 immutability 只适用于启用后的未来 Release，不能追溯锁定 v1.2.0；
+- 后续版本将先启用 release immutability，并用 draft → 上传全部资产 → publish 的顺序验证 `immutable: true` 与 `gh release verify`。
+
+这条记录避免把“哈希已核对”扩大解释成“平台已锁定且有签名证明”。
