@@ -8,9 +8,9 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from tools.archive_bytes import canonical_size
+    from tools.archive_bytes import canonical_size, stable_path_key
 except ModuleNotFoundError:  # Direct execution from tools/.
-    from archive_bytes import canonical_size
+    from archive_bytes import canonical_size, stable_path_key
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://dwgx.github.io/solarium/"
@@ -284,7 +284,10 @@ def _collection_entities(root: Path) -> tuple[list[dict[str, str]], list[dict[st
     entities: list[dict[str, Any]] = []
     for directory, (name, description) in COLLECTIONS.items():
         base = root / directory
-        files = sorted(path for path in base.rglob("*") if path.is_file() and "__pycache__" not in path.parts)
+        files = sorted(
+            (path for path in base.rglob("*") if path.is_file() and "__pycache__" not in path.parts),
+            key=lambda path: stable_path_key(path.relative_to(root).as_posix()),
+        )
         dataset_id = "./" + directory + "/"
         part_refs: list[dict[str, str]] = []
         for path in files:

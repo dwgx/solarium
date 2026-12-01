@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from tools import build_ro_crate
-from tools.archive_bytes import canonical_size
+from tools.archive_bytes import canonical_size, stable_path_key
 
 ROOT = Path(__file__).resolve().parents[1]
 MIT = "https://spdx.org/licenses/MIT.html"
@@ -58,6 +58,14 @@ class RoCrateV13Tests(unittest.TestCase):
                 self.assertTrue(entity.get("hasPart"), identifier)
             if identifier.count("/") <= 1 or identifier.startswith("./artifacts/") or identifier.startswith("./data/") or identifier.startswith("./docs/") or identifier.startswith("./assets/"):
                 self.assertIn(identifier, root_parts, identifier)
+
+    def test_collection_members_use_platform_independent_order(self) -> None:
+        for dataset_id in (
+            "./collections/finite-light-source/",
+            "./collections/model-behavior-observatory/",
+        ):
+            members = [item["@id"] for item in self.graph[dataset_id]["hasPart"]]
+            self.assertEqual(members, sorted(members, key=stable_path_key), dataset_id)
 
     def test_license_entities_are_absolute_described_creative_works(self) -> None:
         for identifier in (MIT, CC_BY):

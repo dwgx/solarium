@@ -12,7 +12,7 @@ from pathlib import Path
 
 import bagit as bagit_lib
 
-from tools.archive_bytes import canonical_bytes
+from tools.archive_bytes import canonical_bytes, stable_path_key
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = json.loads((ROOT / "package.json").read_text(encoding="utf-8-sig"))
@@ -127,6 +127,8 @@ class PreservationMetadataTests(unittest.TestCase):
             self.assertEqual(declared[bag.name], hashlib.sha256(bag.read_bytes()).hexdigest())
 
             with zipfile.ZipFile(source) as source_zip:
+                source_names = source_zip.namelist()
+                self.assertEqual(source_names, sorted(source_names, key=stable_path_key))
                 self.assertEqual(
                     source_zip.read("data/deployment.json"),
                     canonical_bytes(ROOT / "data/deployment.json"),

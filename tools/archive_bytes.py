@@ -31,3 +31,8 @@ def canonical_bytes(path: Path) -> bytes:
 
 def canonical_size(path: Path) -> int:
     return len(canonical_bytes(path))
+
+def stable_path_key(value: str) -> tuple[str, str]:
+    """Return a platform-independent key for repository-relative paths."""
+    posix = value.replace("\\", "/")
+    return (posix.casefold(), posix)

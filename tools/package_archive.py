@@ -7,9 +7,9 @@ import zipfile
 from pathlib import Path
 
 try:
-    from tools.archive_bytes import canonical_bytes
+    from tools.archive_bytes import canonical_bytes, stable_path_key
 except ModuleNotFoundError:  # Direct execution from tools/.
-    from archive_bytes import canonical_bytes
+    from archive_bytes import canonical_bytes, stable_path_key
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DIST = ROOT / "dist"
@@ -39,7 +39,10 @@ def include(path: Path) -> bool:
 
 
 def archive_files() -> list[Path]:
-    return [path for path in sorted(ROOT.rglob("*")) if include(path)]
+    return sorted(
+        (path for path in ROOT.rglob("*") if include(path)),
+        key=lambda path: stable_path_key(path.relative_to(ROOT).as_posix()),
+    )
 
 
 def sha256(data: bytes) -> str:

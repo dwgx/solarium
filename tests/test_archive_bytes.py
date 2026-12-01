@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.archive_bytes import canonical_bytes, canonical_size
+from tools.archive_bytes import canonical_bytes, canonical_size, stable_path_key
 
 
 class CanonicalArchiveBytesTests(unittest.TestCase):
@@ -22,6 +22,23 @@ class CanonicalArchiveBytesTests(unittest.TestCase):
             path.write_bytes(payload)
             self.assertEqual(canonical_bytes(path), payload)
             self.assertEqual(canonical_size(path), len(payload))
+
+    def test_case_insensitive_posix_order_is_platform_independent(self) -> None:
+        names = [
+            "collections/demo/app.js",
+            "collections/demo/README.md",
+            "collections/demo/Assets/z.png",
+            "collections/demo/assets/A.png",
+        ]
+        self.assertEqual(
+            sorted(names, key=stable_path_key),
+            [
+                "collections/demo/app.js",
+                "collections/demo/assets/A.png",
+                "collections/demo/Assets/z.png",
+                "collections/demo/README.md",
+            ],
+        )
 
     def test_nul_containing_unknown_file_is_treated_as_binary(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
