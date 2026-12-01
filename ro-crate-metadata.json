@@ -238,7 +238,7 @@
     {
       "@id": "./index.html",
       "@type": "File",
-      "contentSize": "30968",
+      "contentSize": "31049",
       "description": "Interactive public entry point for the SOLARIUM archive.",
       "encodingFormat": "text/html",
       "name": "SOLARIUM public archive home"
@@ -352,7 +352,7 @@
     {
       "@id": "./docs/CORRECTIONS.md",
       "@type": "File",
-      "contentSize": "12021",
+      "contentSize": "12576",
       "description": "Public record of false completion claims, deployment failures, fixes and evidence-backed corrections.",
       "encodingFormat": "text/markdown",
       "license": {
@@ -363,7 +363,7 @@
     {
       "@id": "./docs/SELF_REVIEW.md",
       "@type": "File",
-      "contentSize": "28854",
+      "contentSize": "29149",
       "description": "Repository-wide audit findings, repairs, unresolved limits and stopping conditions.",
       "encodingFormat": "text/markdown",
       "license": {

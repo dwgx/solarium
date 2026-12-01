@@ -42,6 +42,8 @@ class ImmutableReleaseSealedTests(unittest.TestCase):
         self.assertNotIn("发布后可用", index)
         self.assertNotIn("当前页面仍是候选态", index)
         self.assertIn("released_evidence", index)
+        self.assertIn(f'href="https://github.com/dwgx/solarium/commit/{EVIDENCE_COMMIT}"', index)
+        self.assertIn(">d59d4f97…</code></a>", index)
         self.assertNotIn("只剩证据提交封印", index)
         self.assertIn("released_evidence", readme)
 

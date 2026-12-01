@@ -290,3 +290,5 @@ schema 4 收据已导入上述观察。PR #5 合并后形成 evidence merge comm
 发布后观察分支经 Verify 通过后合并为 `d59d4f97c4826ebe97cee29e5299193068647604`。主分支 Pages 工作流 [`46715086530`](https://github.com/dwgx/solarium/actions/runs/46715086530) 与完整 Verify [`46715088601`](https://github.com/dwgx/solarium/actions/runs/46715088601) 均成功；Verify 覆盖 Python、Node、HTML、axe、离线 Service Worker、桌面/移动浏览器、CFF 与 RO-Crate。
 
 `tools/release_evidence.py seal --evidence-commit d59d4f97c4826ebe97cee29e5299193068647604` 随后把 schema 4 收据推进到 `released_evidence`。`current_main.evidence_commit` 与 v1.2.1 Release 的 `evidence_commit` 都指向上述已存在提交；`release_evidence.py status` 返回 `complete: true`、`missing: []`。v1.2.1 的 immutable Release、tag 与三项资产没有被改写。
+
+封印 PR 的第一次 Linux Verify run `46717081503` 还发现首页完整 evidence SHA 在 390 px 下形成 407 px 横向溢出。修复将完整 SHA 移入 commit URL、显示短标签，并用静态回归断言约束；这再次说明本地单一字体栈不能替代 Linux 浏览器门。

@@ -177,3 +177,9 @@ python tools/release_evidence.py seal --evidence-commit d59d4f97c4826ebe97cee29e
 schema 4 收据因此从 `released_observed` 进入 `released_evidence`，`release_evidence.py status` 返回 `complete: true` 与 `missing: []`。封印提交只引用已经存在的 evidence commit，不声称知道自己的 SHA；v1.2.1 tag、immutable Release 与三项公开资产均未修改。
 
 本轮还纠正了一个单分支克隆陷阱：普通 `git fetch origin main` 没有更新本地 `origin/main`，一度使封印分支落在旧候选提交 `300007aa…`。在任何写入发生前发现后，改用显式 refspec `git fetch origin main:refs/remotes/origin/main --force`，并确认分支基线为 `d59d4f97c4826ebe97cee29e5299193068647604`。这条经验被保留，因为“成功 fetch”并不自动证明远端跟踪引用已更新。
+
+### 封印 PR 的 Linux 390 px 溢出
+
+PR #6 的第一次 Verify run `46717081503` 在 Linux Chromium 的 390 px 视口失败：首页把完整 40 位 evidence SHA 直接放在不可断行的 `<code>` 中，`scrollWidth` 为 407，而 viewport 为 390。Windows 本地字体度量没有复现该溢出。
+
+修正后，完整 SHA 保留在指向提交的链接目标中，页面只显示 `d59d4f97…`；回归测试要求链接包含完整 commit URL 和短标签。这样没有缩减证据，只把窄屏展示从不可断行标识改为可读引用。
