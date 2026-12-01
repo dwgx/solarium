@@ -318,6 +318,8 @@ def build_metadata(root: Path = ROOT, receipt: dict[str, Any] | None = None) -> 
     latest_swh = swh.get("latest", {}) if isinstance(swh.get("latest"), dict) else {}
     snapshot_url = latest_swh.get("snapshot_url")
     snapshot_swhid = latest_swh.get("snapshot_swhid")
+    snapshot_revision = latest_swh.get("verified_main_revision")
+    snapshot_target = latest_swh.get("target_description")
 
     local_refs: list[dict[str, str]] = []
     local_entities: list[dict[str, Any]] = []
@@ -456,7 +458,17 @@ def build_metadata(root: Path = ROOT, receipt: dict[str, Any] | None = None) -> 
                 "@id": snapshot_url,
                 "@type": "WebPage",
                 "name": f"Software Heritage snapshot {snapshot_swhid}",
-                "description": "Observed Software Heritage snapshot of the public Git repository before the v1.2.0 release merge.",
+                "description": " ".join(
+                    part
+                    for part in (
+                        "Observed Software Heritage snapshot of the public Git repository.",
+                        f"Snapshot API verified refs/heads/main at revision {snapshot_revision}."
+                        if isinstance(snapshot_revision, str) and snapshot_revision
+                        else None,
+                        snapshot_target if isinstance(snapshot_target, str) and snapshot_target else None,
+                    )
+                    if part
+                ),
             }
         )
     return {"@context": "https://w3id.org/ro/crate/1.3/context", "@graph": graph}

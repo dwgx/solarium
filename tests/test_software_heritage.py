@@ -25,7 +25,7 @@ class SoftwareHeritageTests(unittest.TestCase):
         self.assertIsInstance(attempts, list)
         for attempt in attempts:
             self.assertIn(attempt["status"], ALLOWED - {"not_submitted"})
-            self.assertRegex(attempt["checked_at"], r"^2026-12-01T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$")
+            self.assertRegex(attempt["checked_at"], r"^2026-12-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$")
             if attempt["status"] == "succeeded":
                 self.assertIsInstance(attempt["request_id"], int)
                 self.assertRegex(attempt["snapshot_swhid"], r"^swh:1:snp:[0-9a-f]{40}$")
@@ -43,37 +43,59 @@ class SoftwareHeritageTests(unittest.TestCase):
         data = json.loads(RECORD.read_text(encoding="utf-8"))
         deployment = json.loads((ROOT / "data" / "deployment.json").read_text(encoding="utf-8"))
         release = deployment["releases"]["v1.2.0"]
-        latest = data["latest"]
-        self.assertGreaterEqual(len(data["attempts"]), 2)
-        self.assertEqual(latest["request_id"], 2712598)
-        self.assertEqual(latest["verified_main_revision"], release["release_commit"])
+        attempt = next(item for item in data["attempts"] if item["request_id"] == 2712598)
+        self.assertGreaterEqual(len(data["attempts"]), 4)
+        self.assertEqual(attempt["verified_main_revision"], release["release_commit"])
         self.assertEqual(
-            latest["verified_main_revision_url"],
+            attempt["verified_main_revision_url"],
             f"https://archive.softwareheritage.org/api/1/revision/{release['release_commit']}/",
         )
-        self.assertEqual(latest["snapshot_swhid"], "swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41")
-        codemeta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
-        self.assertEqual(codemeta["archivedAt"], latest["snapshot_url"])
+        self.assertEqual(attempt["snapshot_swhid"], "swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41")
         text = DOC.read_text(encoding="utf-8")
-        self.assertIn(str(latest["request_id"]), text)
-        self.assertIn(latest["verified_main_revision"], text)
+        self.assertIn(str(attempt["request_id"]), text)
+        self.assertIn(attempt["verified_main_revision"], text)
         self.assertIn("第一次请求", text)
 
-    def test_v1_2_1_follow_up_is_pending_without_invented_snapshot(self) -> None:
+    def test_v1_2_1_follow_up_succeeded_and_preserves_pending_observation(self) -> None:
         data = json.loads(RECORD.read_text(encoding="utf-8"))
         follow_up = data["current_follow_up"]
-        self.assertEqual(follow_up["status"], "pending")
+        expected_swhid = "swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c"
+        release_commit = "300007aa6ab7d4e861064908c465e6c7e4034ab4"
+        self.assertEqual(follow_up["status"], "succeeded")
         self.assertEqual(follow_up["request_id"], 2713091)
         self.assertEqual(follow_up["save_request_status"], "accepted")
-        self.assertEqual(follow_up["save_task_status"], "scheduled")
-        self.assertIsNone(follow_up["snapshot_swhid"])
-        self.assertIsNone(follow_up["snapshot_url"])
-        self.assertEqual(data["latest"]["snapshot_swhid"], "swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41")
-        self.assertEqual(data["attempts"][-1]["request_id"], 2713091)
-        self.assertEqual(data["attempts"][-1]["status"], "pending")
+        self.assertEqual(follow_up["save_task_status"], "succeeded")
+        self.assertEqual(follow_up["visit_status"], "full")
+        self.assertEqual(follow_up["snapshot_swhid"], expected_swhid)
+        self.assertEqual(follow_up["snapshot_url"], f"https://archive.softwareheritage.org/{expected_swhid}")
+        self.assertEqual(follow_up["verified_main_revision"], release_commit)
+        self.assertEqual(
+            follow_up["verified_main_revision_url"],
+            f"https://archive.softwareheritage.org/api/1/revision/{release_commit}/",
+        )
+        self.assertEqual(data["latest"], follow_up)
+        observations = [item for item in data["attempts"] if item["request_id"] == 2713091]
+        self.assertEqual([item["status"] for item in observations], ["pending", "succeeded"])
+
         deployment = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
-        self.assertEqual(deployment["preservation"]["software_heritage_status"], follow_up["status"])
-        self.assertEqual(deployment["preservation"]["software_heritage_request_id"], follow_up["request_id"])
+        preservation = deployment["preservation"]
+        release = deployment["releases"]["v1.2.1"]
+        self.assertEqual(preservation["software_heritage_status"], "succeeded")
+        self.assertEqual(preservation["software_heritage_request_id"], 2713091)
+        self.assertEqual(preservation["software_heritage_snapshot_swhid"], expected_swhid)
+        self.assertEqual(release["software_heritage_follow_up"]["snapshot_swhid"], expected_swhid)
+
+        codemeta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
+        self.assertEqual(codemeta["archivedAt"], follow_up["snapshot_url"])
+
+    def test_ro_crate_snapshot_description_tracks_latest_verified_revision(self) -> None:
+        data = json.loads(RECORD.read_text(encoding="utf-8"))
+        latest = data["latest"]
+        crate = json.loads((ROOT / "ro-crate-metadata.json").read_text(encoding="utf-8"))
+        graph = {item["@id"]: item for item in crate["@graph"]}
+        snapshot = graph[latest["snapshot_url"]]
+        self.assertIn(latest["verified_main_revision"], snapshot["description"])
+        self.assertNotIn("before the v1.2.0 release merge", snapshot["description"])
 
     def test_preservation_document_matches_machine_state(self) -> None:
         data = json.loads(RECORD.read_text(encoding="utf-8"))

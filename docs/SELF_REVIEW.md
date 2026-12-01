@@ -281,6 +281,6 @@ v1.2.1 仍遵循 `candidate → released_observed → released_evidence`，但 `
   - checksums：179 bytes，`4cba3117c4e6c0ffe956961f4636792ccbdc01176c4079178aa20f0907dc3d4d`；
 - 八个关键 Pages 文件与 merge commit 逐字一致；390×844 与 1440×1000 无水平溢出、正常控制台错误或 axe violation；首页与行为观测站可离线重载，缺失深层路径返回 HTTP 404；
 - 独立浏览器运行 `f2ca69a5-2978-47c2-a587-3e2a08b3e3e7` 确认首页、Release、三项资产与公开候选收据可见；
-- Software Heritage 请求 `2713091` 已被官方接受，12 次有界轮询后仍为 `scheduled`。它被记录为 `pending`，没有 SWHID，也没有被冒充为保存成功；最近一次成功快照仍是 v1.2.0 的 `swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41`。
+- Software Heritage 请求 `2713091` 在 12 次有界轮询后曾被如实记录为 `pending/scheduled`；官方任务后来成功，返回 `swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c`。snapshot API 已核对 `refs/heads/main` 与 `refs/tags/v1.2.1` 指向 release commit，且原 pending 观察继续保留。
 
 schema 4 收据已导入上述观察，`release_evidence.py status` 返回 `released_observed`，且唯一缺口为 `sealed_evidence_commit`。本节所在提交将成为 evidence commit；下一提交只能引用它完成无自指封印。

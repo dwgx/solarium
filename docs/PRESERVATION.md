@@ -6,26 +6,18 @@
 
 - **提供方：** Software Heritage
 - **公开源：** <https://github.com/dwgx/solarium>
-- **成功请求 ID：** `2712598`
-- **快照 SWHID：** [`swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41`](https://archive.softwareheritage.org/swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41)
-- **已核对主分支 revision：** [`7279f379deae2759cdb91b02bc5b9490586bbf5e`](https://archive.softwareheritage.org/api/1/revision/7279f379deae2759cdb91b02bc5b9490586bbf5e/)
+- **成功请求 ID：** `2713091`
+- **快照 SWHID：** [`swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c`](https://archive.softwareheritage.org/swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c)
+- **已核对主分支 revision：** [`300007aa6ab7d4e861064908c465e6c7e4034ab4`](https://archive.softwareheritage.org/api/1/revision/300007aa6ab7d4e861064908c465e6c7e4034ab4/)
+- **访问状态：** `full`
 
-上述快照对应 v1.2.0 合并后的公开主分支，是当前最近一次已验证成功的 Software Heritage 保存结果。机器顶层状态仍为 `succeeded`，它描述最近成功快照，不覆盖下面的 pending 跟进请求。
+上述快照对应 v1.2.1 immutable Release 合并后的公开主分支。snapshot API 同时显示 `refs/heads/main` 与 `refs/tags/v1.2.1` 指向 release commit `300007aa6ab7d4e861064908c465e6c7e4034ab4`。
 
-第一次请求 `2712254` 也已成功，返回快照 `swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b`，对应 v1.2.0 审计合并前的公开主分支；第二次请求 `2712598` 在合并后重新保存并核对了 release commit。两次历史都保留在机器账本中。
+### 从 pending 到 succeeded 的完整记录
 
-### v1.2.1 当前跟进请求
+请求 `2713091` 在最初 12 次有界轮询后仍为 `scheduled`，因此当时被如实记录为 `pending`，SWHID 保持 `null`。官方任务随后完成并返回上面的 SWHID；账本没有覆盖原来的等待记录，而是为同一 request ID 追加一条 `succeeded` 观察，并把 `latest` 与 `current_follow_up` 推进到已验证成功状态。
 
-- **请求 ID：** `2713091`
-- **状态端点：** <https://archive.softwareheritage.org/api/1/origin/save/2713091/>
-- **提交时间：** `2026-12-01T17:41:47.172884+00:00`
-- **最后观察：** `2026-12-01T17:46:37.666400+00:00`
-- **请求状态：** `accepted`
-- **任务状态：** `scheduled`
-- **目标 release commit：** `300007aa6ab7d4e861064908c465e6c7e4034ab4`
-- **快照 SWHID：** 未返回
-
-请求在 12 次有界轮询后仍处于排队状态，因此机器记录标为 `pending`。这不阻止 GitHub Immutable Release 与 attestation 的证据成立，但也不能被描述为 Software Heritage 已保存成功。若官方任务后来完成，应追加新的观察并核对 snapshot API 的 `refs/heads/main` target，不覆盖这次等待记录。
+更早的请求也继续保留：第一次请求 `2712254` 返回快照 `swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b`，对应 v1.2.0 审计合并前；第二次请求 `2712598` 返回快照 `swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41`，并核对了 v1.2.0 release commit `7279f379deae2759cdb91b02bc5b9490586bbf5e`。
 
 机器可读状态见 [`data/software-heritage.json`](../data/software-heritage.json)。
 

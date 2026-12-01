@@ -71,9 +71,16 @@ class ImmutableReleaseObservedTests(unittest.TestCase):
         self.assertTrue(release["github_release"]["attestation_verified"])
         self.assertEqual(release["github_release"]["release_id"], 465144849)
         self.assertEqual(release["github_release"]["attested_commit"], release["release_commit"])
-        self.assertEqual(release["software_heritage_follow_up"]["status"], "pending")
+        self.assertEqual(release["software_heritage_follow_up"]["status"], "succeeded")
         self.assertEqual(release["software_heritage_follow_up"]["request_id"], 2713091)
-        self.assertIsNone(release["software_heritage_follow_up"]["snapshot_swhid"])
+        self.assertEqual(
+            release["software_heritage_follow_up"]["snapshot_swhid"],
+            "swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c",
+        )
+        self.assertEqual(
+            release["software_heritage_follow_up"]["verified_main_revision"],
+            release["release_commit"],
+        )
 
         status = release_evidence.release_status(ROOT)
         self.assertFalse(status["complete"])

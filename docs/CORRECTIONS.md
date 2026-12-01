@@ -157,3 +157,9 @@ v1.2.1 合并后只提交了一次 Software Heritage Save Code Now 请求，requ
 - schema 4 部署收据记录 request ID 与 pending 状态，SWHID 保持 `null`；
 - GitHub Release 的 `immutable: true` 与 attestation 证据不被错误扩大为 Software Heritage 已完成；
 - 若请求后来成功，必须再读取 snapshot API 并核对 `refs/heads/main` 是否为 `300007aa6ab7d4e861064908c465e6c7e4034ab4`。
+
+### 后续完成观察
+
+同一请求随后由官方 API 报告 `save_task_status=succeeded`、`visit_status=full`，并返回快照 `swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c`。snapshot API 已核对 `refs/heads/main` 与 `refs/tags/v1.2.1` 均指向 `300007aa6ab7d4e861064908c465e6c7e4034ab4`。
+
+原来的 `pending/scheduled` 记录没有被删除或改写；机器账本为 request `2713091` 追加了后来的 `succeeded` 观察。这样既保留当时未完成的事实，也记录后来真正完成的事实。

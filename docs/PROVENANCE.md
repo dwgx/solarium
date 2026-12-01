@@ -134,4 +134,4 @@ v1.2.0 使用 `candidate → released_observed → released_evidence` 三态。�
 
 v1.2.1 已按 `draft → upload → publish` 顺序生成。GitHub Release ID 为 `465144849`，使用 API 版本 `2026-03-10` 读取时返回 `immutable: true`；`gh release verify v1.2.1` 成功，并把 tag、release commit `300007aa6ab7d4e861064908c465e6c7e4034ab4` 与三项最终资产 digest 绑定。公共下载、Pages 精确比对、浏览器、离线与 404 结果已经导入 schema 4 收据，当前状态为 `released_observed`。
 
-v1.2.0 仍按其真实历史标记为 `immutable: false` 且无 release attestation。新设置没有追溯修改旧 Release。v1.2.1 的 Software Heritage 请求 `2713091` 目前为 `pending/scheduled`，因此没有记录新的 SWHID；最近成功归档仍为 v1.2.0 快照。
+v1.2.0 仍按其真实历史标记为 `immutable: false` 且无 release attestation。新设置没有追溯修改旧 Release。v1.2.1 的 Software Heritage 请求 `2713091` 后来成功，返回 `swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c`；snapshot API 已核对 `refs/heads/main` 与 `refs/tags/v1.2.1` 指向 release commit。此前的 `pending/scheduled` 观察仍保留在历史中。
