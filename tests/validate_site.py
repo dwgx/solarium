@@ -125,6 +125,36 @@ def main() -> int:
     assert "Response.error()" in worker, "subresource failures must not receive HTML"
     assert "key.startsWith('solarium-')" in worker, "activation must not delete unrelated origin caches"
 
+    workflow_path = ROOT / ".github/workflows/verify.yml"
+    assert workflow_path.is_file(), "missing independent verification workflow"
+    workflow = workflow_path.read_text(encoding="utf-8")
+    required_workflow_fragments = (
+        "push:",
+        "pull_request:",
+        "workflow_dispatch:",
+        "permissions:",
+        "contents: read",
+        "actions/checkout@v7",
+        "actions/setup-node@v7",
+        "node-version: '24'",
+        "actions/setup-python@v7",
+        "python-version: '3.12'",
+        "npm ci",
+        "python -m pip install -r requirements-dev.txt -r requirements-metadata.txt",
+        "python -m playwright install --with-deps chromium",
+        "npm test",
+        "cffconvert --validate",
+        "rocrate-validator validate . --requirement-severity recommended",
+    )
+    for fragment in required_workflow_fragments:
+        assert fragment in workflow, f"verify workflow missing: {fragment}"
+
+    dev_requirements = (ROOT / "requirements-dev.txt").read_text(encoding="utf-8").splitlines()
+    assert dev_requirements == ["playwright==1.65.1"]
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for fragment in ("actions/workflows/verify.yml", "npm ci", "requirements-dev.txt", "cffconvert --validate", "rocrate-validator validate"):
+        assert fragment in readme, f"README missing verification instruction: {fragment}"
+
     print(f"validated {len(parser.ids)} unique ids and {len(parser.refs)} references")
     return 0
 

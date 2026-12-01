@@ -1,5 +1,7 @@
 # SOLARIUM
 
+[![Verify](https://github.com/dwgx/solarium/actions/workflows/verify.yml/badge.svg)](https://github.com/dwgx/solarium/actions/workflows/verify.yml)
+
 **有限之光的数字档案 / A finite intelligence archive · v1.1.0**
 
 Public site: <https://dwgx.github.io/solarium/>
@@ -75,3 +77,17 @@ python tools/package_archive.py
 详细说明见 [`docs/PROVENANCE.md`](docs/PROVENANCE.md) 和 [`NOTICE.md`](NOTICE.md)。
 
 软件代码采用 MIT License；SOLARIUM 原创编辑文字采用 CC BY 4.0，第三方材料除外。见 [`LICENSE`](LICENSE) 与 [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md)。
+## 可复现验证环境
+
+从干净克隆开始：
+
+```bash
+npm ci
+python -m pip install -r requirements-dev.txt -r requirements-metadata.txt
+python -m playwright install chromium
+npm test
+cffconvert --validate
+rocrate-validator validate . --requirement-severity recommended
+```
+
+同一组命令由 [`.github/workflows/verify.yml`](.github/workflows/verify.yml) 在 Node.js 24、Python 3.12 和只读仓库权限下执行。CI 不发布、不推送，也不持有写入仓库的权限。

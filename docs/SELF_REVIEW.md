@@ -65,7 +65,7 @@ Windows `core.autocrlf` 使 LF 文件在工作区变为 CRLF，看起来像原�
 | 高 | 离线 CSS/JSON 失败会收到 HTML 404 fallback | 离线 fetch 测试检查 Content-Type | 非导航失败改为 `Response.error()`，不再伪造成功 HTML | 已修复 |
 | 高 | Service Worker 激活时删除同源所有非当前缓存 | 代码审计 | 只删除以 `solarium-` 开头的旧缓存，避免影响同域其他项目 | 已修复 |
 | 中 | 根页面缺少明确 CSP、referrer、canonical 和机器描述关系 | 静态结构检查 | 增加静态站可用的 CSP meta、referrer policy、canonical 与 RO-Crate `describedby` | 已修复 |
-| 中 | 仓库没有独立 CI | `.github/workflows/` 不存在 | 在本版本加入 read-only、固定版本的完整验证工作流 | 待 Task 6 实际验证 |
+| 中 | 仓库没有独立 CI | `.github/workflows/` 不存在 | 已加入 read-only、固定版本的完整验证工作流 | 已实现，待远端 runner 验证 |
 
 ## 5. 验证器与浏览器结果
 
