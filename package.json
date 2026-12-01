@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:unit": "node --test tests/core.test.mjs",
+    "test:unit": "node --test tests/core.test.mjs tests/browser-test-support.test.mjs",
     "test:artifacts": "python -m unittest discover -s tests -v",
     "test:static": "python tests/validate_site.py",
     "test:e2e": "python tests/e2e.py",

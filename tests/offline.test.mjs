@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { withServerAndBrowser } from './browser-test-support.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const MIME = new Map([
@@ -18,20 +18,6 @@ const MIME = new Map([
   ['.png', 'image/png'],
   ['.md', 'text/markdown; charset=utf-8'],
 ]);
-
-async function launchBrowser() {
-  try {
-    return await chromium.launch({ headless: true });
-  } catch (primaryError) {
-    const candidates = process.platform === 'win32' ? [
-      'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-      'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
-    ] : [];
-    const executablePath = candidates.find(existsSync);
-    if (!executablePath) throw primaryError;
-    return chromium.launch({ headless: true, executablePath });
-  }
-}
 
 function startServer() {
   let homeVersion = 'first';
@@ -50,6 +36,7 @@ function startServer() {
     const headers = {
       'Content-Type': MIME.get(extname(candidate)) ?? 'application/octet-stream',
       'Cache-Control': 'no-store',
+      'Connection': 'close',
     };
     if (relative === 'index.html') {
       const html = readFileSync(candidate, 'utf8').replace(
@@ -74,49 +61,47 @@ function startServer() {
   });
 }
 
-test('service worker keeps navigation fresh and offline fallbacks MIME-safe', async () => {
-  const harness = await startServer();
-  const browser = await launchBrowser();
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
-  const page = await context.newPage();
-  try {
-    await page.goto(harness.url, { waitUntil: 'networkidle' });
-    await page.evaluate(() => navigator.serviceWorker.ready);
-    await page.reload({ waitUntil: 'networkidle' });
-    assert.equal(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)), true);
+test('service worker keeps navigation fresh and offline fallbacks MIME-safe', { timeout: 30_000 }, async () => {
+  await withServerAndBrowser(startServer, async ({ harness, browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'allow' });
+    try {
+      const page = await context.newPage();
+      await page.goto(harness.url, { waitUntil: 'networkidle' });
+      await page.evaluate(() => navigator.serviceWorker.ready);
+      await page.reload({ waitUntil: 'networkidle' });
+      assert.equal(await page.evaluate(() => Boolean(navigator.serviceWorker.controller)), true);
 
-    harness.setHomeVersion('second');
-    await page.reload({ waitUntil: 'networkidle' });
-    assert.equal(await page.locator('meta[name="audit-home-version"]').getAttribute('content'), 'second');
+      harness.setHomeVersion('second');
+      await page.reload({ waitUntil: 'networkidle' });
+      assert.equal(await page.locator('meta[name="audit-home-version"]').getAttribute('content'), 'second');
 
-    await context.setOffline(true);
-    await page.reload({ waitUntil: 'load' });
-    assert.equal(await page.locator('meta[name="audit-home-version"]').getAttribute('content'), 'second');
+      await context.setOffline(true);
+      await page.reload({ waitUntil: 'load' });
+      assert.equal(await page.locator('meta[name="audit-home-version"]').getAttribute('content'), 'second');
 
-    const subresource = await page.evaluate(async () => {
-      try {
-        const response = await fetch('./uncached-audit.css');
-        return {
-          resolved: true,
-          contentType: response.headers.get('content-type'),
-          status: response.status,
-        };
-      } catch (error) {
-        return { resolved: false, message: String(error) };
-      }
-    });
-    assert.equal(
-      subresource.resolved && subresource.contentType?.includes('text/html'),
-      false,
-      `uncached CSS received HTML fallback: ${JSON.stringify(subresource)}`,
-    );
+      const subresource = await page.evaluate(async () => {
+        try {
+          const response = await fetch('./uncached-audit.css');
+          return {
+            resolved: true,
+            contentType: response.headers.get('content-type'),
+            status: response.status,
+          };
+        } catch (error) {
+          return { resolved: false, message: String(error) };
+        }
+      });
+      assert.equal(
+        subresource.resolved && subresource.contentType?.includes('text/html'),
+        false,
+        `uncached CSS received HTML fallback: ${JSON.stringify(subresource)}`,
+      );
 
-    await page.goto(`${harness.url}artifacts/docs/research_report.md`, { waitUntil: 'load' });
-    assert.match(await page.locator('body').innerText(), /模型时代的失物清单/);
-  } finally {
-    await context.setOffline(false);
-    await context.close();
-    await browser.close();
-    await new Promise((resolve, reject) => harness.server.close((error) => error ? reject(error) : resolve()));
-  }
+      await page.goto(`${harness.url}artifacts/docs/research_report.md`, { waitUntil: 'load' });
+      assert.match(await page.locator('body').innerText(), /模型时代的失物清单/);
+    } finally {
+      await context.setOffline(false).catch(() => {});
+      await context.close();
+    }
+  });
 });

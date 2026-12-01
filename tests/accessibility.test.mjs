@@ -5,7 +5,7 @@ import { join, extname, normalize } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import AxeBuilder from '@axe-core/playwright';
-import { chromium } from 'playwright';
+import { withServerAndBrowser } from './browser-test-support.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const MIME = new Map([
@@ -19,20 +19,6 @@ const MIME = new Map([
   ['.png', 'image/png'],
   ['.md', 'text/markdown; charset=utf-8'],
 ]);
-
-async function launchBrowser() {
-  try {
-    return await chromium.launch({ headless: true });
-  } catch (primaryError) {
-    const candidates = process.platform === 'win32' ? [
-      'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-      'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
-    ] : [];
-    const executablePath = candidates.find(existsSync);
-    if (!executablePath) throw primaryError;
-    return chromium.launch({ headless: true, executablePath });
-  }
-}
 
 function startServer() {
   const server = createServer((request, response) => {
@@ -50,6 +36,7 @@ function startServer() {
     response.writeHead(200, {
       'Content-Type': MIME.get(extname(candidate)) ?? 'application/octet-stream',
       'Cache-Control': 'no-store',
+      'Connection': 'close',
     });
     createReadStream(candidate).pipe(response);
   });
@@ -61,32 +48,30 @@ function startServer() {
   });
 }
 
-test('root archive has no serious or critical axe violations on desktop or mobile', async () => {
-  const { server, url } = await startServer();
-  const browser = await launchBrowser();
-  try {
+test('root archive has no serious or critical axe violations on desktop or mobile', { timeout: 30_000 }, async () => {
+  await withServerAndBrowser(startServer, async ({ harness, browser }) => {
     for (const viewport of [
       { width: 390, height: 844 },
       { width: 1440, height: 1000 },
     ]) {
       const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
-      const page = await context.newPage();
-      await page.goto(url, { waitUntil: 'networkidle' });
-      const result = await new AxeBuilder({ page }).analyze();
-      const blocking = result.violations.filter(({ impact }) => impact === 'serious' || impact === 'critical');
-      assert.deepEqual(
-        blocking.map(({ id, impact, nodes }) => ({
-          id,
-          impact,
-          targets: nodes.map((node) => node.target),
-        })),
-        [],
-        `axe violations at ${viewport.width}x${viewport.height}`,
-      );
-      await context.close();
+      try {
+        const page = await context.newPage();
+        await page.goto(harness.url, { waitUntil: 'networkidle' });
+        const result = await new AxeBuilder({ page }).analyze();
+        const blocking = result.violations.filter(({ impact }) => impact === 'serious' || impact === 'critical');
+        assert.deepEqual(
+          blocking.map(({ id, impact, nodes }) => ({
+            id,
+            impact,
+            targets: nodes.map((node) => node.target),
+          })),
+          [],
+          `axe violations at ${viewport.width}x${viewport.height}`,
+        );
+      } finally {
+        await context.close();
+      }
     }
-  } finally {
-    await browser.close();
-    await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
-  }
+  });
 });

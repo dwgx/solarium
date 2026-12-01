@@ -147,13 +147,30 @@ def main() -> int:
         "python-version: '3.12'",
         "npm ci",
         "python -m pip install -r requirements-dev.txt -r requirements-metadata.txt",
-        "python -m playwright install --with-deps chromium",
-        "npm test",
+        "npx playwright install --with-deps chromium",
+        "python -m playwright install chromium",
+        "npm run test:unit",
+        "npm run test:artifacts",
+        "npm run test:static",
+        "npm run test:html",
+        "npm run test:accessibility",
+        "npm run test:offline",
+        "npm run test:e2e",
         "cffconvert --validate",
         "rocrate-validator validate . --requirement-severity recommended",
     )
     for fragment in required_workflow_fragments:
         assert fragment in workflow, f"verify workflow missing: {fragment}"
+
+    python_e2e = (ROOT / "tests/e2e.py").read_text(encoding="utf-8")
+    assert "def launch_chromium(" in python_e2e
+    assert "browser = launch_chromium(p)" in python_e2e
+    assert "try:\n        return playwright.chromium.launch(" in python_e2e, "bundled Chromium must be attempted first"
+
+    for browser_test in ("tests/accessibility.test.mjs", "tests/offline.test.mjs"):
+        browser_source = (ROOT / browser_test).read_text(encoding="utf-8")
+        assert "withServerAndBrowser" in browser_source, f"{browser_test} must close its server on launch failure"
+        assert "timeout: 30_000" in browser_source, f"{browser_test} must have a deterministic timeout"
 
     dev_requirements = (ROOT / "requirements-dev.txt").read_text(encoding="utf-8").splitlines()
     assert dev_requirements == ["playwright==1.65.1"]

@@ -45,14 +45,46 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install -r requirements-dev.txt -r requirements-metadata.txt
 
-      - name: Install Chromium and system libraries
-        run: python -m playwright install --with-deps chromium
+      - name: Install Node Chromium and system libraries
+        timeout-minutes: 5
+        run: npx playwright install --with-deps chromium
 
-      - name: Run complete archive test suite
-        run: npm test
+      - name: Confirm Python Chromium
+        timeout-minutes: 2
+        run: python -m playwright install chromium
+
+      - name: Run JavaScript unit tests
+        timeout-minutes: 2
+        run: npm run test:unit
+
+      - name: Run integrity and preservation tests
+        timeout-minutes: 3
+        run: npm run test:artifacts
+
+      - name: Run static contract tests
+        timeout-minutes: 2
+        run: npm run test:static
+
+      - name: Validate HTML
+        timeout-minutes: 2
+        run: npm run test:html
+
+      - name: Run accessibility tests
+        timeout-minutes: 2
+        run: npm run test:accessibility
+
+      - name: Run offline service-worker tests
+        timeout-minutes: 2
+        run: npm run test:offline
+
+      - name: Run desktop and mobile browser tests
+        timeout-minutes: 2
+        run: npm run test:e2e
 
       - name: Validate CFF 1.2 metadata
+        timeout-minutes: 2
         run: cffconvert --validate
 
       - name: Validate RO-Crate 1.1 metadata
+        timeout-minutes: 2
         run: rocrate-validator validate . --requirement-severity recommended

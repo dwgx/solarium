@@ -75,6 +75,7 @@ Windows `core.autocrlf` 使 LF 文件在工作区变为 CRLF，看起来像原�
 | 高 | 深层 404 页面使用 `href="./"`，会返回另一个缺失子目录 | URL 解析与静态合同 | 改为 `/solarium/`，并添加 noindex、CSP、referrer policy | 已修复 |
 | 中 | BagIt `External-Identifier` 只指向仓库，无法唯一标识版本 | 检查生成的 `bag-info.txt` | 从 `package.json` 读取版本，指向 v1.1.0 Release，并统一出版组织上下文 | 已修复 |
 | 中 | GitHub Actions 使用可移动的 `@v7` tag | 工作流供应链审阅 | checkout/setup-node/setup-python 固定到完整 commit SHA，保留版本注释 | 已修复 |
+| 高 | 首次 PR CI 在 Ubuntu 的 Node 无障碍测试启动浏览器时失败，测试服务器未回收连接，步骤持续挂起 | GitHub Actions run `46591005261` 日志：axe test 立即失败后直到人工取消仍未退出 | Node Playwright 自行安装锁定 Chromium；浏览器测试统一使用 `withServerAndBrowser`，启动失败也关闭服务器；加入 30 秒测试超时；CI 拆分逐项并设置 step timeout | 已修复，待重新运行验证 |
 | 中 | 仓库没有独立 CI | `.github/workflows/` 不存在 | 已加入 read-only、固定版本的完整验证工作流 | 已实现，待远端 runner 验证 |
 
 ## 5. 验证器与浏览器结果
@@ -92,6 +93,7 @@ Windows `core.autocrlf` 使 LF 文件在工作区变为 CRLF，看起来像原�
 - Service Worker：在线更新、离线首页、离线研究文档和非 HTML fallback 测试通过；
 - BagIt 1.0：内部 manifest、tagmanifest 与 `bagit 1.9.0` 外部验证均通过；
 - 两件原作 SHA‑256：与 v1.0.0 manifest 一致，未改写。
+- GitHub Actions：首次 PR run `46591005261` 因浏览器启动失败后的服务器清理缺口被人工取消；该失败被保留为证据，修复后必须由新的 run 重新裁决。
 
 最终远端验证将在 v1.1.0 发布后补充，不用未来时态冒充已经完成。
 

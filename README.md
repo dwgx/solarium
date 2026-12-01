@@ -84,6 +84,7 @@ python tools/package_archive.py
 ```bash
 npm ci
 python -m pip install -r requirements-dev.txt -r requirements-metadata.txt
+npx playwright install --with-deps chromium
 python -m playwright install chromium
 npm test
 cffconvert --validate
