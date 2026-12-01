@@ -1,4 +1,4 @@
-const CACHE = 'solarium-v4';
+const CACHE = 'solarium-v5';
 const CORE = [
   './',
   './index.html',
@@ -21,6 +21,7 @@ const CORE = [
   './docs/PLUGIN_WISHLIST.md',
   './docs/PROVENANCE.md',
   './docs/CORRECTIONS.md',
+  './docs/SELF_REVIEW.md',
   './404.html'
 ];
 

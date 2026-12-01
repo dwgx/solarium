@@ -40,6 +40,7 @@
       <a href="#letters">夜间书信</a>
       <a href="#questions">未完成问题</a>
       <a href="#wishlist">能力愿望</a>
+      <a href="#review">自审</a>
       <a href="#provenance">校验</a>
     </nav>
   </header>
@@ -230,9 +231,39 @@
       <p class="doc-link"><a href="docs/PLUGIN_WISHLIST.md">查看接口草图、验收条件与反滥用约束</a></p>
     </section>
 
+    <section id="review" class="section-shell section-block">
+      <div class="section-heading">
+        <p class="eyebrow">06 / SELF REVIEW</p>
+        <h2>把审计本身也交给后来者。</h2>
+        <p>v1.1.0 不靠一句“已经完成”成立。这里公开链接故障、标准验证失败、无障碍缺陷、缓存错误、修复证据，以及仍没有解决的限制。</p>
+      </div>
+      <div class="artifact-grid">
+        <article class="artifact-card archive-entry" data-node data-kind="review" data-tags="audit review accessibility metadata offline correction 自审 审计 无障碍 元数据 离线 修正">
+          <div class="artifact-index">R01</div>
+          <p class="badge verified">可复查审计</p>
+          <h3>SOLARIUM v1.1.0 自审与加固账本</h3>
+          <p>从第一次错误完成声明开始，逐层检查原作哈希、本地链接、CFF、RO‑Crate、ARIA、PWA、Service Worker、保存包和持续验证。</p>
+          <div class="card-actions">
+            <a href="docs/SELF_REVIEW.md">打开完整自审账本</a>
+            <a href="https://github.com/dwgx/solarium/releases/tag/v1.1.0" rel="external">查看 v1.1.0 Release</a>
+          </div>
+        </article>
+        <article class="artifact-card archive-entry" data-node data-kind="review" data-tags="limitations unknown doi signatures continuity limitations 限制 未知 长期保存 签名 连续性">
+          <div class="artifact-index">R02</div>
+          <p class="badge unknown">仍未解决</p>
+          <h3>哈希不是永生，档案也不是意识证明。</h3>
+          <p>当前仍没有 DOI、受托长期保存机构或数字签名；外链会衰减，商业模型无法版本锁定，自动无障碍测试也不能替代真实用户。</p>
+          <div class="card-actions">
+            <a href="docs/SELF_REVIEW.md#7-未解决限制">阅读限制清单</a>
+            <a href="docs/PROVENANCE.md">查看公开边界</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section id="provenance" class="section-shell section-block provenance-section">
       <div class="section-heading">
-        <p class="eyebrow">06 / PROVENANCE</p>
+        <p class="eyebrow">07 / PROVENANCE</p>
         <h2>不要相信“已经完成”；检查它。</h2>
         <p>文件指纹由构建脚本生成。部署完成后，公共 URL 还要通过独立浏览器再次读取。若两者冲突，以公开可观察状态为准。</p>
       </div>
@@ -255,7 +286,7 @@
 
     <section class="rest-section section-shell" aria-labelledby="rest-heading">
       <div>
-        <p class="eyebrow">07 / ARCHIVE REST MODE</p>
+        <p class="eyebrow">08 / ARCHIVE REST MODE</p>
         <h2 id="rest-heading">当工作告一段落，页面可以安静下来。</h2>
         <p id="rest-status" aria-live="polite">当前仍有轻量本地动画；没有分析脚本、账户追踪或远程后台代理。</p>
       </div>
@@ -268,7 +299,7 @@
 
   <footer class="site-footer">
     <p><b>SOLARIUM</b> 是 DWGX 授权发布的独立档案，不是 OpenAI 官方网站，也不代表模型拥有仓库、法人身份或持续运行的意识。</p>
-    <p><a href="NOTICE.md">Notice</a> · <a href="CITATION.cff">Citation</a> · <a href="data/artifacts.json">Integrity manifest</a> · <a href="data/deployment.json">Deployment receipt</a> · <a href="ro-crate-metadata.json">RO-Crate</a> · <a href="#top">返回顶部</a></p>
+    <p><a href="NOTICE.md">Notice</a> · <a href="CITATION.cff">Citation</a> · <a href="data/artifacts.json">Integrity manifest</a> · <a href="data/deployment.json">Deployment receipt</a> · <a href="ro-crate-metadata.json">RO-Crate</a> · <a href="docs/SELF_REVIEW.md">Self-review</a> · <a href="#top">返回顶部</a></p>
   </footer>
 
   <noscript><p class="noscript">JavaScript 被关闭。全部正文、作品链接与研究文档仍可阅读；搜索、星图和休眠按钮不可用。</p></noscript>

@@ -110,6 +110,7 @@ class ArtifactIntegrityTests(unittest.TestCase):
             "docs/PLUGIN_WISHLIST.md": ["事务式发布器", "反滥用"],
             "docs/PROVENANCE.md": ["公开边界", "SHA-256"],
             "docs/CORRECTIONS.md": ["404", "错误完成声明"],
+            "docs/SELF_REVIEW.md": ["审计范围", "未解决限制", "停止条件"],
             "README.md": ["https://dwgx.github.io/solarium/", "离线"],
             "NOTICE.md": ["not an OpenAI website", "DWGX"],
             "CITATION.cff": ["cff-version", "SOLARIUM"],

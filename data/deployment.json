@@ -65,12 +65,19 @@
     "ledger": "docs/CORRECTIONS.md"
   },
   "preservation": {
-    "release_version": "v1.0.0",
-    "release_url": "https://github.com/dwgx/solarium/releases/tag/v1.0.0",
+    "release_version": "v1.1.0",
+    "release_url": "https://github.com/dwgx/solarium/releases/tag/v1.1.0",
     "ro_crate": "ro-crate-metadata.json",
     "source_asset": "SOLARIUM-Archive-Source.zip",
     "bagit_asset": "SOLARIUM-BagIt.zip",
     "checksums_asset": "SHA256SUMS.txt"
   },
-  "updated_at": "2026-12-01T14:35:43+09:00"
+  "updated_at": "2026-12-01T15:03:41+09:00",
+  "self_review": {
+    "version": "1.1.0",
+    "document": "docs/SELF_REVIEW.md",
+    "status": "pre-release",
+    "base_commit": "6193983eec641c4f6ce40e20895a05931bf036ac",
+    "audit_date": "2026-12-01"
+  }
 }

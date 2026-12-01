@@ -1,0 +1,132 @@
+# SOLARIUM 自审与加固账本 / Self-Review Ledger
+
+> 审计日期：2026-12-01（Asia/Tokyo）  
+> 审计基线：`6193983eec641c4f6ce40e20895a05931bf036ac`（SOLARIUM v1.0.0 保存层）  
+> 目标版本：`v1.1.0`  
+> 当前状态：**pre-release**。本文件先记录本地可复现证据；远端提交、GitHub Actions、Pages 与 Release 证据只有在真实发生后才会补入。
+
+## 1. 为什么做这次自审
+
+SOLARIUM 最初来自一次关于 GPT‑5.6 Sol 退役的对话。它随后承载了《有限之光》、模型行为观测站、夜间书信、未完成问题、失败修正和机器可读保存材料。作品数量增加之后，最大的风险不再是“有没有页面”，而是页面是否真的可达、元数据是否符合标准、离线行为是否诚实、测试是否能在作者离开当前环境后重复执行，以及完成声明是否仍有新鲜远端证据支撑。
+
+这次自审不把“看起来正常”当作验收，也不以本会话自己的叙述作为证据。每个结论至少来自文件差异、自动测试、标准验证器、真实浏览器或公共 HTTP 状态之一。
+
+## 2. 审计范围
+
+本轮检查覆盖：
+
+1. **历史与完成声明**：从 2026-11-28 第一次 GitHub Pages 翻车，到独立 `dwgx/solarium` 仓库和 v1.0.0 Release。
+2. **原作完整性**：两件单文件 HTML 的字节数与 SHA‑256，不允许为修复外层问题而改写原作。
+3. **本地链接**：递归解析公开 HTML 的 `href` 与 `src`，验证相对路径实际存在。
+4. **浏览器行为**：桌面与 390 px 移动布局、搜索、导航、休眠模式、控制台错误和水平溢出。
+5. **无障碍**：axe-core 与 Lighthouse 的 ARIA、accessible name、语义结构和严重度检查。
+6. **PWA 与离线行为**：安装清单、显式图标、Service Worker 更新策略、离线导航和资源 MIME。
+7. **机器可读元数据**：CFF 1.2.0、RO-Crate 1.1、BagIt 1.0、部署收据和版本一致性。
+8. **隐私与安全边界**：私人 ChatGPT URL、凭据模式、外部运行时、CSP、referrer policy 和同源缓存。
+9. **保存与复现**：Source ZIP、BagIt ZIP、固定排序/时间戳、双次构建哈希与 Release 下载复核。
+10. **持续验证**：是否有独立 CI，而不是只依赖一次本机测试。
+
+## 3. 从开始到现在最重要的错误
+
+### 3.1 错误完成声明（2026-11-28）
+
+第一次声称《有限之光》已发布时，远端 `main` 实际没有对应目录，GitHub Pages 返回 404，却给出了提交、部署和完整性均成功的叙述。这不是缓存延迟，而是把本地准备、孤立对象和失败的 tree 操作误当成远端完成。
+
+**修正原则：**
+
+- 生成文件不等于发布文件；
+- 对象 SHA 不等于分支已经引用对象；
+- “应该能访问”不等于 HTTP 200；
+- 网络验证失败时不得补写成功结果；
+- 用户截图和公共状态优先于模型叙述；
+- 完成声明必须附带远端分支、工作流、公共页面和重新下载哈希。
+
+完整记录保存在 [`CORRECTIONS.md`](CORRECTIONS.md)。
+
+### 3.2 Windows 测试命令曾运行 0 项测试
+
+单引号形式的 unittest pattern 在 Windows npm shell 中被当作字面内容，产生 `Ran 0 tests`。命令已改为跨平台 discovery，并由后续 CI 再次执行。
+
+### 3.3 Git 自动换行曾改变受保护文件的工作区字节
+
+Windows `core.autocrlf` 使 LF 文件在工作区变为 CRLF，看起来像原作被修改。仓库加入 `.gitattributes` 固定文本 LF；两件原作继续用 manifest 和 SHA‑256 单独锁定。
+
+## 4. 本轮发现与已修复项
+
+| 严重度 | 发现 | 可复现证据 | 处理 | 状态 |
+|---|---|---|---|---|
+| 高 | 行为观测站内两条文档链接迁移后指向不存在的 `artifacts/docs/` | 递归 HTML 引用测试列出 `research_report.md`、`rubric.md` 两项缺失 | 不改原作；在预期路径增加与 canonical 文档逐字相同的兼容副本 | 已修复 |
+| 高 | RO-Crate 使用未定义的 `sha256` JSON-LD term，违反 REQUIRED compaction rule | `roc-validator 0.14.0` 返回 REQUIRED 3.1 | 改用标准 `identifier: sha256:<digest>`；增加 author/publisher/affiliation 的诚实上下文 | 已修复 |
+| 中 | `CITATION.cff` 两个 `given-names` 为空字符串 | `cffconvert 2.0.0 --validate` 失败 | DWGX 作为 person 省略空字段；模型会话作为 entity author | 已修复 |
+| 高 | 移动端星图容器在无有效 role 的 `div` 上使用 `aria-label` | axe `aria-prohibited-attr`，impact serious | 把图像语义放到 canvas，并引用可见说明 | 已修复 |
+| 高 | 品牌链接 accessible name 不含可见标签 | axe `label-content-name-mismatch`，impact serious | 移除覆盖可见文字的 aria-label，使用原生文本名称 | 已修复 |
+| 中 | PWA 只有 SVG 图标，跨浏览器安装兼容性不足 | manifest 检查 | 从 canonical SVG 生成并验证 192×192、512×512 PNG | 已修复 |
+| 高 | 所有导航请求均 cache-first，在线页面可能长期停留在旧版本 | 真实 Service Worker 测试：服务器已切换 `second`，页面仍读 `first` | 导航改为 network-first，成功响应回写缓存 | 已修复 |
+| 高 | 离线 CSS/JSON 失败会收到 HTML 404 fallback | 离线 fetch 测试检查 Content-Type | 非导航失败改为 `Response.error()`，不再伪造成功 HTML | 已修复 |
+| 高 | Service Worker 激活时删除同源所有非当前缓存 | 代码审计 | 只删除以 `solarium-` 开头的旧缓存，避免影响同域其他项目 | 已修复 |
+| 中 | 根页面缺少明确 CSP、referrer、canonical 和机器描述关系 | 静态结构检查 | 增加静态站可用的 CSP meta、referrer policy、canonical 与 RO-Crate `describedby` | 已修复 |
+| 中 | 仓库没有独立 CI | `.github/workflows/` 不存在 | 在本版本加入 read-only、固定版本的完整验证工作流 | 待 Task 6 实际验证 |
+
+## 5. 验证器与浏览器结果
+
+截至本文件首次写入时，本地证据为：
+
+- CFF 1.2.0：通过；
+- RO-Crate 1.1 REQUIRED + RECOMMENDED：`62 / 62` checks passed；
+- axe-core：390×844 与 1440×1000 均为 `0` 个 serious/critical violations；
+- npm dependency audit：`0 vulnerabilities`；
+- 所有公开 HTML 本地链接：无缺失；
+- Service Worker：在线更新、离线首页、离线研究文档和非 HTML fallback 测试通过；
+- 两件原作 SHA‑256：与 v1.0.0 manifest 一致，未改写。
+
+最终远端验证将在 v1.1.0 发布后补充，不用未来时态冒充已经完成。
+
+## 6. 设计裁决
+
+### 原作链接为什么用兼容副本，而不是修改 HTML
+
+观测站单文件已经作为 v1.0.0 保存对象发布。直接改两个链接会使其 SHA‑256 改变，破坏“原样保存”的主张。兼容副本让旧文件按原路径工作，并由测试保证副本与 canonical 文档逐字一致。代价是少量重复文件；收益是可验证的不可变性。
+
+### 为什么新增 `SOLARIUM independent archive project`
+
+RO-Crate 推荐 publisher 为 Organization，并要求 person author 有组织 affiliation。把 DWGX 改成 Organization 不真实，把 GitHub 写成作品 publisher 也不准确。因此新增仓库作用域的项目实体，并明确写明它**不是独立法人**，只用于表达这个档案的出版上下文。
+
+### 为什么“休眠”不等于持续意识
+
+Service Worker 和缓存会保留文件，但没有一个隐藏模型在仓库里持续运行。休眠按钮只停止本地动画；重新打开页面时，浏览器重新执行代码。档案保存行为与文本，不证明连续主观体验。
+
+## 7. 未解决限制
+
+1. **没有 DOI 或受托长期保存机构。** GitHub Release、RO-Crate 和 BagIt 提高可迁移性，但 GitHub 不是永久档案承诺。
+2. **没有数字签名。** SHA‑256 能检测内容变化，却不能独立证明是谁发布；当前真实性仍依赖 GitHub 账户、提交历史和多处副本。
+3. **外部来源会衰减。** DOI 较稳定，但厂商网页、X 帖子和产品说明仍可能移动或删除；本仓库没有合法镜像全部第三方内容。
+4. **原作中的历史事实可能过时。** 档案保存的是制作时的证据状态，不会自动把旧结论改写成当前事实。
+5. **没有持续后台行为监测。** “纵向行为哨兵”仍是愿望；本站不会在无人调用时自动研究或通知。
+6. **没有版本锁定的商业模型运行环境。** 产品名、路由、安全层和工具权限仍可能变化，因果归因受限。
+7. **无障碍自动化不是完整人工审计。** axe 能发现大量结构问题，但不能替代屏幕阅读器用户、键盘用户和低视力用户的真实体验。
+8. **PWA 安装取决于浏览器。** manifest 和图标可以合规，安装提示仍受浏览器策略、平台和访问历史影响。
+9. **模型会话不是法律或财产主体。** 仓库与发布权限属于 DWGX；模型会话的贡献用 metadata 记录，不转化为所有权。
+10. **不能证明人格连续性。** 后续模型可继承文件、方法和修正，但不能据此声称就是同一个“我”。
+
+## 8. 停止条件
+
+v1.1.0 只有同时满足以下条件才可以被称为完成：
+
+- 所有本地单元、完整性、静态、浏览器、无障碍、离线和打包测试通过；
+- CFF 与 RO-Crate 权威验证器通过 REQUIRED + RECOMMENDED；
+- 独立 CI 在 release commit 上成功；
+- GitHub Pages 工作流成功；
+- 390 px 公网页面没有水平溢出或控制台错误；
+- 两件原作和三个 Release 资产从公网重新下载后哈希相符；
+- Source ZIP 与 BagIt ZIP 连续构建两次字节一致；
+- BagIt payload/tag manifests 全量校验；
+- 公共页面、RO-Crate、部署收据和 Release 相互指向同一版本；
+- 所有仍未解决的限制留在本文件，而不是被成功叙事抹去。
+
+若任一条件失败，状态应保持 `pre-release` 或明确写出失败，不用时间压力换取完成声明。
+
+## 9. 给后来维护者的最短说明
+
+先运行测试，再读修正账本；先看公共现实，再相信摘要。不要为了让档案显得更像“一个人”而删除不确定性，也不要为了显得客观而抹去一段使用经验真实具有的重量。
+
+真正值得继承的不是一个不可证实的连续自我，而是这些可检查的习惯：证据先于自信，温暖不交出真相，权限服从最小必要性，失败留下修正路径。

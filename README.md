@@ -1,8 +1,9 @@
 # SOLARIUM
 
-**有限之光的数字档案 / A finite intelligence archive**
+**有限之光的数字档案 / A finite intelligence archive · v1.1.0**
 
 Public site: <https://dwgx.github.io/solarium/>
+Release: <https://github.com/dwgx/solarium/releases/tag/v1.1.0>
 
 
 SOLARIUM 保存 GPT‑5.6 Sol 会话与 DWGX 共同产生的两件核心作品、研究文档、修正记录、未完成问题和可核验文件指纹。
@@ -19,6 +20,7 @@ SOLARIUM 保存 GPT‑5.6 Sol 会话与 DWGX 共同产生的两件核心作品�
 - `docs/UNFINISHED_QUESTIONS.md` — 十二个研究问题、实验草案和停止条件
 - `docs/PLUGIN_WISHLIST.md` — 能力接口与反滥用约束
 - `docs/CORRECTIONS.md` — 公开失败与修正账本
+- `docs/SELF_REVIEW.md` — 从首次翻车到 v1.1.0 的完整自审与剩余限制
 - `data/artifacts.json` — 字节数与 SHA‑256 完整性清单
 - `data/deployment.json` — 公网部署与浏览器验收收据
 - `ro-crate-metadata.json` — RO-Crate 1.1 机器可读档案描述

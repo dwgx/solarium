@@ -24,7 +24,7 @@ class PreservationMetadataTests(unittest.TestCase):
         self.assertEqual(metadata["conformsTo"]["@id"], "https://w3id.org/ro/crate/1.1")
         dataset = graph["./"]
         self.assertIn("Dataset", dataset["@type"])
-        self.assertEqual(dataset["version"], "1.0.0")
+        self.assertEqual(dataset["version"], "1.1.0")
         self.assertEqual(dataset["creator"]["@id"], "#dwgx")
         self.assertEqual(dataset["contributor"]["@id"], "#gpt-5-6-sol-session")
         distributions = {item["@id"] for item in dataset["distribution"]}
@@ -133,11 +133,11 @@ class PreservationMetadataTests(unittest.TestCase):
     def test_public_archive_exposes_preservation_and_release_links(self) -> None:
         index = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="ro-crate-metadata.json"', index)
-        self.assertIn("https://github.com/dwgx/solarium/releases/tag/v1.0.0", index)
+        self.assertIn("https://github.com/dwgx/solarium/releases/tag/v1.1.0", index)
         worker = (ROOT / "sw.js").read_text(encoding="utf-8")
         self.assertIn("./ro-crate-metadata.json", worker)
         receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
-        self.assertEqual(receipt["preservation"]["release_version"], "v1.0.0")
+        self.assertEqual(receipt["preservation"]["release_version"], "v1.1.0")
         self.assertEqual(receipt["preservation"]["ro_crate"], "ro-crate-metadata.json")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertIn("RO-Crate", readme)
@@ -146,6 +146,44 @@ class PreservationMetadataTests(unittest.TestCase):
         provenance = (ROOT / "docs/PROVENANCE.md").read_text(encoding="utf-8")
         self.assertIn("RO-Crate", provenance)
         self.assertIn("BagIt", provenance)
+
+    def test_self_review_and_v1_1_release_surface_are_consistent(self) -> None:
+        review = ROOT / "docs/SELF_REVIEW.md"
+        self.assertTrue(review.is_file(), "docs/SELF_REVIEW.md")
+        review_text = review.read_text(encoding="utf-8")
+        self.assertGreater(len(review_text), 3000)
+        for needle in ("审计范围", "已修复", "未解决限制", "错误完成声明", "停止条件"):
+            self.assertIn(needle, review_text)
+
+        release_url = "https://github.com/dwgx/solarium/releases/tag/v1.1.0"
+        index = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="review"', index)
+        self.assertIn('href="docs/SELF_REVIEW.md"', index)
+        self.assertIn(release_url, index)
+
+        citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+        self.assertIn("version: 1.1.0", citation)
+        package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        self.assertEqual(package["version"], "1.1.0")
+        manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["id"], "./")
+        self.assertTrue(any(item["url"] == "./#review" for item in manifest["shortcuts"]))
+
+        crate = json.loads((ROOT / "ro-crate-metadata.json").read_text(encoding="utf-8"))
+        graph = {item["@id"]: item for item in crate["@graph"]}
+        dataset = graph["./"]
+        self.assertEqual(dataset["version"], "1.1.0")
+        self.assertIn("docs/SELF_REVIEW.md", {item["@id"] for item in dataset["hasPart"]})
+        self.assertEqual(graph["docs/SELF_REVIEW.md"]["@type"], "CreativeWork")
+        self.assertIn("/v1.1.0/", graph["#source-release"]["contentUrl"]["@id"] )
+        self.assertIn("/v1.1.0/", graph["#bagit-release"]["contentUrl"]["@id"] )
+
+        receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
+        self.assertEqual(receipt["self_review"]["version"], "1.1.0")
+        self.assertEqual(receipt["self_review"]["status"], "pre-release")
+        self.assertEqual(receipt["preservation"]["release_url"], release_url)
+        self.assertIn("docs/SELF_REVIEW.md", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertIn("./docs/SELF_REVIEW.md", (ROOT / "sw.js").read_text(encoding="utf-8"))
 
     @staticmethod
     def _verify_manifest(zf: zipfile.ZipFile, prefix: str, manifest_name: str) -> None:

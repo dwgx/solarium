@@ -27,5 +27,23 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
+  ],
+  "id": "./",
+  "shortcuts": [
+    {
+      "name": "有限之光",
+      "short_name": "有限之光",
+      "url": "./artifacts/finite-light.html"
+    },
+    {
+      "name": "行为观测站",
+      "short_name": "观测站",
+      "url": "./artifacts/model-behavior-observatory.html"
+    },
+    {
+      "name": "自审账本",
+      "short_name": "自审",
+      "url": "./#review"
+    }
   ]
 }

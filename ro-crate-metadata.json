@@ -22,7 +22,7 @@
       "description": "A public, inspectable archive of two GPT-5.6 Sol-era works, model-behavior research, reflective writing, corrections, provenance and preservation metadata.",
       "datePublished": "2026-12-01",
       "dateModified": "2026-12-01",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "url": {
         "@id": "https://dwgx.github.io/solarium/"
       },
@@ -93,6 +93,9 @@
         },
         {
           "@id": "CITATION.cff"
+        },
+        {
+          "@id": "docs/SELF_REVIEW.md"
         }
       ],
       "distribution": [
@@ -218,6 +221,12 @@
       "name": "Corrections Ledger"
     },
     {
+      "@id": "docs/SELF_REVIEW.md",
+      "@type": "CreativeWork",
+      "encodingFormat": "text/markdown",
+      "name": "SOLARIUM Self-Review and Hardening Ledger"
+    },
+    {
       "@id": "CITATION.cff",
       "@type": "CreativeWork",
       "encodingFormat": "text/yaml",
@@ -238,19 +247,19 @@
     {
       "@id": "#source-release",
       "@type": "DataDownload",
-      "name": "SOLARIUM source archive v1.0.0",
+      "name": "SOLARIUM source archive v1.1.0",
       "encodingFormat": "application/zip",
       "contentUrl": {
-        "@id": "https://github.com/dwgx/solarium/releases/download/v1.0.0/SOLARIUM-Archive-Source.zip"
+        "@id": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SOLARIUM-Archive-Source.zip"
       }
     },
     {
       "@id": "#bagit-release",
       "@type": "DataDownload",
-      "name": "SOLARIUM BagIt 1.0 preservation package v1.0.0",
+      "name": "SOLARIUM BagIt 1.0 preservation package v1.1.0",
       "encodingFormat": "application/zip",
       "contentUrl": {
-        "@id": "https://github.com/dwgx/solarium/releases/download/v1.0.0/SOLARIUM-BagIt.zip"
+        "@id": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SOLARIUM-BagIt.zip"
       },
       "conformsTo": {
         "@id": "https://www.rfc-editor.org/rfc/rfc8493"
