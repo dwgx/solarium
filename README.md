@@ -92,7 +92,7 @@ python tools/bootstrap.py
 python tools/verify.py
 ```
 
-`bootstrap.py` 会在仓库内创建 `.venv`，使用该解释器安装锁定的 Python 依赖，执行 `npm ci`，并安装匹配版本的 Playwright Chromium。`verify.py` 只使用这个环境，依次运行 Node/Python 测试、浏览器与离线测试、RO-Crate 生成结果新鲜度检查、CFF 1.2.0 验证，以及带明确例外说明的 RO-Crate 1.3 REQUIRED + RECOMMENDED 验证；缺少 `.venv` 时它会停止并提示先运行 bootstrap，而不会临时写入全局环境。
+`bootstrap.py` 会在仓库内创建 `.venv`，使用该解释器安装锁定的 Python 依赖，执行 `npm ci`，并分别为 Python Playwright 与 Node Playwright 安装各自匹配的 Chromium revision。`verify.py` 只使用这个环境，依次运行 Node/Python 测试、浏览器与离线测试、RO-Crate 生成结果新鲜度检查、CFF 1.2.0 验证，以及带明确例外说明的 RO-Crate 1.3 REQUIRED + RECOMMENDED 验证；缺少 `.venv` 时它会停止并提示先运行 bootstrap，而不会临时写入全局环境。
 
 锁定依赖分别记录在 `requirements-dev.txt` 与 `requirements-metadata.txt`；CI 通过 `npm ci` 和这两份文件重建环境。元数据与发布状态也可以单独检查：
 

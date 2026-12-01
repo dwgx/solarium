@@ -262,3 +262,9 @@ v1.2.1 仍遵循 `candidate → released_observed → released_evidence`，但 `
 5. 上述观察由 schema 2 证据导入，随后再以既存 evidence commit 完成无自指封印。
 
 当前候选基线是 `ddd2e127a4fd26da9b3d4f4d962e8cccad9f2069`。未来 merge commit、Release ID、attestation、资产 digest、工作流、Pages 和 Software Heritage 结果保持空值，直到外部系统真实产生。
+
+### 12.4 干净环境暴露的双 Playwright 缺口
+
+第一次 v1.2.1 完整验证在 Node accessibility 测试中失败。Python 与 Node 依赖都声明 Playwright 1.65.1，但其驱动包分别寻找 Chromium revision 1254 与 1255；旧 bootstrap 只运行 Python 安装器。此前成功依赖机器上残留的 Node 浏览器缓存，不满足可复现环境要求。
+
+`tools/bootstrap.py` 现在同时运行 Python 和 Node Playwright 安装器，且测试固定二者顺序。清理缓存后重新 bootstrap，71 个 Python 测试、7 个 Node 单元测试、axe、离线、Python e2e、CFF 与 RO-Crate 验证全部通过。这个失败被保留，因为它说明“依赖版本一致”仍不足以证明跨语言运行资产一致。
