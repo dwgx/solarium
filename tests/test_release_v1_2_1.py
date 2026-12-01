@@ -13,7 +13,7 @@ RELEASE_URL = f"https://github.com/dwgx/solarium/releases/tag/{TAG}"
 V120 = "v1.2.0"
 
 
-class ImmutableReleaseCandidateTests(unittest.TestCase):
+class ImmutableReleaseObservedTests(unittest.TestCase):
     def test_current_version_surfaces_are_v1_2_1(self) -> None:
         package = json.loads((ROOT / "package.json").read_text(encoding="utf-8-sig"))
         lock = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8-sig"))
@@ -36,43 +36,62 @@ class ImmutableReleaseCandidateTests(unittest.TestCase):
         self.assertIn(f'"softwareVersion": "{VERSION}"', index)
         self.assertIn(RELEASE_URL, index)
         self.assertIn(f"v{VERSION}", readme)
+        self.assertNotIn("v1.2.1 candidate", readme)
+        self.assertIn(f"Release: <{RELEASE_URL}>", readme)
+        self.assertNotIn("发布后可用", index)
+        self.assertNotIn("当前页面仍是候选态", index)
+        self.assertIn("released_observed", index)
 
-    def test_schema_4_records_repo_control_and_preserves_v1_2_history(self) -> None:
+    def test_schema_4_records_immutable_release_and_preserves_v1_2_history(self) -> None:
         receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
         self.assertEqual(receipt["schema"], 4)
         control = receipt["repository_controls"]["release_immutability"]
         self.assertTrue(control["enabled"])
         self.assertFalse(control["enforced_by_owner"])
         self.assertEqual(control["api_version"], "2026-03-10")
-        self.assertTrue(control["future_releases_only"])
         history = receipt["releases"][V120]
-        self.assertEqual(history["status"], "released")
         self.assertEqual(history["release_commit"], "7279f379deae2759cdb91b02bc5b9490586bbf5e")
         self.assertFalse(history["github_release"]["immutable"])
         self.assertFalse(history["github_release"]["attestation_verified"])
-        self.assertIn("no attestations", history["github_release"]["verification_error"])
+
         current = receipt["current_main"]
         self.assertEqual(current["version"], VERSION)
         self.assertEqual(current["release_tag"], TAG)
-        self.assertEqual(current["state"], "candidate")
-        self.assertIsNone(current["observed_commit"])
+        self.assertEqual(current["state"], "released_observed")
+        self.assertEqual(current["observed_commit"], "300007aa6ab7d4e861064908c465e6c7e4034ab4")
         self.assertIsNone(current["evidence_commit"])
-        candidate = receipt["releases"][TAG]
-        self.assertEqual(candidate["status"], "candidate")
-        self.assertEqual(candidate["release_url"], RELEASE_URL)
-        self.assertEqual(candidate["required_integrity"], {"immutable_release": True, "release_attestation": True})
-        self.assertIsNone(candidate["github_release"]["immutable"])
-        self.assertIsNone(candidate["github_release"]["attestation_verified"])
+
+        release = receipt["releases"][TAG]
+        self.assertEqual(release["status"], "released")
+        self.assertEqual(release["release_commit"], current["observed_commit"])
+        self.assertEqual(release["release_url"], RELEASE_URL)
+        self.assertEqual(len(release["assets"]), 3)
+        self.assertTrue(all(item["public_download_verified"] for item in release["assets"]))
+        self.assertTrue(release["github_release"]["immutable"])
+        self.assertTrue(release["github_release"]["attestation_verified"])
+        self.assertEqual(release["github_release"]["release_id"], 465144849)
+        self.assertEqual(release["github_release"]["attested_commit"], release["release_commit"])
+        self.assertEqual(release["software_heritage_follow_up"]["status"], "succeeded")
+        self.assertEqual(release["software_heritage_follow_up"]["request_id"], 2713091)
+        self.assertEqual(
+            release["software_heritage_follow_up"]["snapshot_swhid"],
+            "swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c",
+        )
+        self.assertEqual(
+            release["software_heritage_follow_up"]["verified_main_revision"],
+            release["release_commit"],
+        )
+
         status = release_evidence.release_status(ROOT)
         self.assertFalse(status["complete"])
-        for missing in ("release_observation", "immutable_release", "release_attestation", "sealed_evidence_commit"):
-            self.assertIn(missing, status["missing"])
+        self.assertEqual(status["state"], "released_observed")
+        self.assertEqual(status["missing"], ["sealed_evidence_commit"])
+
         provenance = (ROOT / "docs/PROVENANCE.md").read_text(encoding="utf-8")
         self.assertIn("v1.2.0 仍按其真实历史标记", provenance)
-        self.assertIn("当前候选以 GitHub Release `v1.2.1` 为目标", provenance)
-        self.assertIn("尚不存在的 v1.2.1 下载链接", provenance)
-        self.assertNotIn("当前候选以 GitHub Release `v1.2.0` 为目标", provenance)
-        self.assertNotIn("尚不存在的 v1.2.0 下载链接", provenance)
+        self.assertIn("v1.2.1 已按", provenance)
+        self.assertIn("immutable: true", provenance)
+        self.assertIn("gh release verify v1.2.1", provenance)
 
     def test_human_process_requires_draft_publish_and_attestation(self) -> None:
         process = (ROOT / "docs/RELEASE_PROCESS.md").read_text(encoding="utf-8")

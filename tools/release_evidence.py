@@ -185,8 +185,21 @@ def _validate_swh(value: Any) -> None:
     if not isinstance(value, dict):
         raise ValueError("software_heritage_follow_up must record an actual result")
     status = value.get("status")
-    if status not in {"succeeded", "failed", "rate_limited"}:
-        raise ValueError("software_heritage_follow_up status must be succeeded, failed, or rate_limited")
+    if status not in {"succeeded", "failed", "rate_limited", "pending"}:
+        raise ValueError("software_heritage_follow_up status must be succeeded, failed, rate_limited, or pending")
+    if status == "pending":
+        request_id = value.get("request_id")
+        expected_url = f"https://archive.softwareheritage.org/api/1/origin/save/{request_id}/"
+        if not isinstance(request_id, int) or request_id <= 0:
+            raise ValueError("pending Software Heritage request_id must be a positive integer")
+        if value.get("request_url") != expected_url:
+            raise ValueError("pending Software Heritage request_url does not match request_id")
+        if value.get("save_request_status") != "accepted":
+            raise ValueError("pending Software Heritage request must be accepted")
+        if value.get("save_task_status") not in {"pending", "scheduled"}:
+            raise ValueError("pending Software Heritage save_task_status must be pending or scheduled")
+        if value.get("snapshot_swhid") is not None or value.get("snapshot_url") is not None:
+            raise ValueError("pending Software Heritage request must not invent a snapshot")
     if status == "succeeded":
         raw_swhid = value.get("snapshot_swhid")
         if not isinstance(raw_swhid, str) or not SWHID.fullmatch(raw_swhid):
@@ -338,6 +351,12 @@ def apply_observation(root: Path, observation: dict[str, Any]) -> dict[str, Any]
             "working_branch": "main",
             "observed_commit": observation["release_commit"],
             "evidence_commit": None,
+            "note": (
+                "Public release evidence was independently observed for commit "
+                f"{observation['release_commit']}; immutable release, attestation, public "
+                "downloads, Pages, browser checks, and preservation follow-up are recorded. "
+                "Evidence commit sealing is still pending."
+            ),
         }
     )
     receipt_bytes = _json_bytes(updated)

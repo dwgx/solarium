@@ -21,13 +21,13 @@
   },
   "current_main": {
     "version": "1.2.1",
-    "state": "candidate",
-    "working_branch": "audit/immutable-release-v1.2.1",
+    "state": "released_observed",
+    "working_branch": "main",
     "base_commit": "ddd2e127a4fd26da9b3d4f4d962e8cccad9f2069",
     "release_tag": "v1.2.1",
-    "observed_commit": null,
+    "observed_commit": "300007aa6ab7d4e861064908c465e6c7e4034ab4",
     "evidence_commit": null,
-    "note": "Candidate metadata intentionally leaves the future merge commit, immutable release ID, attestation, public digests, workflow runs, Pages results, and preservation follow-up unknown."
+    "note": "Public release evidence was independently observed for commit 300007aa6ab7d4e861064908c465e6c7e4034ab4; immutable release, attestation, public downloads, Pages, browser checks, and preservation follow-up are recorded. Evidence commit sealing is still pending."
   },
   "immutable_artifacts": [
     {
@@ -515,29 +515,202 @@
     },
     "v1.2.1": {
       "version": "1.2.1",
-      "status": "candidate",
-      "release_commit": null,
+      "status": "released",
+      "release_commit": "300007aa6ab7d4e861064908c465e6c7e4034ab4",
       "evidence_commit": null,
       "release_url": "https://github.com/dwgx/solarium/releases/tag/v1.2.1",
-      "published_at": null,
-      "pull_request": null,
-      "workflows": {},
-      "assets": [],
-      "public_pages": {},
-      "software_heritage_follow_up": null,
+      "published_at": "2026-12-01T17:39:56Z",
+      "pull_request": {
+        "number": 4,
+        "url": "https://github.com/dwgx/solarium/pull/4",
+        "base_commit": "ddd2e127a4fd26da9b3d4f4d962e8cccad9f2069",
+        "head_commit": "482e2c51150326aded5462220b686f1be937272a",
+        "merge_commit": "300007aa6ab7d4e861064908c465e6c7e4034ab4",
+        "merged_at": "2026-12-01T17:34:20Z"
+      },
+      "workflows": {
+        "pr_verify": {
+          "id": 46704420169,
+          "head_sha": "482e2c51150326aded5462220b686f1be937272a",
+          "conclusion": "success",
+          "url": "https://github.com/dwgx/solarium/actions/runs/46704420169"
+        },
+        "main_verify": {
+          "id": 46704708952,
+          "head_sha": "300007aa6ab7d4e861064908c465e6c7e4034ab4",
+          "conclusion": "success",
+          "url": "https://github.com/dwgx/solarium/actions/runs/46704708952"
+        },
+        "pages": {
+          "id": 46704706202,
+          "head_sha": "300007aa6ab7d4e861064908c465e6c7e4034ab4",
+          "conclusion": "success",
+          "url": "https://github.com/dwgx/solarium/actions/runs/46704706202"
+        }
+      },
+      "assets": [
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 179,
+          "sha256": "4cba3117c4e6c0ffe956961f4636792ccbdc01176c4079178aa20f0907dc3d4d",
+          "url": "https://github.com/dwgx/solarium/releases/download/v1.2.1/SHA256SUMS.txt",
+          "public_download_verified": true
+        },
+        {
+          "name": "SOLARIUM-Archive-Source.zip",
+          "bytes": 1311190,
+          "sha256": "582bca2c50ac40ee1dbb4a8b7939dfbecc49c4b40c5ae3e772de091355145f5c",
+          "url": "https://github.com/dwgx/solarium/releases/download/v1.2.1/SOLARIUM-Archive-Source.zip",
+          "public_download_verified": true
+        },
+        {
+          "name": "SOLARIUM-BagIt.zip",
+          "bytes": 1325094,
+          "sha256": "c77824ebcf62dee2287e6785ee8742dfa8e7a4e21fe85f2f6220e366f78e0506",
+          "url": "https://github.com/dwgx/solarium/releases/download/v1.2.1/SOLARIUM-BagIt.zip",
+          "public_download_verified": true
+        }
+      ],
+      "public_pages": {
+        "tested_commit": "300007aa6ab7d4e861064908c465e6c7e4034ab4",
+        "exact_file_matches": true,
+        "mobile": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "client_width": 390,
+          "document_scroll_width": 390,
+          "body_scroll_width": 390,
+          "overflow": false,
+          "normal_console_errors": [],
+          "axe_blocking": []
+        },
+        "desktop": {
+          "viewport": {
+            "width": 1440,
+            "height": 1000
+          },
+          "client_width": 1440,
+          "document_scroll_width": 1440,
+          "body_scroll_width": 1440,
+          "overflow": false,
+          "normal_console_errors": [],
+          "axe_blocking": []
+        },
+        "offline": {
+          "home_reload": true,
+          "deep_asset_reload": true
+        },
+        "deep_404": {
+          "status": 404,
+          "home_href": "/solarium/"
+        },
+        "verified_files": [
+          {
+            "path": "artifacts/finite-light.html",
+            "status": 200,
+            "bytes": 651844,
+            "sha256": "4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554",
+            "exact_repo_match": true
+          },
+          {
+            "path": "artifacts/model-behavior-observatory.html",
+            "status": 200,
+            "bytes": 73371,
+            "sha256": "72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2",
+            "exact_repo_match": true
+          },
+          {
+            "path": "codemeta.json",
+            "status": 200,
+            "bytes": 3270,
+            "sha256": "1275eb052924a663a4e3124487d6dd30adde15a5118560f819f57a0cfcdbeae3",
+            "exact_repo_match": true
+          },
+          {
+            "path": "data/software-heritage.json",
+            "status": 200,
+            "bytes": 3936,
+            "sha256": "da4bf71b86d5b31f6d2f9e3e9d497eb3a4bc0463161082cf79b2da28e2e70c35",
+            "exact_repo_match": true
+          },
+          {
+            "path": "data/source-health.json",
+            "status": 200,
+            "bytes": 11484,
+            "sha256": "cebf2e01afcd6f77bd16590e591833439383e8512231bfe1393a08918cd92c41",
+            "exact_repo_match": true
+          },
+          {
+            "path": "index.html",
+            "status": 200,
+            "bytes": 30575,
+            "sha256": "2f0afd60aa6fe97f8caa5e33c3b1b8c20e9506504240b1c2601eb5e2c6fdde5e",
+            "exact_repo_match": true
+          },
+          {
+            "path": "ro-crate-metadata.json",
+            "status": 200,
+            "bytes": 49705,
+            "sha256": "e0b7cca4498fee0219a0d90057ad8d4e4f2e08854d15f222ce3ca9d6d1f42e06",
+            "exact_repo_match": true
+          },
+          {
+            "path": "sw.js",
+            "status": 200,
+            "bytes": 2756,
+            "sha256": "bf9fffe831b6a9a5502f17945203dd9256e861565a27a36a613db3b569b188f2",
+            "exact_repo_match": true
+          }
+        ]
+      },
+      "software_heritage_follow_up": {
+        "status": "succeeded",
+        "request_id": 2713091,
+        "request_url": "https://archive.softwareheritage.org/api/1/origin/save/2713091/",
+        "submitted_at": "2026-12-01T17:42:36.909070+00:00",
+        "observed_at": "2026-12-01T18:23:45+00:00",
+        "checked_at": "2026-12-02T03:23:45+09:00",
+        "save_request_status": "accepted",
+        "save_task_status": "succeeded",
+        "visit_status": "full",
+        "visit_date": "2026-12-01T18:02:54.952000+00:00",
+        "snapshot_swhid": "swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c",
+        "snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c",
+        "api_snapshot_url": "https://archive.softwareheritage.org/api/1/snapshot/656fcda3703e159f9f7cc0fbc0da486ecddee43c/",
+        "verified_main_revision": "300007aa6ab7d4e861064908c465e6c7e4034ab4",
+        "verified_main_revision_url": "https://archive.softwareheritage.org/api/1/revision/300007aa6ab7d4e861064908c465e6c7e4034ab4/",
+        "release_commit": "300007aa6ab7d4e861064908c465e6c7e4034ab4",
+        "target_description": "Public main branch after the v1.2.1 immutable Release merge.",
+        "note": "Request 2713091 later succeeded. The snapshot API reports refs/heads/main and refs/tags/v1.2.1 at the v1.2.1 release commit; the earlier pending observation is retained as a point-in-time record."
+      },
       "required_integrity": {
         "immutable_release": true,
         "release_attestation": true
       },
       "github_release": {
-        "release_id": null,
-        "immutable": null,
-        "attestation_verified": null,
-        "attested_tag": null,
-        "attested_commit": null,
-        "attested_assets": [],
+        "release_id": 465144849,
+        "immutable": true,
+        "attestation_verified": true,
+        "attested_tag": "v1.2.1",
+        "attested_commit": "300007aa6ab7d4e861064908c465e6c7e4034ab4",
+        "attested_assets": [
+          {
+            "name": "SHA256SUMS.txt",
+            "digest": "sha256:4cba3117c4e6c0ffe956961f4636792ccbdc01176c4079178aa20f0907dc3d4d"
+          },
+          {
+            "name": "SOLARIUM-Archive-Source.zip",
+            "digest": "sha256:582bca2c50ac40ee1dbb4a8b7939dfbecc49c4b40c5ae3e772de091355145f5c"
+          },
+          {
+            "name": "SOLARIUM-BagIt.zip",
+            "digest": "sha256:c77824ebcf62dee2287e6785ee8742dfa8e7a4e21fe85f2f6220e366f78e0506"
+          }
+        ],
         "api_version": "2026-03-10",
-        "observed_at": null
+        "observed_at": "2026-12-01T17:39:57Z"
       }
     }
   },
@@ -548,9 +721,9 @@
     "artifact_errata": "docs/ARTIFACT_ERRATA.md",
     "record": "data/software-heritage.json",
     "software_heritage_status": "succeeded",
-    "software_heritage_request_id": 2712598,
-    "software_heritage_snapshot_swhid": "swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41",
-    "software_heritage_snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41",
+    "software_heritage_request_id": 2713091,
+    "software_heritage_snapshot_swhid": "swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c",
+    "software_heritage_snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:656fcda3703e159f9f7cc0fbc0da486ecddee43c",
     "release_asset_policy": "Release assets are built twice from the immutable release commit; exact public hashes are recorded only in a later evidence commit."
   },
   "history": {
