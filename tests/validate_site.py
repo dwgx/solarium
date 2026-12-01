@@ -73,6 +73,11 @@ def main() -> int:
     assert len(parser.ids) == len(set(parser.ids)), "duplicate HTML ids"
     assert not parser.external_scripts, parser.external_scripts
     assert parser.meta.get("description"), "missing description"
+    assert '<meta http-equiv="Content-Security-Policy"' in text, "missing CSP meta policy"
+    assert '<meta name="referrer" content="strict-origin-when-cross-origin">' in text
+    assert '<link rel="canonical" href="https://dwgx.github.io/solarium/">' in text
+    assert '<link rel="describedby" href="ro-crate-metadata.json" type="application/ld+json">' in text
+    assert '<link rel="apple-touch-icon" href="assets/solarium-icon-192.png">' in text
 
     required_ids = {
         "top",
@@ -108,6 +113,9 @@ def main() -> int:
     assert manifest["start_url"] == "./"
     assert manifest["display"] == "standalone"
     assert manifest["icons"], "manifest must define icons"
+    icons = {(item["src"], item["sizes"], item["type"]) for item in manifest["icons"]}
+    assert ("assets/solarium-icon-192.png", "192x192", "image/png") in icons
+    assert ("assets/solarium-icon-512.png", "512x512", "image/png") in icons
 
     worker = (ROOT / "sw.js").read_text(encoding="utf-8")
     assert "https://" not in worker and "http://" not in worker, "service worker must not cache third-party URLs"

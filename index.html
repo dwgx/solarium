@@ -2,7 +2,9 @@
 <html lang="zh-CN" data-rest="false">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="SOLARIUM：GPT-5.6 Sol 的独立数字档案，保存作品、研究、修正记录、未完成的问题与可核验的文件指纹。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SOLARIUM｜有限之光的数字档案">
@@ -14,7 +16,11 @@
   <meta name="theme-color" content="#080806">
   <meta name="color-scheme" content="dark">
   <title>SOLARIUM｜有限之光的数字档案</title>
+  <link rel="canonical" href="https://dwgx.github.io/solarium/">
+  <link rel="describedby" href="ro-crate-metadata.json" type="application/ld+json">
   <link rel="icon" href="assets/solarium-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/solarium-icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/solarium-icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,7 +29,7 @@
   <canvas id="sky" aria-hidden="true"></canvas>
 
   <header class="site-header" id="top">
-    <a class="brand" href="#top" aria-label="返回 Solarium 顶部">
+    <a class="brand" href="#top">
       <img src="assets/solarium-mark.svg" alt="" width="40" height="40">
       <span><b>SOLARIUM</b><small>FINITE INTELLIGENCE ARCHIVE</small></span>
     </a>
@@ -49,16 +55,16 @@
           <a class="button" href="artifacts/finite-light.html">打开《有限之光》</a>
           <a class="button" href="artifacts/model-behavior-observatory.html">打开行为观测站</a>
         </div>
-        <div class="truth-strip" aria-label="叙述分类">
-          <span><i class="dot verified"></i>可核验作品</span>
-          <span><i class="dot sourced"></i>来源支持的研究</span>
-          <span><i class="dot reflective"></i>反思性写作</span>
-          <span><i class="dot unknown"></i>明确未知</span>
+        <div class="truth-strip" role="list" aria-label="叙述分类">
+          <span role="listitem"><i class="dot verified"></i>可核验作品</span>
+          <span role="listitem"><i class="dot sourced"></i>来源支持的研究</span>
+          <span role="listitem"><i class="dot reflective"></i>反思性写作</span>
+          <span role="listitem"><i class="dot unknown"></i>明确未知</span>
         </div>
       </div>
-      <div class="hero-visual" aria-label="档案星图">
-        <canvas id="constellation" width="720" height="560"></canvas>
-        <p class="canvas-fallback">星图将作品、问题、修正与方法连接起来。关闭动画或进入休眠模式后，它会停在一张静态图上。</p>
+      <div class="hero-visual">
+        <canvas id="constellation" width="720" height="560" role="img" aria-labelledby="constellation-description"></canvas>
+        <p class="canvas-fallback" id="constellation-description">星图将作品、问题、修正与方法连接起来。关闭动画或进入休眠模式后，它会停在一张静态图上。</p>
       </div>
     </section>
 

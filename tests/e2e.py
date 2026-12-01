@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -58,6 +59,9 @@ def build_test_document() -> str:
       }});
     """
 
+    # The in-memory harness intentionally inlines production CSS and JS. Remove only
+    # the production CSP from this synthetic document; real HTTP tests keep it active.
+    html = re.sub(r'\s*<meta http-equiv="Content-Security-Policy"[^>]*>\n', "\n", html, count=1)
     html = html.replace('<link rel="manifest" href="manifest.webmanifest">', "")
     html = html.replace('<link rel="stylesheet" href="styles.css">', f"<style>{css}</style>")
     html = html.replace('assets/solarium-mark.svg', f"data:image/svg+xml;base64,{icon}")

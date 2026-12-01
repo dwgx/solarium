@@ -7,6 +7,8 @@ const CORE = [
   './src/core.js',
   './manifest.webmanifest',
   './assets/solarium-mark.svg',
+  './assets/solarium-icon-192.png',
+  './assets/solarium-icon-512.png',
   './data/artifacts.json',
   './data/deployment.json',
   './ro-crate-metadata.json',
