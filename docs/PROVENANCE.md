@@ -111,4 +111,4 @@ python tools/package_archive.py
 
 从 v1.0.0 保存层开始的完整审计保存在 [`SELF_REVIEW.md`](SELF_REVIEW.md)。它记录本地链接、CFF、RO-Crate、无障碍、PWA、Service Worker、CI 和发布验证的发现与剩余限制。
 
-在远端工作流和 Release 真正成功之前，`data/deployment.json` 将该版本标记为 `pre-release`；不得依据目标 URL 存在于源码中就提前声称发布完成。
+远端工作流与 Release 已成功，`data/deployment.json` 现将该版本标记为 `released`，并保存 PR、CI、Pages、Release、公共文件哈希与浏览器结果。证据提交晚于 tag，以避免自引用改变 Release 资产哈希。

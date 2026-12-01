@@ -31,7 +31,13 @@ class PreservationMetadataTests(unittest.TestCase):
         self.assertEqual(dataset["creator"]["@id"], "#dwgx")
         self.assertEqual(dataset["contributor"]["@id"], "#gpt-5-6-sol-session")
         distributions = {item["@id"] for item in dataset["distribution"]}
-        self.assertEqual(distributions, {"#source-release", "#bagit-release"})
+        self.assertEqual(distributions, {"#source-release", "#bagit-release", "#checksums-release"})
+        self.assertEqual(graph["#source-release"]["identifier"], "sha256:2d19885e71d6c3b691aaedd8778aa5d878eba3e5ed6eab4a74a09a2b299958fa")
+        self.assertEqual(graph["#source-release"]["contentSize"], "882353")
+        self.assertEqual(graph["#bagit-release"]["identifier"], "sha256:68b0f3342ab810d6a7a91db53635fe30242752d23e8ed561bb7ef96ea862354d")
+        self.assertEqual(graph["#bagit-release"]["contentSize"], "893316")
+        self.assertEqual(graph["#checksums-release"]["identifier"], "sha256:16f0e9b181316ba4a53dbaded0042030c8492cb13f69e0209ded1baf9e9ba924")
+        self.assertEqual(graph["#checksums-release"]["contentSize"], "179")
         self.assertEqual(
             graph["#bagit-release"]["conformsTo"]["@id"],
             "https://www.rfc-editor.org/rfc/rfc8493",
@@ -198,9 +204,34 @@ class PreservationMetadataTests(unittest.TestCase):
         self.assertIn("/v1.1.0/", graph["#bagit-release"]["contentUrl"]["@id"] )
 
         receipt = json.loads((ROOT / "data/deployment.json").read_text(encoding="utf-8"))
+        self.assertEqual(receipt["schema"], 2)
         self.assertEqual(receipt["self_review"]["version"], "1.1.0")
-        self.assertEqual(receipt["self_review"]["status"], "pre-release")
+        self.assertEqual(receipt["self_review"]["status"], "released")
+        self.assertEqual(receipt["self_review"]["release_commit"], "ebd29a4f48193b8438c8f5da02aeb770f20575ee")
         self.assertEqual(receipt["preservation"]["release_url"], release_url)
+        workflows = receipt["v1_1_release"]["workflows"]
+        self.assertEqual(workflows["main_verify"]["id"], 46592854625)
+        self.assertEqual(workflows["pages"]["id"], 46592852671)
+        self.assertEqual(workflows["main_verify"]["conclusion"], "success")
+        self.assertEqual(workflows["pages"]["conclusion"], "success")
+        release = receipt["v1_1_release"]["release"]
+        self.assertEqual(release["tag"], "v1.1.0")
+        self.assertEqual(release["target_commit"], "ebd29a4f48193b8438c8f5da02aeb770f20575ee")
+        assets = {item["name"]: item for item in release["assets"]}
+        self.assertEqual(assets["SOLARIUM-Archive-Source.zip"]["sha256"], "2d19885e71d6c3b691aaedd8778aa5d878eba3e5ed6eab4a74a09a2b299958fa")
+        self.assertEqual(assets["SOLARIUM-BagIt.zip"]["sha256"], "68b0f3342ab810d6a7a91db53635fe30242752d23e8ed561bb7ef96ea862354d")
+        self.assertEqual(assets["SHA256SUMS.txt"]["sha256"], "16f0e9b181316ba4a53dbaded0042030c8492cb13f69e0209ded1baf9e9ba924")
+        self.assertTrue(all(item["public_download_verified"] for item in assets.values()))
+        public = receipt["v1_1_release"]["public_pages"]
+        self.assertTrue(public["exact_file_matches"])
+        self.assertFalse(public["mobile"]["overflow"])
+        self.assertEqual(public["mobile"]["normal_console_errors"], [])
+        self.assertEqual(public["desktop"]["normal_console_errors"], [])
+        self.assertEqual(public["mobile"]["axe_blocking"], [])
+        self.assertEqual(public["desktop"]["axe_blocking"], [])
+        self.assertTrue(public["offline"]["home_reload"] and public["offline"]["self_review_visible"])
+        self.assertEqual(public["deep_404"]["home_href"], "/solarium/")
+        self.assertIn("最终远端验证", review_text)
         self.assertIn("docs/SELF_REVIEW.md", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIn("./docs/SELF_REVIEW.md", (ROOT / "sw.js").read_text(encoding="utf-8"))
 

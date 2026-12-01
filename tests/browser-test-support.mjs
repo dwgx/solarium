@@ -2,29 +2,23 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 
 export async function launchBrowser() {
+  const launchOptions = { headless: true, timeout: 10_000 };
   const requested = process.env.SOLARIUM_BROWSER_EXECUTABLE;
   if (requested) {
     if (!existsSync(requested)) {
       throw new Error(`SOLARIUM_BROWSER_EXECUTABLE does not exist: ${requested}`);
     }
-    return chromium.launch({ headless: true, executablePath: requested });
+    return chromium.launch({ ...launchOptions, executablePath: requested });
   }
 
-  try {
-    return await chromium.launch({ headless: true });
-  } catch (primaryError) {
-    const candidates = process.platform === 'win32' ? [
-      'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-      'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
-      `${process.env.LOCALAPPDATA ?? ''}/Microsoft/Edge/Application/msedge.exe`,
-      'C:/Program Files/Google/Chrome/Application/chrome.exe',
-      'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
-      `${process.env.LOCALAPPDATA ?? ''}/Google/Chrome/Application/chrome.exe`,
-    ] : [];
-    const executablePath = candidates.find((candidate) => candidate && existsSync(candidate));
-    if (!executablePath) throw primaryError;
-    return chromium.launch({ headless: true, executablePath });
+  const bundledExecutable = chromium.executablePath();
+  if (!existsSync(bundledExecutable)) {
+    throw new Error(
+      `Playwright Chromium is not installed: ${bundledExecutable}. ` +
+      'Run `npx playwright install chromium` before browser tests.',
+    );
   }
+  return chromium.launch(launchOptions);
 }
 
 export async function closeServer(server) {

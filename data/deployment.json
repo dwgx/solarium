@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "generated_at": "2026-12-01T14:27:39+09:00",
   "repository": "https://github.com/dwgx/solarium",
   "branch": "main",
@@ -40,7 +40,12 @@
     "correction_present": true,
     "finite_light_title": "GPT-5.6 Sol｜有限之光：诞生、运行与退役档案",
     "observatory_title": "模型时代的失物清单",
-    "errors": []
+    "errors": [],
+    "tested_commit": "ebd29a4f48193b8438c8f5da02aeb770f20575ee",
+    "self_review_present": true,
+    "release_present": true,
+    "axe_blocking": [],
+    "normal_console_errors": []
   },
   "mobile_verification": {
     "viewport": {
@@ -52,7 +57,15 @@
     "overflow": false,
     "menu_visible": true,
     "manifest_rows": 4,
-    "console_errors": []
+    "console_errors": [],
+    "tested_commit": "ebd29a4f48193b8438c8f5da02aeb770f20575ee",
+    "document_scroll_width": 390,
+    "body_scroll_width": 390,
+    "inner_width": 390,
+    "review_visible": true,
+    "release_links": 2,
+    "axe_blocking": [],
+    "normal_console_errors": []
   },
   "verification_notes": [
     "The independent browser content check succeeded.",
@@ -70,14 +83,257 @@
     "ro_crate": "ro-crate-metadata.json",
     "source_asset": "SOLARIUM-Archive-Source.zip",
     "bagit_asset": "SOLARIUM-BagIt.zip",
-    "checksums_asset": "SHA256SUMS.txt"
+    "checksums_asset": "SHA256SUMS.txt",
+    "release_assets": [
+      {
+        "name": "SOLARIUM-Archive-Source.zip",
+        "bytes": 882353,
+        "sha256": "2d19885e71d6c3b691aaedd8778aa5d878eba3e5ed6eab4a74a09a2b299958fa",
+        "url": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SOLARIUM-Archive-Source.zip",
+        "public_download_verified": true
+      },
+      {
+        "name": "SOLARIUM-BagIt.zip",
+        "bytes": 893316,
+        "sha256": "68b0f3342ab810d6a7a91db53635fe30242752d23e8ed561bb7ef96ea862354d",
+        "url": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SOLARIUM-BagIt.zip",
+        "public_download_verified": true
+      },
+      {
+        "name": "SHA256SUMS.txt",
+        "bytes": 179,
+        "sha256": "16f0e9b181316ba4a53dbaded0042030c8492cb13f69e0209ded1baf9e9ba924",
+        "url": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SHA256SUMS.txt",
+        "public_download_verified": true
+      }
+    ]
   },
-  "updated_at": "2026-12-01T15:03:41+09:00",
+  "updated_at": "2026-12-01T15:51:01+09:00",
   "self_review": {
     "version": "1.1.0",
     "document": "docs/SELF_REVIEW.md",
-    "status": "pre-release",
+    "status": "released",
     "base_commit": "6193983eec641c4f6ce40e20895a05931bf036ac",
-    "audit_date": "2026-12-01"
+    "audit_date": "2026-12-01",
+    "release_commit": "ebd29a4f48193b8438c8f5da02aeb770f20575ee",
+    "pull_request": "https://github.com/dwgx/solarium/pull/1",
+    "release_url": "https://github.com/dwgx/solarium/releases/tag/v1.1.0",
+    "evidence_note": "This receipt update follows the immutable v1.1.0 release commit so it can record public observations without circularly changing the release asset hashes."
+  },
+  "desktop_verification": {
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "client_width": 1440,
+    "document_scroll_width": 1440,
+    "body_scroll_width": 1440,
+    "overflow": false,
+    "axe_blocking": [],
+    "normal_console_errors": []
+  },
+  "offline_verification": {
+    "home_reload": true,
+    "self_review_visible": true,
+    "offline_title": "SOLARIUM｜有限之光的数字档案",
+    "uncached_subresource_received_html": false
+  },
+  "v1_1_release": {
+    "version": "1.1.0",
+    "release_commit": "ebd29a4f48193b8438c8f5da02aeb770f20575ee",
+    "pull_request": {
+      "number": 1,
+      "url": "https://github.com/dwgx/solarium/pull/1",
+      "base_commit": "6193983eec641c4f6ce40e20895a05931bf036ac",
+      "head_commit": "43980e142c523419cec812d7bc945989c9de357e",
+      "merge_commit": "ebd29a4f48193b8438c8f5da02aeb770f20575ee",
+      "merged_at": "2026-12-01T06:45:00Z"
+    },
+    "workflows": {
+      "first_cancelled_pr_verify": {
+        "id": 46591005261,
+        "head_sha": "3e7e51c980c9ed32f2ad7a33aea8828acd36e0a8",
+        "conclusion": "cancelled",
+        "url": "https://github.com/dwgx/solarium/actions/runs/46591005261"
+      },
+      "repaired_pr_verify": {
+        "id": 46592309667,
+        "head_sha": "7c60f971e10514d9ef0b6efc843d501836d1189e",
+        "conclusion": "success",
+        "url": "https://github.com/dwgx/solarium/actions/runs/46592309667"
+      },
+      "final_pr_verify": {
+        "id": 46592569632,
+        "head_sha": "43980e142c523419cec812d7bc945989c9de357e",
+        "conclusion": "success",
+        "url": "https://github.com/dwgx/solarium/actions/runs/46592569632"
+      },
+      "main_verify": {
+        "id": 46592854625,
+        "head_sha": "ebd29a4f48193b8438c8f5da02aeb770f20575ee",
+        "conclusion": "success",
+        "url": "https://github.com/dwgx/solarium/actions/runs/46592854625"
+      },
+      "pages": {
+        "id": 46592852671,
+        "head_sha": "ebd29a4f48193b8438c8f5da02aeb770f20575ee",
+        "conclusion": "success",
+        "url": "https://github.com/dwgx/solarium/actions/runs/46592852671"
+      }
+    },
+    "release": {
+      "tag": "v1.1.0",
+      "url": "https://github.com/dwgx/solarium/releases/tag/v1.1.0",
+      "target_commit": "ebd29a4f48193b8438c8f5da02aeb770f20575ee",
+      "published_at": "2026-12-01T06:46:59Z",
+      "assets": [
+        {
+          "name": "SOLARIUM-Archive-Source.zip",
+          "bytes": 882353,
+          "sha256": "2d19885e71d6c3b691aaedd8778aa5d878eba3e5ed6eab4a74a09a2b299958fa",
+          "url": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SOLARIUM-Archive-Source.zip",
+          "public_download_verified": true
+        },
+        {
+          "name": "SOLARIUM-BagIt.zip",
+          "bytes": 893316,
+          "sha256": "68b0f3342ab810d6a7a91db53635fe30242752d23e8ed561bb7ef96ea862354d",
+          "url": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SOLARIUM-BagIt.zip",
+          "public_download_verified": true
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "bytes": 179,
+          "sha256": "16f0e9b181316ba4a53dbaded0042030c8492cb13f69e0209ded1baf9e9ba924",
+          "url": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SHA256SUMS.txt",
+          "public_download_verified": true
+        }
+      ],
+      "public_downloads_verified": true,
+      "source_and_bagit_double_build_reproducible": true,
+      "zip_crc_verified": true,
+      "bagit_1_9_0_verified": true
+    },
+    "public_pages": {
+      "tested_commit": "ebd29a4f48193b8438c8f5da02aeb770f20575ee",
+      "exact_file_matches": true,
+      "verified_files": [
+        {
+          "path": "index.html",
+          "status": 200,
+          "bytes": 26757,
+          "sha256": "6736c5dcd855e69a7a7ff8da3f39300bbab2ab8d30f218470fa11848bc585424",
+          "exact_repo_match": true
+        },
+        {
+          "path": "artifacts/finite-light.html",
+          "status": 200,
+          "bytes": 651844,
+          "sha256": "4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554",
+          "exact_repo_match": true
+        },
+        {
+          "path": "artifacts/model-behavior-observatory.html",
+          "status": 200,
+          "bytes": 73371,
+          "sha256": "72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2",
+          "exact_repo_match": true
+        },
+        {
+          "path": "artifacts/docs/research_report.md",
+          "status": 200,
+          "bytes": 20222,
+          "sha256": "2919816e0c2fa20a8cc08d77e1dc2db7bffb46f39ec64b95880c6faa1e75e28b",
+          "exact_repo_match": true
+        },
+        {
+          "path": "artifacts/docs/rubric.md",
+          "status": 200,
+          "bytes": 4517,
+          "sha256": "3525fa7bd869d326f2579c061b8a16a12779e6a5a0d25f92d8e6abcefd2b1bbc",
+          "exact_repo_match": true
+        },
+        {
+          "path": "data/artifacts.json",
+          "status": 200,
+          "bytes": 1120,
+          "sha256": "6e979ec1534be0db301e0c0a9e10288c94238b33e641b8e053c761660cedc3da",
+          "exact_repo_match": true
+        },
+        {
+          "path": "data/deployment.json",
+          "status": 200,
+          "bytes": 3498,
+          "sha256": "afcd60ea2c98fe0387e129815a616b858f62071a62bfe5f315b94dd8c46052cb",
+          "exact_repo_match": true,
+          "note": "pre-release receipt before this evidence update"
+        },
+        {
+          "path": "docs/SELF_REVIEW.md",
+          "status": 200,
+          "bytes": 12421,
+          "sha256": "1eb0b6dcc65fc0d295e46f5048f9fe3254834a8e340b182d477648b9f22a7d14",
+          "exact_repo_match": true,
+          "note": "pre-release ledger before this evidence update"
+        },
+        {
+          "path": "ro-crate-metadata.json",
+          "status": 200,
+          "bytes": 6857,
+          "sha256": "e0808e5d53953c2aec41f0a0997d98e01a85628b413dff99c97ec37bb1f90915",
+          "exact_repo_match": true,
+          "note": "release URLs present before exact release hashes were recorded"
+        },
+        {
+          "path": "sw.js",
+          "status": 200,
+          "bytes": 2590,
+          "sha256": "51c9bc6ed833944ac002e54c1e9086c12f22f47b9e40b7515dad82b9e707bfb8",
+          "exact_repo_match": true,
+          "note": "cache v5 before receipt refresh"
+        }
+      ],
+      "mobile": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "client_width": 390,
+        "document_scroll_width": 390,
+        "body_scroll_width": 390,
+        "overflow": false,
+        "review_visible": true,
+        "release_links": 2,
+        "manifest_rows": 4,
+        "axe_blocking": [],
+        "normal_console_errors": []
+      },
+      "desktop": {
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        },
+        "client_width": 1440,
+        "document_scroll_width": 1440,
+        "body_scroll_width": 1440,
+        "overflow": false,
+        "axe_blocking": [],
+        "normal_console_errors": []
+      },
+      "offline": {
+        "home_reload": true,
+        "self_review_visible": true,
+        "uncached_subresource_received_html": false
+      },
+      "deep_404": {
+        "status": 404,
+        "home_href": "/solarium/"
+      },
+      "ro_crate": {
+        "status": 200,
+        "version": "1.1.0",
+        "self_review_part": true
+      }
+    }
   }
 }

@@ -6,7 +6,7 @@
 >
 > 目标版本：`v1.1.0`
 >
-> 当前状态：**pre-release**。本文件先记录本地可复现证据；远端提交、GitHub Actions、Pages 与 Release 证据只有在真实发生后才会补入。
+> 当前状态：**released**。v1.1.0 的提交、CI、Pages、Release、公共浏览器与重新下载哈希均已验证；本次证据更新位于 release commit 之后，以避免自引用改变 Release 资产哈希。
 
 ## 1. 为什么做这次自审
 
@@ -76,6 +76,7 @@ Windows `core.autocrlf` 使 LF 文件在工作区变为 CRLF，看起来像原�
 | 中 | BagIt `External-Identifier` 只指向仓库，无法唯一标识版本 | 检查生成的 `bag-info.txt` | 从 `package.json` 读取版本，指向 v1.1.0 Release，并统一出版组织上下文 | 已修复 |
 | 中 | GitHub Actions 使用可移动的 `@v7` tag | 工作流供应链审阅 | checkout/setup-node/setup-python 固定到完整 commit SHA，保留版本注释 | 已修复 |
 | 高 | 首次 PR CI 在 Ubuntu 的 Node 无障碍测试启动浏览器时失败，测试服务器未回收连接，步骤持续挂起 | GitHub Actions run `46591005261` 日志：axe test 立即失败后直到人工取消仍未退出 | Node Playwright 自行安装锁定 Chromium；浏览器测试统一使用 `withServerAndBrowser`，启动失败也关闭服务器；加入 30 秒测试超时；CI 拆分逐项并设置 step timeout | 已修复；run `46592309667` 全部通过 |
+| 中 | 发布后本机复验缺少 Playwright 1.65.1 所需的 Chromium revision，隐式 Edge fallback 在关闭阶段等待约 30 秒，表现为 axe 测试超时 | 分阶段计时显示两次 axe 扫描在 3.5 秒内完成，剩余时间消耗在 `browser.close()`；本机缓存为 revision 1254，Node 期望 1255 | JS 浏览器测试不再隐式换浏览器：锁定 Chromium 缺失时立即提示安装；显式 `SOLARIUM_BROWSER_EXECUTABLE` 仍可覆盖；安装 revision 1255 后测试约 3.4 秒完成 | 已修复 |
 | 中 | 仓库没有独立 CI | `.github/workflows/` 不存在 | 已加入 read-only、固定版本的完整验证工作流 | 已实现；run `46592309667` 全部通过 |
 
 ## 5. 验证器与浏览器结果
@@ -95,7 +96,7 @@ Windows `core.autocrlf` 使 LF 文件在工作区变为 CRLF，看起来像原�
 - 两件原作 SHA‑256：与 v1.0.0 manifest 一致，未改写。
 - GitHub Actions：首次 PR run `46591005261` 因浏览器启动失败后的服务器清理缺口被人工取消；该失败被保留为证据。修复后的 run [`46592309667`](https://github.com/dwgx/solarium/actions/runs/46592309667) 在 Ubuntu 上 17 个步骤全部成功，用时约 1 分 10 秒。
 
-最终远端验证将在 v1.1.0 发布后补充，不用未来时态冒充已经完成。
+v1.1.0 已完成最终远端验证，证据见第 9 节和 [`data/deployment.json`](../data/deployment.json)。
 
 ## 6. 设计裁决
 
@@ -141,7 +142,47 @@ v1.1.0 只有同时满足以下条件才可以被称为完成：
 
 若任一条件失败，状态应保持 `pre-release` 或明确写出失败，不用时间压力换取完成声明。
 
-## 9. 给后来维护者的最短说明
+上述停止条件现已全部满足。
+
+## 9. 最终远端验证
+
+### 提交、审查与工作流
+
+- Pull Request：[`#1`](https://github.com/dwgx/solarium/pull/1)，2026-12-01 合并；
+- Release commit：`ebd29a4f48193b8438c8f5da02aeb770f20575ee`；
+- 第一次 PR Verify：run `46591005261`，保留为 `cancelled` 失败证据；
+- 修复后的 PR Verify：runs `46592309667`、`46592569632`，均为 `success`；
+- `main` Verify：run [`46592854625`](https://github.com/dwgx/solarium/actions/runs/46592854625)，`success`；
+- Pages：run [`46592852671`](https://github.com/dwgx/solarium/actions/runs/46592852671)，`success`。
+
+### v1.1.0 Release
+
+Release 于 2026-12-01 公开，tag 与目标提交均指向 release commit。三项资产先从 release commit 连续构建两次，再从公共下载地址重新获取：
+
+| 资产 | 字节 | SHA-256 | 公网复验 |
+|---|---:|---|---|
+| `SOLARIUM-Archive-Source.zip` | 882,353 | `2d19885e71d6c3b691aaedd8778aa5d878eba3e5ed6eab4a74a09a2b299958fa` | 通过 |
+| `SOLARIUM-BagIt.zip` | 893,316 | `68b0f3342ab810d6a7a91db53635fe30242752d23e8ed561bb7ef96ea862354d` | 通过 |
+| `SHA256SUMS.txt` | 179 | `16f0e9b181316ba4a53dbaded0042030c8492cb13f69e0209ded1baf9e9ba924` | 通过 |
+
+BagIt 包同时通过 ZIP CRC、payload manifest、tag manifest 与 `bagit 1.9.0` 外部验证。
+
+### 公共 Pages
+
+- 首页、两件原作、两份兼容文档、manifest、部署收据、自审账本、RO-Crate 和 Service Worker 均为 HTTP 200；
+- 上述文件与 release commit 中对应文件逐字一致；
+- 390×844 与 1440×1000 均无水平溢出；
+- 正常加载阶段控制台错误为 0，axe serious/critical 为 0；
+- Service Worker 控制下离线首页可重载，自审区仍可见；
+- 未缓存 CSS 离线失败不会收到 HTML 伪响应；
+- 深层 404 返回状态 404，并链接到 `/solarium/`；
+- 两件原作的公开 SHA-256 仍与 v1.0.0 manifest 完全相同。
+
+### 为什么证据提交在 tag 之后
+
+Release 的 URL、公开资产 digest、Pages run 和公共浏览器结果只有在外部系统真实完成后才能知道。把它们写进 release commit 会形成自引用：更新收据会改变 Source/BagIt ZIP，进而再次改变需要记录的哈希。因此 `v1.1.0` tag 固定内容与可重复资产；随后一个普通主分支提交只记录这些外部观察，不改变 tag 或 Release 资产。
+
+## 10. 给后来维护者的最短说明
 
 先运行测试，再读修正账本；先看公共现实，再相信摘要。不要为了让档案显得更像“一个人”而删除不确定性，也不要为了显得客观而抹去一段使用经验真实具有的重量。
 

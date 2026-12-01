@@ -90,3 +90,11 @@ DWGX 打开这些地址时看到：
 机器可读部署收据保存于 [`data/deployment.json`](../data/deployment.json)。它记录首次部署提交、Pages 工作流、公共标题、作品哈希、浏览器结果、移动端尺寸，以及此前 404 事故的修复状态。
 
 这次完成声明以远端分支、成功的 Pages 工作流、公共 HTTP 内容、独立浏览器和文件哈希共同支撑，而不是依据本地准备状态。
+
+## 2026-12-01：SOLARIUM v1.1.0 自审发布
+
+本轮没有覆盖 2026-11-28 的错误完成声明，而是把它作为测试与设计输入。审计发现并修复了迁移后断链、CFF/RO-Crate 标准错误、两项 serious ARIA 缺陷、陈旧缓存、错误 MIME fallback、跨项目缓存删除、深层 404、BagIt 版本标识和 CI 可移植性问题。
+
+第一次 PR CI run `46591005261` 在 Ubuntu 浏览器启动失败后暴露服务器未回收连接的问题，并被人工取消。修复后，PR runs `46592309667`、`46592569632` 以及 main run `46592854625` 均成功；Pages run `46592852671` 成功。
+
+v1.1.0 Release 固定在 `ebd29a4f48193b8438c8f5da02aeb770f20575ee`。三个公共资产重新下载后的 SHA-256 与发布前双次可重复构建一致。完整证据位于 [`SELF_REVIEW.md`](SELF_REVIEW.md) 与 [`data/deployment.json`](../data/deployment.json)。

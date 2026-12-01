@@ -149,8 +149,8 @@
 **Interfaces:**
 - Produces: publicly verifiable Pages and reproducible Source/BagIt/checksum assets for the reviewed version.
 
-- [ ] Review the whole branch against the spec and fix all Critical/Important findings through RED→GREEN tests.
-- [ ] Merge the reviewed branch to `main` and wait for both Verify and Pages workflows to succeed.
-- [ ] Build release assets twice and prove byte-for-byte reproducibility.
-- [ ] Create `v1.1.0`, upload Source ZIP, BagIt ZIP, and SHA256SUMS, then independently download and validate them.
-- [ ] Run desktop/mobile public smoke tests, axe, offline reload, link checks, CFF/RO-Crate validation, and record final evidence.
+- [x] Review the whole branch against the spec and fix all Critical/Important findings through RED→GREEN tests.
+- [x] Merge the reviewed branch to `main` and wait for both Verify and Pages workflows to succeed.
+- [x] Build release assets twice and prove byte-for-byte reproducibility.
+- [x] Create `v1.1.0`, upload Source ZIP, BagIt ZIP, and SHA256SUMS, then independently download and validate them.
+- [x] Run desktop/mobile public smoke tests, axe, offline reload, link checks, CFF/RO-Crate validation, and record final evidence.

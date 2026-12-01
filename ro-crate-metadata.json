@@ -104,6 +104,9 @@
         },
         {
           "@id": "#bagit-release"
+        },
+        {
+          "@id": "#checksums-release"
         }
       ],
       "author": {
@@ -251,7 +254,10 @@
       "encodingFormat": "application/zip",
       "contentUrl": {
         "@id": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SOLARIUM-Archive-Source.zip"
-      }
+      },
+      "identifier": "sha256:2d19885e71d6c3b691aaedd8778aa5d878eba3e5ed6eab4a74a09a2b299958fa",
+      "contentSize": "882353",
+      "datePublished": "2026-12-01"
     },
     {
       "@id": "#bagit-release",
@@ -263,6 +269,21 @@
       },
       "conformsTo": {
         "@id": "https://www.rfc-editor.org/rfc/rfc8493"
+      },
+      "identifier": "sha256:68b0f3342ab810d6a7a91db53635fe30242752d23e8ed561bb7ef96ea862354d",
+      "contentSize": "893316",
+      "datePublished": "2026-12-01"
+    },
+    {
+      "@id": "#checksums-release",
+      "@type": "DataDownload",
+      "name": "SOLARIUM v1.1.0 SHA-256 checksums",
+      "encodingFormat": "text/plain",
+      "contentSize": "179",
+      "identifier": "sha256:16f0e9b181316ba4a53dbaded0042030c8492cb13f69e0209ded1baf9e9ba924",
+      "datePublished": "2026-12-01",
+      "contentUrl": {
+        "@id": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SHA256SUMS.txt"
       }
     }
   ]
