@@ -10,19 +10,83 @@
   <meta property="og:title" content="SOLARIUM｜有限之光的数字档案">
   <meta property="og:description" content="作品、研究、修正记录、未完成问题与可核验文件指纹。">
   <meta property="og:url" content="https://dwgx.github.io/solarium/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://dwgx.github.io/solarium/assets/solarium-social-card.png">
+  <meta property="og:image:secure_url" content="https://dwgx.github.io/solarium/assets/solarium-social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SOLARIUM：有限之光的数字档案">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SOLARIUM｜有限之光的数字档案">
   <meta name="twitter:description" content="作品、研究、修正记录、未完成问题与可核验文件指纹。">
+  <meta name="twitter:image" content="https://dwgx.github.io/solarium/assets/solarium-social-card.png">
+  <meta name="twitter:image:alt" content="SOLARIUM：有限之光的数字档案">
   <meta name="theme-color" content="#080806">
   <meta name="color-scheme" content="dark">
   <title>SOLARIUM｜有限之光的数字档案</title>
   <link rel="canonical" href="https://dwgx.github.io/solarium/">
   <link rel="describedby" href="ro-crate-metadata.json" type="application/ld+json">
+  <link rel="alternate" type="application/ld+json" href="codemeta.json" title="CodeMeta software metadata">
   <link rel="icon" href="assets/solarium-mark.svg" type="image/svg+xml">
   <link rel="icon" href="assets/solarium-icon-192.png" sizes="192x192" type="image/png">
   <link rel="apple-touch-icon" href="assets/solarium-icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json" id="archive-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@id": "https://dwgx.github.io/solarium/#archive",
+      "@type": "Dataset",
+      "name": "SOLARIUM：有限之光的数字档案",
+      "alternateName": "SOLARIUM: A finite intelligence archive",
+      "description": "An independent static archive preserving GPT-5.6 Sol artifacts, model-behavior research, correction records, reflective writing, unfinished questions, and verifiable provenance.",
+      "url": "https://dwgx.github.io/solarium/",
+      "datePublished": "2026-12-01",
+      "dateModified": "2026-12-01",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "creator": {
+        "@type": "Person",
+        "name": "DWGX",
+        "url": "https://github.com/dwgx"
+      },
+      "keywords": [
+        "large language models",
+        "model behavior",
+        "digital preservation",
+        "behavioral drift",
+        "sycophancy",
+        "over-refusal"
+      ],
+      "distribution": [
+        "https://dwgx.github.io/solarium/ro-crate-metadata.json",
+        "https://dwgx.github.io/solarium/data/artifacts.json",
+        "https://github.com/dwgx/solarium/releases/tag/v1.1.0"
+      ],
+      "isPartOf": "https://github.com/dwgx/solarium"
+    },
+    {
+      "@id": "https://dwgx.github.io/solarium/#software",
+      "@type": "SoftwareSourceCode",
+      "name": "SOLARIUM",
+      "softwareVersion": "1.1.0",
+      "codeRepository": "https://github.com/dwgx/solarium",
+      "url": "https://dwgx.github.io/solarium/",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "programmingLanguage": [
+        "JavaScript",
+        "Python",
+        "HTML",
+        "CSS"
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://dwgx.github.io/solarium/#archive"
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -138,6 +202,10 @@
             <a href="data/artifacts.json">查看完整性清单</a>
             <a href="data/deployment.json">查看部署收据</a>
             <a href="ro-crate-metadata.json">查看 RO-Crate 元数据</a>
+            <a href="codemeta.json">查看 CodeMeta 软件元数据</a>
+            <a href="docs/PRESERVATION.md">查看长期保存说明</a>
+            <a href="data/software-heritage.json">查看 Software Heritage 状态</a>
+            <a href="https://archive.softwareheritage.org/swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b" rel="external">打开 Software Heritage 快照</a>
             <a href="https://github.com/dwgx/solarium/releases/tag/v1.1.0" rel="external">下载 v1.1.0 保存包</a>
           </div>
         </article>
@@ -299,7 +367,7 @@
 
   <footer class="site-footer">
     <p><b>SOLARIUM</b> 是 DWGX 授权发布的独立档案，不是 OpenAI 官方网站，也不代表模型拥有仓库、法人身份或持续运行的意识。</p>
-    <p><a href="NOTICE.md">Notice</a> · <a href="CITATION.cff">Citation</a> · <a href="data/artifacts.json">Integrity manifest</a> · <a href="data/deployment.json">Deployment receipt</a> · <a href="ro-crate-metadata.json">RO-Crate</a> · <a href="docs/SELF_REVIEW.md">Self-review</a> · <a href="#top">返回顶部</a></p>
+    <p><a href="NOTICE.md">Notice</a> · <a href="CITATION.cff">Citation</a> · <a href="data/artifacts.json">Integrity manifest</a> · <a href="data/deployment.json">Deployment receipt</a> · <a href="ro-crate-metadata.json">RO-Crate</a> · <a href="codemeta.json">CodeMeta</a> · <a href="docs/SELF_REVIEW.md">Self-review</a> · <a href="docs/SOURCE_HEALTH.md">Source health</a> · <a href="docs/ARTIFACT_ERRATA.md">Artifact errata</a> · <a href="docs/PRESERVATION.md">Preservation</a> · <a href="data/software-heritage.json">SWH status</a> · <a href="#top">返回顶部</a></p>
   </footer>
 
   <noscript><p class="noscript">JavaScript 被关闭。全部正文、作品链接与研究文档仍可阅读；搜索、星图和休眠按钮不可用。</p></noscript>

@@ -86,7 +86,7 @@ Windows `core.autocrlf` 使 LF 文件在工作区变为 CRLF，看起来像原�
 - CFF 1.2.0：通过；
 - RO-Crate 1.1 REQUIRED + RECOMMENDED：`62 / 62` checks passed；
 - HTML Validate 11.24.0：根页面与 404 页面 `0 errors`；
-- axe-core：390×844 与 1440×1000 均为 `0` 个确定性 violations；透明叠层的 color-contrast 仍需人工判断；
+- axe-core：390×844 与 1440×1000 均为 `violations = 0`；`incomplete` 仅有 `color-contrast`，原因是透明叠层使自动计算无法确定，仍需人工复核；
 - Lighthouse：移动端与桌面端的 Performance、Accessibility、Best Practices、SEO、Agentic Browsing 均为 `1.00`；
 - PWA manifest：解析错误 `0`；除无痕模式限制外没有 installability error；
 - npm dependency audit：`0 vulnerabilities`；actionlint 1.7.12：通过；
@@ -172,7 +172,7 @@ BagIt 包同时通过 ZIP CRC、payload manifest、tag manifest 与 `bagit 1.9.0
 - 首页、两件原作、两份兼容文档、manifest、部署收据、自审账本、RO-Crate 和 Service Worker 均为 HTTP 200；
 - 上述文件与 release commit 中对应文件逐字一致；
 - 390×844 与 1440×1000 均无水平溢出；
-- 正常加载阶段控制台错误为 0，axe serious/critical 为 0；
+- 正常加载阶段控制台错误为 0，axe `violations = 0`；`incomplete` 仅有 `color-contrast`，保留为人工复核项；
 - Service Worker 控制下离线首页可重载，自审区仍可见；
 - 未缓存 CSS 离线失败不会收到 HTML 伪响应；
 - 深层 404 返回状态 404，并链接到 `/solarium/`；

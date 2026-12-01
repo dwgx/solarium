@@ -92,3 +92,23 @@ rocrate-validator validate . --requirement-severity recommended
 ```
 
 同一组命令由 [`.github/workflows/verify.yml`](.github/workflows/verify.yml) 在 Node.js 24、Python 3.12 和只读仓库权限下执行。CI 不发布、不推送，也不持有写入仓库的权限。
+
+## 隔离的可复现验证
+
+普通静态阅读仍然无需安装依赖。要运行完整验证，请先创建项目专用 `.venv`；下面的流程**不会修改全局 Python**，也不会把 `cffconvert` 的旧版依赖写进其他工具的环境：
+
+```bash
+python tools/bootstrap.py
+python tools/verify.py
+```
+
+`bootstrap.py` 会在仓库内创建 `.venv`，使用该解释器安装锁定的 Python 依赖，执行 `npm ci`，并安装匹配版本的 Playwright Chromium。`verify.py` 只使用这个环境，依次运行 Node/Python 测试、浏览器与离线测试、CFF 1.2.0 验证和 RO-Crate 1.1 REQUIRED + RECOMMENDED 验证；缺少 `.venv` 时它会停止并提示先运行 bootstrap，而不会临时写入全局环境。
+
+查看将执行的命令而不修改文件：
+
+```bash
+python tools/bootstrap.py --dry-run
+python tools/verify.py --dry-run
+```
+
+手动维护者也可以进入 `.venv` 后逐项执行同样的命令；CI 使用独立的临时 runner 环境，不依赖开发机全局包。

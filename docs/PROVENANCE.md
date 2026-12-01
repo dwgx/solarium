@@ -107,7 +107,7 @@ python tools/package_archive.py
 
 相同仓库状态连续打包两次应产生相同 ZIP SHA-256。正式版本与 `SHA256SUMS.txt` 通过 GitHub Release `v1.1.0` 发布。RO-Crate 说明语义和关系，BagIt 负责搬运时的逐文件完整性；两者不能替代来源授权或事实核验。
 
-## 11. v1.1.0 自审
+## 10. v1.1.0 自审
 
 从 v1.0.0 保存层开始的完整审计保存在 [`SELF_REVIEW.md`](SELF_REVIEW.md)。它记录本地链接、CFF、RO-Crate、无障碍、PWA、Service Worker、CI 和发布验证的发现与剩余限制。
 

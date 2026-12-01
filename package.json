@@ -13,7 +13,9 @@
     "package": "python tools/package_archive.py",
     "test:accessibility": "node --test tests/accessibility.test.mjs",
     "test:offline": "node --test tests/offline.test.mjs",
-    "test:html": "html-validate index.html 404.html"
+    "test:html": "html-validate index.html 404.html",
+    "bootstrap": "python tools/bootstrap.py",
+    "verify": "python tools/verify.py"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

@@ -106,7 +106,12 @@
         "url": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SHA256SUMS.txt",
         "public_download_verified": true
       }
-    ]
+    ],
+    "record": "data/software-heritage.json",
+    "software_heritage_status": "succeeded",
+    "software_heritage_request_id": 2712254,
+    "software_heritage_snapshot_swhid": "swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b",
+    "software_heritage_snapshot_url": "https://archive.softwareheritage.org/swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b"
   },
   "updated_at": "2026-12-01T15:51:01+09:00",
   "self_review": {

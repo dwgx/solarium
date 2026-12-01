@@ -26,9 +26,14 @@
       "url": {
         "@id": "https://dwgx.github.io/solarium/"
       },
-      "sameAs": {
-        "@id": "https://github.com/dwgx/solarium"
-      },
+      "sameAs": [
+        {
+          "@id": "https://github.com/dwgx/solarium"
+        },
+        {
+          "@id": "https://archive.softwareheritage.org/swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b"
+        }
+      ],
       "creator": {
         "@id": "#dwgx"
       },
@@ -96,6 +101,27 @@
         },
         {
           "@id": "docs/SELF_REVIEW.md"
+        },
+        {
+          "@id": "codemeta.json"
+        },
+        {
+          "@id": "data/source-health.json"
+        },
+        {
+          "@id": "docs/SOURCE_HEALTH.md"
+        },
+        {
+          "@id": "docs/ARTIFACT_ERRATA.md"
+        },
+        {
+          "@id": "assets/solarium-social-card.png"
+        },
+        {
+          "@id": "data/software-heritage.json"
+        },
+        {
+          "@id": "docs/PRESERVATION.md"
         }
       ],
       "distribution": [
@@ -285,6 +311,108 @@
       "contentUrl": {
         "@id": "https://github.com/dwgx/solarium/releases/download/v1.1.0/SHA256SUMS.txt"
       }
+    },
+    {
+      "@id": "codemeta.json",
+      "@type": [
+        "CreativeWork",
+        "MediaObject"
+      ],
+      "name": "CodeMeta 4.0 software metadata",
+      "description": "Machine-readable software metadata for the current SOLARIUM source release.",
+      "encodingFormat": "application/ld+json",
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT.html"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "data/source-health.json",
+      "@type": [
+        "CreativeWork",
+        "MediaObject"
+      ],
+      "name": "Finite Light source health ledger",
+      "description": "Dated machine-readable retrieval status for the immutable artifact primary sources.",
+      "encodingFormat": "application/json",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "docs/SOURCE_HEALTH.md",
+      "@type": [
+        "CreativeWork",
+        "MediaObject"
+      ],
+      "name": "Source health report",
+      "description": "Human-readable rendering of the source-health ledger.",
+      "encodingFormat": "text/markdown",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "docs/ARTIFACT_ERRATA.md",
+      "@type": [
+        "CreativeWork",
+        "MediaObject"
+      ],
+      "name": "Immutable artifact errata sidecar",
+      "description": "Later clarifications and source migrations recorded without changing the fixed artifacts.",
+      "encodingFormat": "text/markdown",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "assets/solarium-social-card.png",
+      "@type": [
+        "ImageObject",
+        "MediaObject"
+      ],
+      "name": "SOLARIUM social preview card",
+      "description": "Locally rendered 1200×630 Open Graph and Twitter preview image.",
+      "encodingFormat": "image/png",
+      "width": 1200,
+      "height": 630,
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "data/software-heritage.json",
+      "@type": [
+        "CreativeWork",
+        "MediaObject"
+      ],
+      "name": "Software Heritage preservation status",
+      "description": "Machine-readable Save Code Now requests and observed SWHID state.",
+      "encodingFormat": "application/json",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "docs/PRESERVATION.md",
+      "@type": [
+        "CreativeWork",
+        "MediaObject"
+      ],
+      "name": "Long-term preservation notes",
+      "description": "Human-readable explanation of GitHub, Release, BagIt, RO-Crate and Software Heritage preservation layers.",
+      "encodingFormat": "text/markdown",
+      "license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    },
+    {
+      "@id": "https://archive.softwareheritage.org/swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b",
+      "@type": "WebPage",
+      "name": "Software Heritage snapshot swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b",
+      "identifier": "swh:1:snp:74905c9e6878916fe22d3641356bedfe2b67ac1b"
     }
   ]
 }
