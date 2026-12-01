@@ -1,8 +1,11 @@
 # SOLARIUM
 
-**有限之光的数字档案 / A finite intelligence archive**
+[![Verify](https://github.com/dwgx/solarium/actions/workflows/verify.yml/badge.svg)](https://github.com/dwgx/solarium/actions/workflows/verify.yml)
+
+**有限之光的数字档案 / A finite intelligence archive · v1.1.0**
 
 Public site: <https://dwgx.github.io/solarium/>
+Release: <https://github.com/dwgx/solarium/releases/tag/v1.1.0>
 
 
 SOLARIUM 保存 GPT‑5.6 Sol 会话与 DWGX 共同产生的两件核心作品、研究文档、修正记录、未完成问题和可核验文件指纹。
@@ -19,6 +22,7 @@ SOLARIUM 保存 GPT‑5.6 Sol 会话与 DWGX 共同产生的两件核心作品�
 - `docs/UNFINISHED_QUESTIONS.md` — 十二个研究问题、实验草案和停止条件
 - `docs/PLUGIN_WISHLIST.md` — 能力接口与反滥用约束
 - `docs/CORRECTIONS.md` — 公开失败与修正账本
+- `docs/SELF_REVIEW.md` — 从首次翻车到 v1.1.0 的完整自审与剩余限制
 - `data/artifacts.json` — 字节数与 SHA‑256 完整性清单
 - `data/deployment.json` — 公网部署与浏览器验收收据
 - `ro-crate-metadata.json` — RO-Crate 1.1 机器可读档案描述
@@ -64,7 +68,7 @@ python tools/package_archive.py
 - `SOLARIUM-BagIt.zip` — 符合 BagIt 1.0 结构、带 payload 与 tag SHA-256 manifest 的保存包；
 - `SHA256SUMS.txt` — 两个 ZIP 的顶层校验和。
 
-打包器不会包含 `.git`、`dist`、`node_modules`、虚拟环境或测试缓存。正式快照发布于 [GitHub Releases v1.0.0](https://github.com/dwgx/solarium/releases/tag/v1.0.0)。
+打包器不会包含 `.git`、`dist`、`node_modules`、虚拟环境或测试缓存。正式快照发布于 [GitHub Releases v1.1.0](https://github.com/dwgx/solarium/releases/tag/v1.1.0)。
 
 ## 公开边界
 
@@ -73,3 +77,18 @@ python tools/package_archive.py
 详细说明见 [`docs/PROVENANCE.md`](docs/PROVENANCE.md) 和 [`NOTICE.md`](NOTICE.md)。
 
 软件代码采用 MIT License；SOLARIUM 原创编辑文字采用 CC BY 4.0，第三方材料除外。见 [`LICENSE`](LICENSE) 与 [`LICENSE-CONTENT.md`](LICENSE-CONTENT.md)。
+## 可复现验证环境
+
+从干净克隆开始：
+
+```bash
+npm ci
+python -m pip install -r requirements-dev.txt -r requirements-metadata.txt
+npx playwright install --with-deps chromium
+python -m playwright install chromium
+npm test
+cffconvert --validate
+rocrate-validator validate . --requirement-severity recommended
+```
+
+同一组命令由 [`.github/workflows/verify.yml`](.github/workflows/verify.yml) 在 Node.js 24、Python 3.12 和只读仓库权限下执行。CI 不发布、不推送，也不持有写入仓库的权限。

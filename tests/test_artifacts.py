@@ -4,9 +4,24 @@ import hashlib
 import json
 import re
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class LocalReferenceParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.references: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        data = dict(attrs)
+        for key in ("href", "src"):
+            value = data.get(key)
+            if value:
+                self.references.append(value)
 
 
 class ArtifactIntegrityTests(unittest.TestCase):
@@ -37,6 +52,45 @@ class ArtifactIntegrityTests(unittest.TestCase):
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="data/deployment.json"', homepage)
 
+    def test_all_public_html_local_references_resolve(self) -> None:
+        missing: list[str] = []
+        ignored_parts = {".git", "node_modules", "dist", "downloads"}
+        for html_path in ROOT.rglob("*.html"):
+            if ignored_parts.intersection(html_path.parts):
+                continue
+            parser = LocalReferenceParser()
+            parser.feed(html_path.read_text(encoding="utf-8"))
+            for reference in parser.references:
+                if reference.startswith(("#", "mailto:", "data:", "javascript:")):
+                    continue
+                parsed = urlparse(reference)
+                if parsed.scheme in {"http", "https"} or not parsed.path:
+                    continue
+                relative = unquote(parsed.path)
+                if relative.startswith("/solarium/"):
+                    target = ROOT / relative.removeprefix("/solarium/")
+                elif relative.startswith("/"):
+                    target = ROOT / relative.lstrip("/")
+                else:
+                    target = html_path.parent / relative
+                target = target.resolve()
+                if target.suffix.lower() == ".md" and parsed.fragment:
+                    missing.append(f"{html_path.relative_to(ROOT).as_posix()} -> {reference} (raw Markdown has no HTML anchor)")
+                elif not target.exists():
+                    missing.append(f"{html_path.relative_to(ROOT).as_posix()} -> {reference}")
+        self.assertEqual(missing, [])
+
+    def test_observatory_compatibility_documents_match_canonical_sources(self) -> None:
+        pairs = {
+            "artifacts/docs/research_report.md": "collections/model-behavior-observatory/docs/research_report.md",
+            "artifacts/docs/rubric.md": "collections/model-behavior-observatory/docs/rubric.md",
+        }
+        worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        for compatibility, canonical in pairs.items():
+            self.assertTrue((ROOT / compatibility).is_file(), compatibility)
+            self.assertEqual((ROOT / compatibility).read_bytes(), (ROOT / canonical).read_bytes())
+            self.assertIn(f"./{compatibility}", worker)
+
     def test_public_files_contain_no_private_chat_url_or_credentials(self) -> None:
         forbidden = [
             re.compile(rb"https://chatgpt\.com/c/"),
@@ -58,6 +112,7 @@ class ArtifactIntegrityTests(unittest.TestCase):
             "docs/PLUGIN_WISHLIST.md": ["事务式发布器", "反滥用"],
             "docs/PROVENANCE.md": ["公开边界", "SHA-256"],
             "docs/CORRECTIONS.md": ["404", "错误完成声明"],
+            "docs/SELF_REVIEW.md": ["审计范围", "未解决限制", "停止条件"],
             "README.md": ["https://dwgx.github.io/solarium/", "离线"],
             "NOTICE.md": ["not an OpenAI website", "DWGX"],
             "CITATION.cff": ["cff-version", "SOLARIUM"],

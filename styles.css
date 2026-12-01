@@ -141,8 +141,8 @@ img, canvas { display: block; max-width: 100%; }
 .button.primary:hover { background: var(--gold-bright); }
 .button.compact { min-height: 38px; padding: 8px 14px; }
 
-.truth-strip { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 32px; color: var(--muted); font-size: .76rem; }
-.truth-strip span { display: inline-flex; align-items: center; gap: 7px; }
+.truth-strip { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 32px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .76rem; }
+.truth-strip li { display: inline-flex; align-items: center; gap: 7px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
 .dot.verified { background: var(--gold); box-shadow: 0 0 14px rgba(237,199,126,.7); }
 .dot.sourced { background: var(--cyan); }

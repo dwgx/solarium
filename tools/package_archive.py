@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import zipfile
 from pathlib import Path
 
@@ -40,6 +41,14 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def archive_version() -> str:
+    package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    version = package.get("version")
+    if not isinstance(version, str) or not version:
+        raise ValueError("package.json must contain a non-empty string version")
+    return version
+
+
 def write_zip_member(zf: zipfile.ZipFile, name: str, data: bytes) -> None:
     info = zipfile.ZipInfo(name, FIXED_ZIP_TIME)
     info.compress_type = zipfile.ZIP_DEFLATED
@@ -64,12 +73,13 @@ def build_bagit_zip(files: list[Path], destination: Path) -> None:
     manifest = "".join(f"{sha256(data)}  {name}\n" for name, data in payload).encode("utf-8")
     payload_bytes = sum(len(data) for _, data in payload)
     bagit = b"BagIt-Version: 1.0\nTag-File-Character-Encoding: UTF-8\n"
+    version = archive_version()
     bag_info = (
-        "Source-Organization: DWGX\n"
-        "External-Identifier: https://github.com/dwgx/solarium\n"
+        "Source-Organization: SOLARIUM independent archive project (operated by DWGX)\n"
+        f"External-Identifier: https://github.com/dwgx/solarium/releases/tag/v{version}\n"
         "Bagging-Date: 2026-12-01\n"
         "Bag-Software-Agent: SOLARIUM tools/package_archive.py\n"
-        "Bag-Group-Identifier: SOLARIUM\n"
+        f"Bag-Group-Identifier: SOLARIUM-v{version}\n"
         "Bag-Count: 1 of 1\n"
         f"Payload-Oxum: {payload_bytes}.{len(payload)}\n"
     ).encode("utf-8")

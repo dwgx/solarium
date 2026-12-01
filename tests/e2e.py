@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -11,17 +12,12 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def chromium_executable() -> str | None:
-    """Prefer a system Chromium when Playwright's bundled browser is absent."""
+def fallback_chromium_executable() -> str | None:
+    """Return an explicit local fallback only when bundled Chromium cannot launch."""
     program_files_x86 = os.environ.get("PROGRAMFILES(X86)")
     program_files = os.environ.get("PROGRAMFILES")
     local_app_data = os.environ.get("LOCALAPPDATA")
     candidates = (
-        shutil.which("chromium"),
-        shutil.which("chromium-browser"),
-        shutil.which("google-chrome"),
-        shutil.which("google-chrome-stable"),
-        "/usr/lib/chromium/chromium",
         str(Path(program_files_x86) / "Microsoft/Edge/Application/msedge.exe") if program_files_x86 else None,
         str(Path(program_files) / "Microsoft/Edge/Application/msedge.exe") if program_files else None,
         str(Path(local_app_data) / "Microsoft/Edge/Application/msedge.exe") if local_app_data else None,
@@ -30,6 +26,18 @@ def chromium_executable() -> str | None:
         str(Path(local_app_data) / "Google/Chrome/Application/chrome.exe") if local_app_data else None,
     )
     return next((str(path) for path in candidates if path and Path(path).is_file()), None)
+
+
+def launch_chromium(playwright):
+    """Prefer the Playwright-pinned browser; use a Windows browser only as fallback."""
+    options = {"headless": True, "args": ["--no-sandbox", "--disable-gpu"]}
+    try:
+        return playwright.chromium.launch(**options)
+    except Exception:
+        executable = fallback_chromium_executable()
+        if executable is None:
+            raise
+        return playwright.chromium.launch(executable_path=executable, **options)
 
 
 def build_test_document() -> str:
@@ -58,6 +66,9 @@ def build_test_document() -> str:
       }});
     """
 
+    # The in-memory harness intentionally inlines production CSS and JS. Remove only
+    # the production CSP from this synthetic document; real HTTP tests keep it active.
+    html = re.sub(r'\s*<meta http-equiv="Content-Security-Policy"[^>]*>\n', "\n", html, count=1)
     html = html.replace('<link rel="manifest" href="manifest.webmanifest">', "")
     html = html.replace('<link rel="stylesheet" href="styles.css">', f"<style>{css}</style>")
     html = html.replace('assets/solarium-mark.svg', f"data:image/svg+xml;base64,{icon}")
@@ -105,11 +116,7 @@ def prepare_page(browser, viewport: dict[str, int]):
 
 def main() -> None:
     with sync_playwright() as p:
-        browser = p.chromium.launch(
-            headless=True,
-            executable_path=chromium_executable(),
-            args=["--no-sandbox", "--disable-gpu"],
-        )
+        browser = launch_chromium(p)
 
         page, errors = prepare_page(browser, {"width": 1440, "height": 1000})
         assert page.title() == "SOLARIUM｜有限之光的数字档案"
@@ -127,6 +134,10 @@ def main() -> None:
         )
 
         page.fill("#archive-search", "")
+        page.click("#question-shuffle")
+        assert page.locator(".question.is-highlighted").count() == 1
+        assert page.evaluate("document.activeElement?.classList.contains('question')") is True
+
         page.click("#rest-toggle")
         assert page.locator("html").get_attribute("data-rest") == "true"
         assert "没有后台进程" in page.locator("#rest-status").inner_text()

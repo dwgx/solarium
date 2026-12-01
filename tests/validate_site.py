@@ -73,6 +73,11 @@ def main() -> int:
     assert len(parser.ids) == len(set(parser.ids)), "duplicate HTML ids"
     assert not parser.external_scripts, parser.external_scripts
     assert parser.meta.get("description"), "missing description"
+    assert '<meta http-equiv="Content-Security-Policy"' in text, "missing CSP meta policy"
+    assert '<meta name="referrer" content="strict-origin-when-cross-origin">' in text
+    assert '<link rel="canonical" href="https://dwgx.github.io/solarium/">' in text
+    assert '<link rel="describedby" href="ro-crate-metadata.json" type="application/ld+json">' in text
+    assert '<link rel="apple-touch-icon" href="assets/solarium-icon-192.png">' in text
 
     required_ids = {
         "top",
@@ -108,11 +113,70 @@ def main() -> int:
     assert manifest["start_url"] == "./"
     assert manifest["display"] == "standalone"
     assert manifest["icons"], "manifest must define icons"
+    icons = {(item["src"], item["sizes"], item["type"]) for item in manifest["icons"]}
+    assert ("assets/solarium-icon-192.png", "192x192", "image/png") in icons
+    assert ("assets/solarium-icon-512.png", "512x512", "image/png") in icons
+
+    not_found = (ROOT / "404.html").read_text(encoding="utf-8")
+    assert 'href="/solarium/"' in not_found, "nested 404 pages must link to the project root"
+    assert '<meta name="robots" content="noindex">' in not_found
+    assert '<meta name="referrer" content="no-referrer">' in not_found
+    assert '<meta http-equiv="Content-Security-Policy"' in not_found
 
     worker = (ROOT / "sw.js").read_text(encoding="utf-8")
     assert "https://" not in worker and "http://" not in worker, "service worker must not cache third-party URLs"
     assert "artifacts/finite-light.html" in worker
     assert "artifacts/model-behavior-observatory.html" in worker
+    assert "request.mode === 'navigate'" in worker, "navigation must use an explicit strategy"
+    assert "Response.error()" in worker, "subresource failures must not receive HTML"
+    assert "key.startsWith('solarium-')" in worker, "activation must not delete unrelated origin caches"
+
+    workflow_path = ROOT / ".github/workflows/verify.yml"
+    assert workflow_path.is_file(), "missing independent verification workflow"
+    workflow = workflow_path.read_text(encoding="utf-8")
+    required_workflow_fragments = (
+        "push:",
+        "pull_request:",
+        "workflow_dispatch:",
+        "permissions:",
+        "contents: read",
+        "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+        "node-version: '24'",
+        "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "python-version: '3.12'",
+        "npm ci",
+        "python -m pip install -r requirements-dev.txt -r requirements-metadata.txt",
+        "npx playwright install --with-deps chromium",
+        "python -m playwright install chromium",
+        "npm run test:unit",
+        "npm run test:artifacts",
+        "npm run test:static",
+        "npm run test:html",
+        "npm run test:accessibility",
+        "npm run test:offline",
+        "npm run test:e2e",
+        "cffconvert --validate",
+        "rocrate-validator validate . --requirement-severity recommended",
+    )
+    for fragment in required_workflow_fragments:
+        assert fragment in workflow, f"verify workflow missing: {fragment}"
+
+    python_e2e = (ROOT / "tests/e2e.py").read_text(encoding="utf-8")
+    assert "def launch_chromium(" in python_e2e
+    assert "browser = launch_chromium(p)" in python_e2e
+    assert "try:\n        return playwright.chromium.launch(" in python_e2e, "bundled Chromium must be attempted first"
+
+    for browser_test in ("tests/accessibility.test.mjs", "tests/offline.test.mjs"):
+        browser_source = (ROOT / browser_test).read_text(encoding="utf-8")
+        assert "withServerAndBrowser" in browser_source, f"{browser_test} must close its server on launch failure"
+        assert "timeout: 30_000" in browser_source, f"{browser_test} must have a deterministic timeout"
+
+    dev_requirements = (ROOT / "requirements-dev.txt").read_text(encoding="utf-8").splitlines()
+    assert dev_requirements == ["playwright==1.65.1"]
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for fragment in ("actions/workflows/verify.yml", "npm ci", "requirements-dev.txt", "cffconvert --validate", "rocrate-validator validate"):
+        assert fragment in readme, f"README missing verification instruction: {fragment}"
 
     print(f"validated {len(parser.ids)} unique ids and {len(parser.refs)} references")
     return 0

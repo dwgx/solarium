@@ -4,3 +4,5 @@
 *.jpeg binary
 *.webp binary
 *.zip binary
+# Compatibility copies preserve canonical Markdown hard line breaks byte-for-byte.
+artifacts/docs/*.md whitespace=-blank-at-eol
