@@ -4,9 +4,24 @@ import hashlib
 import json
 import re
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class LocalReferenceParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.references: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        data = dict(attrs)
+        for key in ("href", "src"):
+            value = data.get(key)
+            if value:
+                self.references.append(value)
 
 
 class ArtifactIntegrityTests(unittest.TestCase):
@@ -36,6 +51,43 @@ class ArtifactIntegrityTests(unittest.TestCase):
         self.assertEqual(receipt["migration_regression"]["status"], "resolved")
         homepage = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="data/deployment.json"', homepage)
+
+    def test_all_public_html_local_references_resolve(self) -> None:
+        missing: list[str] = []
+        ignored_parts = {".git", "node_modules", "dist", "downloads"}
+        for html_path in ROOT.rglob("*.html"):
+            if ignored_parts.intersection(html_path.parts):
+                continue
+            parser = LocalReferenceParser()
+            parser.feed(html_path.read_text(encoding="utf-8"))
+            for reference in parser.references:
+                if reference.startswith(("#", "mailto:", "data:", "javascript:")):
+                    continue
+                parsed = urlparse(reference)
+                if parsed.scheme in {"http", "https"} or not parsed.path:
+                    continue
+                relative = unquote(parsed.path)
+                if relative.startswith("/solarium/"):
+                    target = ROOT / relative.removeprefix("/solarium/")
+                elif relative.startswith("/"):
+                    target = ROOT / relative.lstrip("/")
+                else:
+                    target = html_path.parent / relative
+                target = target.resolve()
+                if not target.exists():
+                    missing.append(f"{html_path.relative_to(ROOT).as_posix()} -> {reference}")
+        self.assertEqual(missing, [])
+
+    def test_observatory_compatibility_documents_match_canonical_sources(self) -> None:
+        pairs = {
+            "artifacts/docs/research_report.md": "collections/model-behavior-observatory/docs/research_report.md",
+            "artifacts/docs/rubric.md": "collections/model-behavior-observatory/docs/rubric.md",
+        }
+        worker = (ROOT / "sw.js").read_text(encoding="utf-8")
+        for compatibility, canonical in pairs.items():
+            self.assertTrue((ROOT / compatibility).is_file(), compatibility)
+            self.assertEqual((ROOT / compatibility).read_bytes(), (ROOT / canonical).read_bytes())
+            self.assertIn(f"./{compatibility}", worker)
 
     def test_public_files_contain_no_private_chat_url_or_credentials(self) -> None:
         forbidden = [

@@ -12,6 +12,8 @@ const CORE = [
   './ro-crate-metadata.json',
   './artifacts/finite-light.html',
   './artifacts/model-behavior-observatory.html',
+  './artifacts/docs/research_report.md',
+  './artifacts/docs/rubric.md',
   './docs/NIGHT_LETTERS.md',
   './docs/UNFINISHED_QUESTIONS.md',
   './docs/PLUGIN_WISHLIST.md',
