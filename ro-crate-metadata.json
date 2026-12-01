@@ -32,9 +32,6 @@
       "creator": {
         "@id": "#dwgx"
       },
-      "publisher": {
-        "@id": "#dwgx"
-      },
       "contributor": {
         "@id": "#gpt-5-6-sol-session"
       },
@@ -46,11 +43,9 @@
           "@id": "LICENSE-CONTENT.md"
         }
       ],
-      "conformsTo": [
-        {
-          "@id": "https://w3id.org/ro/crate/1.1"
-        }
-      ],
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.1"
+      },
       "keywords": [
         "GPT-5.6 Sol",
         "model behavior",
@@ -107,7 +102,13 @@
         {
           "@id": "#bagit-release"
         }
-      ]
+      ],
+      "author": {
+        "@id": "#dwgx"
+      },
+      "publisher": {
+        "@id": "#solarium-project"
+      }
     },
     {
       "@id": "#dwgx",
@@ -115,6 +116,18 @@
       "name": "DWGX",
       "url": {
         "@id": "https://github.com/dwgx"
+      },
+      "affiliation": {
+        "@id": "#solarium-project"
+      }
+    },
+    {
+      "@id": "#solarium-project",
+      "@type": "Organization",
+      "name": "SOLARIUM independent archive project",
+      "description": "A repository-scoped publishing context operated by DWGX; not a separate legal entity.",
+      "url": {
+        "@id": "https://dwgx.github.io/solarium/"
       }
     },
     {
@@ -139,7 +152,7 @@
       "name": "GPT-5.6 Sol: Finite Light",
       "encodingFormat": "text/html",
       "contentSize": "651844",
-      "sha256": "4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554"
+      "identifier": "sha256:4030d983d291e7df6f5562bc9304a3278ae793a80124d2d8c9aa17881bfa8554"
     },
     {
       "@id": "artifacts/model-behavior-observatory.html",
@@ -150,7 +163,7 @@
       "name": "Model Behavior Observatory",
       "encodingFormat": "text/html",
       "contentSize": "73371",
-      "sha256": "72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2"
+      "identifier": "sha256:72023d34d67120676f68feb375514db4b97e2ae423bd8190fa7aa8b61330c0f2"
     },
     {
       "@id": "collections/finite-light-source/",

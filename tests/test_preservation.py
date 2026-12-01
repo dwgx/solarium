@@ -45,6 +45,42 @@ class PreservationMetadataTests(unittest.TestCase):
         self.assertEqual(graph["#dwgx"]["@type"], "Person")
         self.assertIn("not repository owner", graph["#gpt-5-6-sol-session"]["description"])
 
+    def test_citation_and_ro_crate_use_valid_compacted_metadata(self) -> None:
+        citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+        self.assertNotIn('given-names: ""', citation)
+        self.assertIn('name: "GPT-5.6 Sol session"', citation)
+
+        crate = json.loads((ROOT / "ro-crate-metadata.json").read_text(encoding="utf-8"))
+        graph = {item["@id"]: item for item in crate["@graph"]}
+        root = graph["./"]
+        self.assertEqual(root["author"]["@id"], "#dwgx")
+        self.assertEqual(root["publisher"]["@id"], "#solarium-project")
+        self.assertEqual(graph["#solarium-project"]["@type"], "Organization")
+        self.assertEqual(graph["#solarium-project"]["url"]["@id"], "https://dwgx.github.io/solarium/")
+        self.assertIn("not a separate legal entity", graph["#solarium-project"]["description"])
+        self.assertEqual(graph["#dwgx"]["affiliation"]["@id"], "#solarium-project")
+        self.assertIsInstance(root["conformsTo"], dict)
+        self.assertEqual(root["conformsTo"]["@id"], "https://w3id.org/ro/crate/1.1")
+
+        for item in crate["@graph"]:
+            self.assertNotIn("sha256", item, item.get("@id"))
+        for artifact_id in (
+            "artifacts/finite-light.html",
+            "artifacts/model-behavior-observatory.html",
+        ):
+            self.assertRegex(graph[artifact_id]["identifier"], r"^sha256:[0-9a-f]{64}$")
+
+    def test_metadata_validation_dependencies_are_pinned(self) -> None:
+        requirements = (ROOT / "requirements-metadata.txt").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(
+            requirements,
+            [
+                "bagit==1.9.0",
+                "cffconvert==2.0.0",
+                "roc-validator==0.14.0",
+            ],
+        )
+
     def test_packager_builds_reproducible_source_and_valid_bagit_archives(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp)
