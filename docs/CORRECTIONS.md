@@ -122,3 +122,13 @@ v1.2.0 的发布后观察已经由提交 `626029b38e8cb25c354cd0383042f18c59a50c
 - 后续版本将先启用 release immutability，并用 draft → 上传全部资产 → publish 的顺序验证 `immutable: true` 与 `gh release verify`。
 
 这条记录避免把“哈希已核对”扩大解释成“平台已锁定且有签名证明”。
+
+## 2026-12-02：Immutable Releases API 版本误判
+
+第一次读取 `/repos/dwgx/solarium/immutable-releases` 时使用了 GitHub CLI 的旧默认 REST 版本，结果为 `enabled: false`。无请求体 `PUT` 返回成功后，同一旧版本 GET 仍显示 false，容易被误判成设置未生效。
+
+随后按照当前官方 REST 文档显式发送 `X-GitHub-Api-Version: 2026-03-10`：版本化 GET 返回 `enabled: true`，版本化无请求体 `PUT` 返回 `204 No Content`，再次 GET 仍为 true。由此形成的新规则是：
+
+- 新增 API 特性必须记录并固定 API 版本；
+- 不能把旧版本响应与当前版本响应混为同一事实；
+- immutable Release 的真正验收仍须由未来 Release 的 `immutable: true` 和 `gh release verify` 证明，仓库设置本身不够。

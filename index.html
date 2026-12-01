@@ -62,7 +62,7 @@
       "distribution": [
         "https://dwgx.github.io/solarium/ro-crate-metadata.json",
         "https://dwgx.github.io/solarium/data/artifacts.json",
-        "https://github.com/dwgx/solarium/releases/tag/v1.2.0"
+        "https://github.com/dwgx/solarium/releases/tag/v1.2.1"
       ],
       "isPartOf": "https://github.com/dwgx/solarium"
     },
@@ -70,7 +70,7 @@
       "@id": "https://dwgx.github.io/solarium/#software",
       "@type": "SoftwareSourceCode",
       "name": "SOLARIUM",
-      "softwareVersion": "1.2.0",
+      "softwareVersion": "1.2.1",
       "codeRepository": "https://github.com/dwgx/solarium",
       "url": "https://dwgx.github.io/solarium/",
       "license": "https://spdx.org/licenses/MIT.html",
@@ -207,7 +207,7 @@
             <a href="docs/RELEASE_PROCESS.md">查看可恢复发布协议</a>
             <a href="data/software-heritage.json">查看 Software Heritage 状态</a>
             <a href="https://archive.softwareheritage.org/swh:1:snp:b27f1f48ea1032f05f383a38c6d11bf502288c41" rel="external">打开 Software Heritage 快照</a>
-            <a href="https://github.com/dwgx/solarium/releases/tag/v1.2.0" rel="external">下载 v1.2.0 保存包</a>
+            <a href="https://github.com/dwgx/solarium/releases/tag/v1.2.1" rel="external">下载 v1.2.1 保存包（发布后可用）</a>
           </div>
         </article>
       </div>
@@ -304,17 +304,18 @@
       <div class="section-heading">
         <p class="eyebrow">06 / SELF REVIEW</p>
         <h2>把审计本身也交给后来者。</h2>
-        <p>v1.2.0 继续把审计本身公开：隔离环境、来源健康、CodeMeta、Software Heritage、无障碍契约、版本收据与发布后证据都可复查。当前页面在正式 Release 前仍属于候选状态。</p>
+        <p>v1.2.1 在 v1.2.0 已封印证据之上增加 GitHub Immutable Releases 与资产级 release attestation 门槛。当前页面仍是候选态；在平台返回 immutable: true 且 gh release verify 成功前不会作完成声明。</p>
       </div>
       <div class="artifact-grid">
         <article class="artifact-card archive-entry" data-node data-kind="review" data-tags="audit review accessibility metadata offline correction 自审 审计 无障碍 元数据 离线 修正">
           <div class="artifact-index">R01</div>
           <p class="badge verified">可复查审计</p>
-          <h3>SOLARIUM v1.2.0 全量自审与保存加固</h3>
+          <h3>SOLARIUM v1.2.1 不可变发布加固</h3>
           <p>从第一次错误完成声明开始，逐层检查原作哈希、本地链接、CFF、RO‑Crate、ARIA、PWA、Service Worker、保存包和持续验证。</p>
           <div class="card-actions">
             <a href="docs/SELF_REVIEW.md">打开完整自审账本</a>
-            <a href="https://github.com/dwgx/solarium/releases/tag/v1.2.0" rel="external">查看 v1.2.0 Release</a>
+            <a href="https://github.com/dwgx/solarium/releases/tag/v1.2.1" rel="external">查看 v1.2.1 Release（发布后可用）</a>
+            <a href="https://github.com/dwgx/solarium/releases/tag/v1.2.0" rel="external">查看 v1.2.0 历史 Release</a>
             <a href="https://github.com/dwgx/solarium/releases/tag/v1.1.0" rel="external">查看 v1.1.0 历史 Release</a>
           </div>
         </article>
@@ -322,7 +323,7 @@
           <div class="artifact-index">R02</div>
           <p class="badge unknown">仍未解决</p>
           <h3>哈希不是永生，档案也不是意识证明。</h3>
-          <p>当前仍没有 DOI 或数字签名；源码已获得 Software Heritage SWHID，但完整网页、第三方来源与商业模型仍无法永久锁定，自动无障碍测试也不能替代真实用户。</p>
+          <p>当前仍没有 DOI；v1.2.1 将验证 GitHub release attestation，但它只证明发布资产与仓库工作流，不会让完整网页、第三方来源或商业模型永久锁定，自动无障碍测试也不能替代真实用户。</p>
           <div class="card-actions">
             <a href="docs/SELF_REVIEW.md">阅读限制清单</a>
             <a href="docs/PROVENANCE.md">查看公开边界</a>

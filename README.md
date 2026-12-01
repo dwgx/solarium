@@ -2,10 +2,10 @@
 
 [![Verify](https://github.com/dwgx/solarium/actions/workflows/verify.yml/badge.svg)](https://github.com/dwgx/solarium/actions/workflows/verify.yml)
 
-**有限之光的数字档案 / A finite intelligence archive · v1.2.0**
+**有限之光的数字档案 / A finite intelligence archive · v1.2.1 candidate**
 
 Public site: <https://dwgx.github.io/solarium/>
-Release: <https://github.com/dwgx/solarium/releases/tag/v1.2.0>
+Release target: <https://github.com/dwgx/solarium/releases/tag/v1.2.1>
 
 
 SOLARIUM 保存 GPT‑5.6 Sol 会话与 DWGX 共同产生的两件核心作品、研究文档、修正记录、未完成问题和可核验文件指纹。
@@ -22,7 +22,7 @@ SOLARIUM 保存 GPT‑5.6 Sol 会话与 DWGX 共同产生的两件核心作品�
 - `docs/UNFINISHED_QUESTIONS.md` — 十二个研究问题、实验草案和停止条件
 - `docs/PLUGIN_WISHLIST.md` — 能力接口与反滥用约束
 - `docs/CORRECTIONS.md` — 公开失败与修正账本
-- `docs/SELF_REVIEW.md` — 从首次翻车、v1.1.0 历史审计到 v1.2.0 全量自审与剩余限制
+- `docs/SELF_REVIEW.md` — 从首次翻车、v1.1.0 历史审计、v1.2.0 证据封印到 v1.2.1 immutable release 验证
 - `docs/RELEASE_PROCESS.md` — candidate → released_observed → released_evidence 的可恢复发布协议
 - `data/artifacts.json` — 字节数与 SHA‑256 完整性清单
 - `data/deployment.json` — 公网部署与浏览器验收收据
@@ -73,7 +73,7 @@ python tools/package_archive.py
 - `SOLARIUM-BagIt.zip` — 符合 BagIt 1.0 结构、带 payload 与 tag SHA-256 manifest 的保存包；
 - `SHA256SUMS.txt` — 两个 ZIP 的顶层校验和。
 
-打包器不会包含 `.git`、`dist`、`node_modules`、虚拟环境或测试缓存。文本文件会按仓库 `.gitattributes` 的 `eol=lf` 策略规范化后写入 ZIP，因此旧 Windows worktree 与全新克隆不会因 CRLF/LF 产生不同保存包。正式快照发布于 [GitHub Releases v1.2.0](https://github.com/dwgx/solarium/releases/tag/v1.2.0)。
+打包器不会包含 `.git`、`dist`、`node_modules`、虚拟环境或测试缓存。文本文件会按仓库 `.gitattributes` 的 `eol=lf` 策略规范化后写入 ZIP，因此旧 Windows worktree 与全新克隆不会因 CRLF/LF 产生不同保存包。最新已封印快照为 [GitHub Releases v1.2.0](https://github.com/dwgx/solarium/releases/tag/v1.2.0)；v1.2.1 候选的目标 Release 为 [v1.2.1](https://github.com/dwgx/solarium/releases/tag/v1.2.1)，在 immutable 与 attestation 验证完成前不称为正式完成。
 
 ## 公开边界
 

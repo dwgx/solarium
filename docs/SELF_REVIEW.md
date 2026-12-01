@@ -4,9 +4,9 @@
 >
 > 审计基线：`cb1d5d8b18a4997557f549345bad775d7313610d`（SOLARIUM v1.1.0 发布后证据主分支）
 >
-> 目标版本：`v1.2.0`
+> 目标版本：`v1.2.1`
 >
-> 当前状态：**released_evidence**。第 1–10 节保留 v1.1.0 历史审计；第 11 节记录 v1.2.0 从候选、公开发布、外部观察到证据封印的完整过程。
+> 当前状态：**pre-release candidate**。第 1–11 节保留 v1.1.0 与 v1.2.0 的历史审计和证据封印；第 12 节记录 v1.2.1 的 immutable release 与 attestation 加固。
 
 ## 1. 为什么做这次自审
 
@@ -237,3 +237,28 @@ v1.2.0 只有在 release commit 完整测试、PR/CI 合并、Pages 成功、Rel
 - `gh release verify v1.2.0` 返回 `no attestations for tag v1.2.0`；
 - 这不推翻已完成的公共下载、字节数与 SHA-256 校验，但意味着 v1.2.0 的 tag 与资产仍依赖 GitHub 权限模型，而不是 GitHub Immutable Releases 的平台级锁定与 release attestation；
 - GitHub 官方说明指出，启用 release immutability 只适用于未来发布，不能追溯改变已经发布的 v1.2.0。后续版本必须采用“先建 draft、附加全部资产、再发布”的顺序，并以 Release API 的 `immutable: true` 和 `gh release verify` 成功作为新增停止条件。
+
+## 12. v1.2.1 Immutable Release 与 attestation 加固
+
+### 12.1 为什么需要补丁版本
+
+v1.2.0 已完成公开下载、SHA-256、BagIt、Pages、Software Heritage 与两阶段证据封印，但 GitHub API 的时间戳化观察为 `immutable: false`，`gh release verify v1.2.0` 返回 `no attestations`。这些事实不能被后续设置追溯改写。因此 v1.2.1 不重写 v1.2.0，而以新 Release 证明未来发布链能够同时满足平台不可变性与资产级 attestation。
+
+### 12.2 仓库控制观察
+
+- API 端点：`/repos/dwgx/solarium/immutable-releases`；
+- 必须使用 `X-GitHub-Api-Version: 2026-03-10`；旧默认 API 版本曾返回陈旧的 `enabled: false`，不能作为当前判断；
+- 2026-12-02 的版本化 GET 返回 `enabled: true`、`enforced_by_owner: false`；
+- 该设置只约束未来 Release，不会改变 v1.2.0 的历史状态。
+
+### 12.3 新停止条件
+
+v1.2.1 仍遵循 `candidate → released_observed → released_evidence`，但 `released_observed` 现在还必须满足：
+
+1. Release 采用 `draft → upload → publish`，三项最终资产在发布前已经附加；
+2. Release API 返回 `immutable: true`；
+3. `gh release verify v1.2.1` 成功；
+4. attestation 的 tag、commit 与三项资产 digest 和公共下载复验一致；
+5. 上述观察由 schema 2 证据导入，随后再以既存 evidence commit 完成无自指封印。
+
+当前候选基线是 `ddd2e127a4fd26da9b3d4f4d962e8cccad9f2069`。未来 merge commit、Release ID、attestation、资产 digest、工作流、Pages 和 Software Heritage 结果保持空值，直到外部系统真实产生。
